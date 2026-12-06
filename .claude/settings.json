@@ -1,4 +1,12 @@
 {
+  "extraKnownMarketplaces": {
+    "suzy-ai": {
+      "source": { "source": "github", "repo": "suzycheung-dot/suzy-ai" }
+    }
+  },
+  "enabledPlugins": {
+    "suzy-ai@suzy-ai": true
+  },
   "hooks": {
     "SessionStart": [
       {
