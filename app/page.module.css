@@ -1,0 +1,18 @@
+.kicker { letter-spacing: 0.4em; }
+
+.wordmark {
+  margin: 0;
+  padding-left: 0.3em; /* balances the trailing letter-spacing */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(64px, 10vw, 128px);
+  line-height: 1;
+  letter-spacing: 0.3em;
+}
+
+.tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 30px);
+}

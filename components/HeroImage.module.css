@@ -1,0 +1,41 @@
+.hero {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.shade { position: absolute; inset: 0; }
+.flat { background: rgba(34, 26, 20, 0.22); }
+.edges {
+  background: linear-gradient(180deg, rgba(30, 24, 20, 0.28) 0%, rgba(30, 24, 20, 0) 30%, rgba(30, 24, 20, 0) 70%, rgba(30, 24, 20, 0.38) 100%);
+}
+
+.top { position: absolute; left: 0; right: 0; top: 40px; text-align: center; }
+
+.center {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.bl, .br { position: absolute; bottom: 24px; }
+.bl { left: 28px; }
+.br { right: 28px; text-align: right; }
+
+@media (max-width: 860px) {
+  .top { top: 24px; }
+  .bl { left: 16px; bottom: 16px; }
+  .br { right: 16px; bottom: 16px; }
+}
+
+@media (max-width: 480px) {
+  .br { display: none; }
+}

@@ -1,0 +1,116 @@
+/* Design tokens, taken from the "高奢排版方向" canvas. Change a value here and
+   every page follows. */
+:root {
+  --ground: #e9e5df;      /* page background */
+  --paper: #f5f3ef;       /* board panels */
+  --ink: #2e2a26;         /* headings, labels */
+  --ink-soft: #4a433c;    /* body copy */
+  --ink-mute: #5a524a;    /* captions */
+  --walnut: #7e4a2e;      /* accent */
+
+  --board-max: 1280px;
+  --board-gap: 48px;
+  --board-pad-x: 112px;
+
+  /* Set by next/font in app/layout.tsx */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'EB Garamond', serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); }
+a:hover { color: var(--walnut); }
+
+img { display: block; max-width: 100%; }
+
+figure { margin: 0; }
+
+/* ---- Type styles (reuse these instead of inline font settings) ---- */
+
+/* Small uppercase label: corner marks, nav links, captions */
+.t-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Italic note: signatures, sub-captions */
+.t-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* Spaced section title */
+.t-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Body copy */
+.t-body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Spaced wordmark */
+.t-mark {
+  font-family: var(--font-display);
+  letter-spacing: 0.42em;
+}
+
+.text-light { color: #fff; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- Scroll reveal (no JS; browsers without view timelines just show it) ---- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(48px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Vertical rhythm between boards */
+.boards { display: flex; flex-direction: column; gap: var(--board-gap); }
+
+@media (max-width: 860px) {
+  :root { --board-gap: 24px; --board-pad-x: 24px; }
+}

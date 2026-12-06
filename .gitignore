@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+# Full-size originals stay local; only the resized copies in public/img are committed.
+photos-src/*
+!photos-src/README.md

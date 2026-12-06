@@ -1,0 +1,15 @@
+# Original photos
+
+Put full-size originals here, named to match `content/photos.ts`, then run:
+
+```
+npm run photos
+```
+
+Example: `photos-src/sage-and-sky/hero.jpg` becomes `public/img/sage-and-sky/hero.jpg`, resized to a 2000 px long edge.
+
+Originals can be JPEG, PNG, BMP or TIFF. Export iPhone HEIC photos as JPEG first.
+
+The originals in this folder stay on your computer. Git ignores them, so only the web-sized copies are committed.
+
+Run `npm run photos` with nothing new in this folder to list the photos that are still missing.
