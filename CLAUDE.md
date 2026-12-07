@@ -6,6 +6,7 @@ Static Next.js site, published to https://suzycheung1115-lang.github.io by `.git
 
 - Edit words, projects and photos in `content/`. Layout and styling live in `components/` and `app/globals.css`.
 - Check a change with `npm run typecheck` and `npm run build`. The build writes `out/`.
+- Suzy's standing instruction: push finished work straight to `main` (no pull request), after the typecheck and build pass. A session's own working branch may be pushed too. Use normal pushes only, never force-push.
 - Keep the look of the "作品集 · 高奢排版方向" design canvas: Cormorant Garamond and EB Garamond, the paper and ground colours in `globals.css`, spaced small-caps labels. Don't add a CSS framework.
 - Photos: originals go in `photos-src/` (not committed), then `npm run photos`. Never change a photo's colour, crop or content in code. Retouching follows the picture-cleanup skill in `suzycheung-dot/suzy-ai`.
 - On Suzy's Windows PC, Application Control blocks native modules. `scripts/next.mjs` and the jimp-based `scripts/photos.mjs` work around it. Don't swap in sharp or Turbopack.
