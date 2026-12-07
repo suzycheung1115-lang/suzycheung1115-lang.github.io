@@ -32,13 +32,16 @@ const QUALITY = 82;
 const SAMPLE_LONG_EDGE = 1600;
 const SAMPLE_QUALITY = 90;
 
-/** Product shots photographed on a grey card inside a white frame: crop to
- *  the inside of the card ([x, y, w, h] in the original's pixels), so the card's
- *  edge doesn't read as a white border on the page. Keyed by the path under
- *  photos-src/, without the extension. */
+/** Fixed crops ([x, y, w, h] in the original's pixels) for samples the trim
+ *  can't measure: product shots photographed on a grey card inside a white
+ *  frame (crop to the inside of the card), full-bleed samples with a hairline
+ *  white edge, and patterned tiles whose light grout fools the trim. Either would read as a white border on the page.
+ *  Keyed by the path under photos-src/, without the extension. */
 const CARD_CROPS = {
   'stone-and-water/materials/brass-rain-shower': [24, 42, 268, 274],
   'stone-and-water/materials/alabaster-pendant': [12, 42, 265, 274],
+  'sage-and-sky/materials/beige-marble': [2, 3, 233, 471],
+  'sunny-side/materials/rounded-square-floor-tile': [32, 24, 302, 298],
 };
 const exts = new Set(['.jpg', '.jpeg', '.png', '.bmp', '.tif', '.tiff']);
 
