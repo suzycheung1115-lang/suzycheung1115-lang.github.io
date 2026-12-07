@@ -9,7 +9,7 @@ import styles from './Editorial.module.css';
  * Editorial text-and-image boards, after the studio-website references Suzy
  * shared (December 2026): giant type cropped by the edge or set behind a
  * photo, a photo band over a headline and a ruled details table, a split
- * page with thumbnails, a numbered index, a stacked name beside a tall photo.
+ * page with a loose gallery of smaller photos, a numbered index, a stacked name beside a tall photo.
  * Every one takes plain data (words, photos, facts) so any project can use
  * it; the type is Cormorant / EB Garamond, colours come from the board's
  * theme and the project's --deep tone.
@@ -307,7 +307,7 @@ export function BandDetails({ marks, tone = 'paper', photo, headline, facts, tex
 export type SplitThumbsProps = Base & {
   /** Tall photo filling one half. */
   photo: PhotoData;
-  /** Small thumbnails along its foot (up to 5). */
+  /** More photos, set below the split on their own at varied sizes (up to 5). */
   thumbs?: PhotoData[];
   /** Two-line serif title; each entry is one line. */
   title: string[];
@@ -317,25 +317,22 @@ export type SplitThumbsProps = Base & {
   text: string;
   /** Spaced label set upright beside the small photo. */
   kicker?: string;
-  /** Put the tall photo on the right. */
+  /** Put the tall photo on the right (the photos below mirror it). */
   flip?: boolean;
 };
 
-/** Half and half: a tall photo with a row of thumbnails over its foot, and
- *  a two-line serif title, one small photo and a short caption. */
+/** Half and half: a tall photo, and a two-line serif title, one small photo
+ *  and a short caption. The extra photos follow below as a loose,
+ *  asymmetric gallery on a 12-column grid: a tall one, a small one dropped
+ *  to the tall one's foot, a wide one on the top line, and so on. Nothing
+ *  sits on another photo, nothing has a border, nothing is tilted (Suzy,
+ *  December 2026). */
 export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, inset, text, kicker, flip }: SplitThumbsProps) {
   return (
     <Board variant="flush" tone={tone}>
       <div className={`${styles.split} ${flip ? styles.splitFlip : ''}`}>
         <div className={styles.splitMain}>
           <Photo photo={photo} className={styles.splitPhoto} />
-          {thumbs.length > 0 && (
-            <div className={styles.thumbs}>
-              {thumbs.slice(0, 5).map((t) => (
-                <Photo key={t.src} photo={t} className={styles.thumb} />
-              ))}
-            </div>
-          )}
         </div>
         <div className={styles.splitText}>
           <Corners marks={marks} />
@@ -353,6 +350,13 @@ export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, 
           <p className={`t-body ${styles.splitCaption}`}>{text}</p>
         </div>
       </div>
+      {thumbs.length > 0 && (
+        <div className={`${styles.gallery} ${flip ? styles.galleryFlip : ''}`}>
+          {thumbs.slice(0, 5).map((t, i) => (
+            <Photo key={t.src} photo={t} className={`${styles.gPhoto} ${styles[`g${i}`]}`} />
+          ))}
+        </div>
+      )}
     </Board>
   );
 }

@@ -87,8 +87,8 @@ export function DetailGrid({ feature, items, ...head }: Head & { feature: PhotoD
   );
 }
 
-/** Colours as tall bands edge to edge, widest first, named inside each band
- *  in ink or paper, whichever passes contrast (onColour). */
+/** A compact row of colour cards, widest first, numbered and named inside
+ *  each card in ink or paper, whichever passes contrast (onColour). */
 export function PaletteField({ swatches, ...head }: Head & { swatches: Swatch[] }) {
   const weights = [2.6, 1.8, 1.3, 1, 0.8];
   return (

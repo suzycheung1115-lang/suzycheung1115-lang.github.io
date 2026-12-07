@@ -1,7 +1,7 @@
 /* Palette displays (components/Palettes.tsx). Words on a colour read the
    --on-surface variables that surfaceVars() sets on each block. */
 
-ul.ovCards, .dotRow, .clusterLegend, .strips, .stripsLegend, .tagGrid, .tagsOver,
+ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
 .fanLegend, .bar, .propLegend, .index, .colBlocks {
   list-style: none; margin: 0; padding: 0;
 }
@@ -71,22 +71,11 @@ ul.ovCards, .dotRow, .clusterLegend, .strips, .stripsLegend, .tagGrid, .tagsOver
 .dotHex { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--on-surface); }
 .ground { margin: 64px 0 0; text-align: center; }
 
-.cluster { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
-.clusterBox { position: relative; aspect-ratio: 1; }
-.clusterDot {
-  position: absolute; aspect-ratio: 1; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-style: italic; font-size: 18px;
-  box-shadow: 0 0 0 1px var(--rule);
-}
-.clusterText { display: flex; flex-direction: column; gap: 16px; }
-.clusterText .ground { margin-top: 16px; text-align: left; }
-.clusterLegend { margin-top: 24px; border-top: 1px solid var(--rule); }
-.clusterLegend li, .stripsLegend li, .fanLegend li {
+.stripsLegend li, .fanLegend li {
   display: flex; align-items: baseline; gap: 14px;
   padding: 12px 0; border-bottom: 1px solid var(--rule);
 }
-.clusterLegend li .hexInline, .stripsLegend li .hexInline, .fanLegend li .hexInline { margin-left: auto; }
+.stripsLegend li .hexInline, .fanLegend li .hexInline { margin-left: auto; }
 
 /* ---- Strips ---- */
 .stripsHead { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 40px; }
@@ -135,7 +124,7 @@ ul.ovCards, .dotRow, .clusterLegend, .strips, .stripsLegend, .tagGrid, .tagsOver
 .tagScatter { position: relative; height: clamp(560px, 58vw, 760px); }
 .tagPhoto { position: absolute; inset: 0; }
 .tagsOver { position: absolute; inset: 0; }
-.tagsOver .tag { position: absolute; width: 12%; transform: rotate(var(--tilt)); }
+.tagsOver .tag { position: absolute; width: 12%; }
 
 /* ---- Fan deck ---- */
 .fanWrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
@@ -225,8 +214,6 @@ ul.ovCards, .dotRow, .clusterLegend, .strips, .stripsLegend, .tagGrid, .tagsOver
 
   .dotRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .ground { margin-top: 40px; }
-  .cluster { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .clusterDot { font-size: 15px; }
 
   .stripsHead { flex-direction: column; gap: 8px; }
   .strips { height: 300px; }

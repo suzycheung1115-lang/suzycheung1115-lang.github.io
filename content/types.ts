@@ -43,20 +43,20 @@ export type Swatch = { name: string; hex: string; note?: string; share?: number 
 export type PaletteDisplay =
   /** Colour cards beside the photo, an accent square over its corner. */
   | { style?: 'chips' }
-  /** Tall bands edge to edge, widest first, named inside each band. */
+  /** A compact row of colour cards, widest first, numbered and named inside each. */
   | { style: 'field' }
   /** Colour cards laid over the full-bleed photo: a column on the left,
    *  right or centre, or a staggered 'cascade'. */
   | { style: 'overlay'; variant?: 'left' | 'right' | 'centre' | 'cascade' }
-  /** Circles on a ground of one of the swatches (`ground` is its index,
-   *  default the darkest): a 'row', or an overlapping 'cluster'. */
-  | { style: 'dots'; variant?: 'row' | 'cluster'; ground?: number }
+  /** A centred row of circles on a ground of one of the swatches
+   *  (`ground` is its index, default the darkest). */
+  | { style: 'dots'; variant?: 'row'; ground?: number }
   /** Tall strips side by side above a concept paragraph (`text`, else the
    *  page's opening lede): 'flat' colours, or 'material' crops alternating
    *  with the colours. */
   | { style: 'strips'; variant?: 'flat' | 'material'; text?: string }
   /** Paint-chip hang tags with a punched hole: a 'grid' on paper, or
-   *  'scatter'ed and tilted over the photo. */
+   *  'scatter'ed (upright, at staggered heights) over the photo. */
   | { style: 'tags'; variant?: 'grid' | 'scatter' }
   /** A fan deck: long chips fanned from one pivot, with a legend. */
   | { style: 'fan' }
@@ -106,7 +106,7 @@ export type Section =
   | (EditorialBase & { type: 'index'; title: string; sub?: string; text?: string; items: { label: string; note?: string; photo: Photo }[] })
   /** A wide photo band, a two-line headline and a ruled details table. */
   | (EditorialBase & { type: 'band'; photo: Photo; headline: string[]; facts?: Fact[]; text?: string; kicker?: string; index?: string[] })
-  /** A tall photo with thumbnails over its foot, beside a two-line title, a small photo and a caption. */
+  /** A tall photo beside a two-line title, a small photo and a caption, then the extra photos (`thumbs`) set apart below at varied sizes. */
   | (EditorialBase & { type: 'split'; photo: Photo; thumbs?: Photo[]; title: string[]; inset?: Photo; text: string; kicker?: string; flip?: boolean })
   /** A giant word behind a centred photo, with text and a list either side. */
   | (EditorialBase & { type: 'behind'; word?: string; photo: Photo; text: string; list?: string[]; kicker?: string; listLabel?: string })

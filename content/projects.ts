@@ -586,7 +586,8 @@ export const projects: Project[] = [
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Restroom', signature: 'Sunny Side' }, label: '03 — Restroom', caption: 'Yellow circle tile, sage walls and a softly backlit oval mirror.', layout: 'right', photos: [ph.sunnySideRestroom] },
         {
           type: 'palette',
-          style: 'dots', variant: 'cluster', ground: 0,
+          style: 'strips', variant: 'flat',
+          text: 'Yolk yellow is the brand, painted on the arch and set in the restroom tile. Olive and oak calm it in the dining room, and stone and white tile give the bright colour room to breathe, so the whole restaurant reads like a cheerful breakfast plate.',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sunny Side' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -765,7 +766,7 @@ export const projects: Project[] = [
             { label: 'Type', value: 'Commercial' },
           ],
         },
-        { type: 'cropped', marks: { topLeft: 'Interior Design', topRight: 'Lounge', signature: 'Cocoa Lounge' }, photo: ph.cocoaLoungeHero, kicker: 'Materials', facts: [{ label: '01', value: 'Coffered wood ceiling' }, { label: '02', value: 'Bouclé' }, { label: '03', value: 'Herringbone oak' }, { label: '04', value: 'Cocoa wood' }], text: 'A chocolate shop with a lounge at its heart: curved bouclé seating, a coffered wood ceiling and backlit shelves of product.' },
+        { type: 'cropped', tone: 'cocoa', marks: { topLeft: 'Interior Design', topRight: 'Lounge', signature: 'Cocoa Lounge' }, photo: ph.cocoaLoungeHero, kicker: 'Materials', facts: [{ label: '01', value: 'Coffered wood ceiling' }, { label: '02', value: 'Bouclé' }, { label: '03', value: 'Herringbone oak' }, { label: '04', value: 'Cocoa wood' }], text: 'A chocolate shop with a lounge at its heart: curved bouclé seating, a coffered wood ceiling and backlit shelves of product.' },
         {
           type: 'palette',
           style: 'field',

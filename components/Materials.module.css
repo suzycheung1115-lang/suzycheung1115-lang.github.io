@@ -42,16 +42,18 @@
   display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
   padding: 96px 56px 32px;
 }
-.field { list-style: none; margin: 0 0 72px; padding: 0; display: flex; height: 460px; }
+/* Compact cards inside the board's margins (Suzy, December 2026: the
+   colour cards needn't be big), so the palette doesn't dominate the page */
+.field { list-style: none; margin: 0 56px 80px; padding: 0; display: flex; gap: 6px; height: 168px; }
 .field li {
   position: relative; flex-basis: 0; min-width: 0;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 24px 20px;
+  padding: 14px 14px 12px;
 }
-.fieldNo { font-family: var(--font-display); font-weight: 300; font-size: 40px; line-height: 1; }
-.fieldName { display: flex; flex-direction: column; gap: 6px; }
-.fieldLabel { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-.fieldHex { font-family: var(--font-display); font-style: italic; font-size: 20px; }
+.fieldNo { font-family: var(--font-display); font-weight: 300; font-size: 24px; line-height: 1; }
+.fieldName { display: flex; flex-direction: column; gap: 2px; }
+.fieldLabel { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fieldHex { font-family: var(--font-display); font-style: italic; font-size: 17px; }
 
 /* Material collage */
 .collageHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
@@ -88,8 +90,9 @@
   .accent { left: -12px; bottom: -12px; width: 72px; height: 72px; }
   .feature { height: 360px; }
   .fieldHead { padding: 72px 20px 24px; flex-direction: column; align-items: flex-start; }
-  .field { flex-direction: column; height: auto; }
-  .field li { min-height: 96px; flex-direction: row; align-items: flex-end; }
+  .field { flex-direction: column; height: auto; margin: 0 20px 56px; gap: 4px; }
+  .field li { min-height: 56px; flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 14px; }
+  .fieldName { flex-direction: row; align-items: baseline; gap: 14px; }
   .collageHead, .collageHeadFlip { flex-direction: column; align-items: flex-start; text-align: left; }
   .collage { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
   .piece { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; aspect-ratio: 3 / 2; box-shadow: none !important; }

@@ -76,71 +76,27 @@ export function PaletteOverlay({ swatches, photo, variant = 'left', ...head }: P
 
 /* ---------------------------------------------------------------- dots -- */
 
-/* Cluster slots, % of a square box: [left, top, diameter]. Largest first. */
-const DOTS: [number, number, number][] = [
-  [8, 14, 46],
-  [40, 4, 36],
-  [46, 38, 44],
-  [20, 56, 30],
-  [6, 6, 18],
-  [66, 8, 16],
-];
-
-/** Circles on a ground of one of the project's own colours: a row, or an
- *  overlapping cluster with a numbered legend. */
-export function PaletteDots({ swatches, variant = 'row', ground, ...head }: PaletteProps & { variant?: 'row' | 'cluster'; ground?: number }) {
+/** A centred row of circles on a ground of one of the project's own
+ *  colours, hex and name beneath each. */
+export function PaletteDots({ swatches, ground, ...head }: PaletteProps & { variant?: 'row'; ground?: number }) {
   const g = ground ?? swatches.reduce((d, s, i) => (luminance(s.hex) < luminance(swatches[d].hex) ? i : d), 0);
   const base = swatches[g];
   const dots = swatches.filter((_, i) => i !== g);
-  const groundLine = (
-    <p className={`t-label ${styles.ground}`}>
-      Ground · {base.name} <span className={styles.hexInline}>{base.hex}</span>
-    </p>
-  );
   return (
     <Board marks={head.marks} id={head.id} style={vars(surfaceVars(base.hex))}>
-      {variant === 'row' ? (
-        <>
-          <Head heading={head.heading} intro={head.intro} centre />
-          <ul className={styles.dotRow}>
-            {dots.map((s) => (
-              <li key={s.hex}>
-                <span className={styles.dot} style={{ background: s.hex }} />
-                <span className={styles.dotHex}>{s.hex}</span>
-                <span className="t-label">{s.name}</span>
-              </li>
-            ))}
-          </ul>
-          {groundLine}
-        </>
-      ) : (
-        <div className={styles.cluster}>
-          <div className={styles.clusterBox}>
-            {dots.slice(0, DOTS.length).map((s, i) => {
-              const [x, y, d] = DOTS[i];
-              return (
-                <span key={s.hex} className={styles.clusterDot} style={{ left: `${x}%`, top: `${y}%`, width: `${d}%`, background: s.hex, color: onColour(s.hex).fg }}>
-                  {no(i)}
-                </span>
-              );
-            })}
-          </div>
-          <div className={styles.clusterText}>
-            <h2 className={styles.big}>{head.heading}</h2>
-            {head.intro && <p className="t-note">{head.intro}</p>}
-            <ol className={styles.clusterLegend}>
-              {dots.map((s, i) => (
-                <li key={s.hex}>
-                  <span className={styles.legendNo}>{no(i)}</span>
-                  <span className="t-label">{s.name}</span>
-                  <span className={styles.hexInline}>{s.hex}</span>
-                </li>
-              ))}
-            </ol>
-            {groundLine}
-          </div>
-        </div>
-      )}
+      <Head heading={head.heading} intro={head.intro} centre />
+      <ul className={styles.dotRow}>
+        {dots.map((s) => (
+          <li key={s.hex}>
+            <span className={styles.dot} style={{ background: s.hex }} />
+            <span className={styles.dotHex}>{s.hex}</span>
+            <span className="t-label">{s.name}</span>
+          </li>
+        ))}
+      </ul>
+      <p className={`t-label ${styles.ground}`}>
+        Ground · {base.name} <span className={styles.hexInline}>{base.hex}</span>
+      </p>
     </Board>
   );
 }
@@ -206,14 +162,15 @@ export function PaletteStrips({ swatches, materials = [], text, variant = 'flat'
 
 /* ---------------------------------------------------------------- tags -- */
 
-/* Scattered tags over the photo: [left %, top %, tilt deg] */
-const TAGS: [number, number, number][] = [
-  [48, 6, -6],
-  [62, 2, 4],
-  [77, 9, -3],
-  [55, 50, 5],
-  [70, 49, -4],
-  [84, 53, 3],
+/* Scattered tags over the photo, upright: [left %, top %]. Suzy wants
+   nothing tilted (December 2026), so the scatter comes from position only. */
+const TAGS: [number, number][] = [
+  [48, 6],
+  [62, 2],
+  [77, 9],
+  [55, 50],
+  [70, 49],
+  [84, 53],
 ];
 
 function Tag({ swatch, i, style }: { swatch: Swatch; i: number; style?: CSSProperties }) {
@@ -228,8 +185,8 @@ function Tag({ swatch, i, style }: { swatch: Swatch; i: number; style?: CSSPrope
   );
 }
 
-/** Paint-chip hang tags with a punched hole: a row on the ground, or tilted
- *  and scattered over the photo. */
+/** Paint-chip hang tags with a punched hole: a row on the ground, or
+ *  scattered upright over the photo. */
 export function PaletteTags({ swatches, photo, variant = 'grid', ...head }: PaletteProps & { variant?: 'grid' | 'scatter' }) {
   if (variant === 'scatter' && photo)
     return (
@@ -239,7 +196,7 @@ export function PaletteTags({ swatches, photo, variant = 'grid', ...head }: Pale
           <Photo photo={photo} className={styles.tagPhoto} />
           <ul className={styles.tagsOver}>
             {swatches.slice(0, TAGS.length).map((s, i) => (
-              <Tag key={s.hex} swatch={s} i={i} style={vars({ left: `${TAGS[i][0]}%`, top: `${TAGS[i][1]}%`, '--tilt': `${TAGS[i][2]}deg` })} />
+              <Tag key={s.hex} swatch={s} i={i} style={vars({ left: `${TAGS[i][0]}%`, top: `${TAGS[i][1]}%`})} />
             ))}
           </ul>
         </div>
@@ -406,7 +363,7 @@ export function PaletteSection({ display, ...p }: PaletteProps & { display: Pale
     case 'overlay':
       return <PaletteOverlay {...p} variant={display.variant} />;
     case 'dots':
-      return <PaletteDots {...p} variant={display.variant} ground={display.ground} />;
+      return <PaletteDots {...p} ground={display.ground} />;
     case 'strips':
       return <PaletteStrips {...p} variant={display.variant} text={display.text ?? p.text} />;
     case 'tags':

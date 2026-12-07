@@ -210,15 +210,6 @@
 .splitFlip .splitMain { order: 2; }
 .splitMain { position: relative; min-height: 520px; }
 .splitPhoto { position: absolute; inset: 0; width: 100%; height: 100%; }
-.thumbs {
-  position: absolute; left: 24px; right: 24px; bottom: 24px;
-  display: flex; justify-content: center; gap: 8px;
-}
-.thumb {
-  width: 68px; height: 84px;
-  border: 4px solid var(--paper);
-  box-shadow: 0 10px 24px rgba(30, 22, 16, 0.22);
-}
 .splitText {
   position: relative;
   display: flex; flex-direction: column; align-items: center;
@@ -238,6 +229,31 @@
 .upright { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.3em; color: var(--on-surface-mute); }
 .splitInset { width: clamp(160px, 15vw, 220px); aspect-ratio: 4 / 5; }
 .splitCaption { max-width: 300px; }
+
+/* The extra photos, below the split: borderless and upright, each on its
+   own, at different sizes on a 12-column grid. Two lines hold them
+   together: the tall photo's top and foot. The wide one hangs from the top
+   line; the small ones stand on the foot. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 24px;
+  padding: 104px 40px 112px;
+}
+.gPhoto { width: 100%; height: auto; }
+/* Tall: fills both rows, so its foot meets the small photos' feet */
+.g0 { grid-column: 1 / span 4; grid-row: 1 / span 2; height: 100%; contain: size; }
+.g1 { grid-column: 6 / span 2; grid-row: 2; align-self: end; aspect-ratio: 4 / 5; }
+.g2 { grid-column: 8 / span 5; grid-row: 1; align-self: start; aspect-ratio: 3 / 2; }
+.g3 { grid-column: 10 / span 3; grid-row: 2; align-self: end; aspect-ratio: 1; }
+.g4 { grid-column: 8 / span 2; grid-row: 2; align-self: start; aspect-ratio: 4 / 5; }
+/* Mirrored when the tall photo of the split is on the right */
+.galleryFlip .g0 { grid-column: 9 / span 4; }
+.galleryFlip .g1 { grid-column: 6 / span 2; }
+.galleryFlip .g2 { grid-column: 1 / span 5; }
+.galleryFlip .g3 { grid-column: 1 / span 3; }
+.galleryFlip .g4 { grid-column: 4 / span 2; }
 
 /* ============================================ 6. TitleBehind ==== */
 .behind { padding: 84px 40px 56px; }
@@ -389,9 +405,13 @@
   .split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .splitFlip .splitMain { order: 0; }
   .splitMain { min-height: 0; height: 118vw; }
-  .thumbs { left: 12px; right: 12px; bottom: 14px; gap: 6px; }
-  .thumb { width: 52px; height: 64px; border-width: 3px; }
   .splitText { padding: 64px 20px 64px; gap: 28px; }
+  .gallery, .galleryFlip { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; padding: 8px 20px 64px; }
+  .gallery .g0 { grid-column: 1 / span 4; grid-row: 1 / span 2; height: auto; contain: none; aspect-ratio: 4 / 5; }
+  .gallery .g1 { grid-column: 5 / span 2; grid-row: 2; }
+  .gallery .g2 { grid-column: 1 / span 6; grid-row: 3; margin-top: 28px; }
+  .gallery .g3 { grid-column: 3 / span 4; grid-row: 4; aspect-ratio: 4 / 3; }
+  .gallery .g4 { grid-column: 1 / span 2; grid-row: 4; align-self: end; }
 
   .behind { padding: 64px 20px 56px; font-size: var(--phone) !important; }
   .behindWord { white-space: normal; line-height: 0.84; }

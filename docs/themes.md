@@ -40,7 +40,7 @@ Contrast is the WCAG ratio. Body text needs 4.5:1; large or spaced display title
 | `theme-ground` | ground `#e9e5df` | ink `#2e2a26` | `#4a433c` | 11.4 / 7.8 / 6.1 | The page itself, header and footer (the `:root` default) |
 | `theme-walnut` | walnut `#7e4a2e` | paper `#f5f3ef` | `#e4ded6` | 6.5 / 5.4 / 4.6 | Home: the About panel (which sets pure white, 7.2:1) |
 | `theme-ink` | ink `#2e2a26` | paper `#f5f3ef` | `#e4ded6` | 12.8 / 10.7 / 9.1 | Not used on its own yet; `theme-deep` falls back to it |
-| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 11.9 on the boards in use (captions 5.0 to 8.4) | Editorial boards: Charcoal & Brass (StackedName), Clean Lines (BandDetails), Quiet Drape (SplitThumbs); the colour block of Stone & Water's StatementBlock (no text) |
+| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 11.9 on the boards in use (captions 5.0 to 8.4) | Editorial boards: Charcoal & Brass (StackedName), Clean Lines (BandDetails), Quiet Drape (SplitThumbs), Cocoa Lounge (CroppedTitle, 11.5 / 9.5 / 8.2 on cocoa `#442e1d`); the colour block of Stone & Water's StatementBlock (no text) |
 | `theme-accent` | project `--accent` | `--on-accent` (ink or paper) | same | 5.5 to 6.3 on the boards in use | Editorial boards: Garden Light (SplitThumbs), Sunlit Oak (TitleBehind), Soft Light (StackedName); the colour block of Sunny Side's StatementBlock (no text) |
 | `theme-ochre` | `#f4bb09` | ink `#2e2a26` | ink | 8.1 | Home: Sunny Side split |
 | `theme-oak` | `#c89e78` | ink `#2e2a26` | ink | 5.8 | Home: Garden Light split |
@@ -72,15 +72,14 @@ A project's `palette` section can be drawn in ten ways (`components/Palettes.tsx
 | Style (`variant`) | Look | Best for | Used in |
 | --- | --- | --- | --- |
 | `chips` (default) | Five colour cards beside the source photo, an accent square over its corner | Pale, close palettes that need the photo to read | Garden Light |
-| `field` | Tall bands edge to edge, widest first, numbered and named inside | Strong, deep palettes; a colour-block moment | Cocoa Lounge |
+| `field` | A compact row of colour cards (168px tall) inside the board margins, widest first, numbered and named inside; slim rows on phones | Strong, deep palettes | Cocoa Lounge |
 | `overlay` (`left`, `right`, `centre`) | Colour cards stacked in a column over a full-bleed photo, name in spaced caps, hex in italic | A strong architectural or landscape photo | Charcoal & Brass (left), Soft Light (right); centre not used yet |
 | `overlay` (`cascade`) | The same cards stepping down and across the photo | Dark, graphic interiors with depth | Warm Shadow |
-| `dots` (`row`) | Circles on a ground of one swatch (`ground`, default the darkest), hex and name beneath | Warm, compact palettes | Quiet Walnut |
-| `dots` (`cluster`) | Overlapping circles like ink drops, with a numbered legend | Playful, bright palettes | Sunny Side |
-| `strips` (`flat`) | Tall strips side by side, a concept paragraph (`text`, else the lede) and a legend | Calm palettes with a story to tell | Not used yet |
+| `dots` | Circles on a ground of one swatch (`ground`, default the darkest), hex and name beneath | Warm, compact palettes | Quiet Walnut |
+| `strips` (`flat`) | Tall strips side by side, a concept paragraph (`text`, else the lede) and a legend | Palettes with a story to tell | Sunny Side (yolk, olive and oak as a breakfast plate) |
 | `strips` (`material`) | Material crops alternating with flat colours | Projects whose character is texture (fabric, stone) | Quiet Drape |
 | `tags` (`grid`) | Paint-chip hang tags with a punched hole, number, colour square, name and hex, on the ground | Soft, pastel or plaster palettes | Soft Glow |
-| `tags` (`scatter`) | The tags tilted and scattered over the photo | Colourful tile or paint selections | Sage & Sky |
+| `tags` (`scatter`) | The tags scattered upright over the photo, at staggered heights | Colourful tile or paint selections | Sage & Sky |
 | `fan` | A fan deck of long chips from one rivet, legend beside | Tonal ranges (oaks, creams) | Sunlit Oak |
 | `proportion` | One bar, each colour as wide as its share (`share`, else most-used first) | Minimal palettes of few colours | Clean Lines |
 | `index` | A numbered list: large numerals in the project's deep tone, a colour bar, name, hex, note | Classic, high-contrast palettes | Modern Classic |
@@ -144,4 +143,6 @@ Set `page.tones: { deep: '#…', accent: '#…' }` on a project to choose them b
 - Take colours from the project's own photographs and palette. Don't invent new ones.
 - Keep the type: Cormorant Garamond for display, EB Garamond for text, spaced small-caps labels. A theme changes colour only, never fonts or spacing.
 - Check contrast before using a theme for body text. On a colour block, keep the copy short and the type large.
+- Keep everything upright. Suzy (December 2026) doesn't like tilted or crooked placements: photos, prints, tags and cards sit square to the page, and variety comes from size and position on a clear grid. The palette `fan` deck is the one exception still in place, pending her answer.
+- Don't lay small framed photos over a large photo on project pages. Extra photos stand on their own, borderless (see SplitThumbs).
 - White type over a photo (`theme-photo`) always needs a shade under it, as `HeroImage`, `Cover` and the home cover have.
