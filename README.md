@@ -11,6 +11,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # static site in out/
 npm run photos     # resize originals from photos-src/ into public/img/
+npm run check:photos  # after a build: every photo in public/img/ is on its project's page
 ```
 
 ## Where things live
@@ -54,6 +55,7 @@ Every component and its variants, drawn with real projects, is on one review pag
 3. In `content/projects.ts`, give the project a `page` with a `hero` and `sections`. Most pages use three section types: `overview` (opening sentence, description, facts), `room` (a numbered label, a caption and one or two photos, `left`, `right` or `wide`) and one editorial board (`intro`, `cropped`, `index`, `band`, `split`, `behind`, `statement` or `stacked`: words and photos together, see `content/types.ts`). Copy Charcoal & Brass as a starting point. Sage & Sky shows the collage, palette, material and detail boards.
    Give each project its own character: choose a `cover`, a `palette` style (`chips`, `field`, `overlay`, `dots`, `strips`, `tags`, `fan`, `proportion`, `index` or `column`; see docs/themes.md), a `materials` style (`collage` with a `concept` photo, optionally `flip`), an editorial board and its tone (`paper`, `deep` or `accent`), `overlay` rooms and a `scatter` board for groups of smaller rooms. Vary the mix from project to project.
    Material samples are crops of the project's own photos, saved as `photos-src/<slug>/materials/<name>.png` (600x400) and run through `npm run photos`; palette colours are sampled from the same photos.
+4. Every photo of a project must appear on that project's page. After `npm run build`, run `npm run check:photos` (`scripts/check-photos.mjs`): it reads `out/works/*/index.html` and fails, listing the files, if any image under `public/img/<folder>/` is missing from `/works/<folder>/`. Two folders map to another slug: `charcoal-brass` to `charcoal-and-brass`, and the top-level `materials` to `sage-and-sky` (the `ALIAS` list in the script). Extra photos can go in a room's `photos`, a `scatter` board or an editorial board's `thumbs`.
 
 ## Notes for this Windows PC
 

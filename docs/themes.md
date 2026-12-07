@@ -40,11 +40,11 @@ Contrast is the WCAG ratio. Body text needs 4.5:1; large or spaced display title
 | `theme-ground` | ground `#e9e5df` | ink `#2e2a26` | `#4a433c` | 11.4 / 7.8 / 6.1 | The page itself, header and footer (the `:root` default) |
 | `theme-walnut` | walnut `#7e4a2e` | paper `#f5f3ef` | `#e4ded6` | 6.5 / 5.4 / 4.6 | Home: the About panel (which sets pure white, 7.2:1) |
 | `theme-ink` | ink `#2e2a26` | paper `#f5f3ef` | `#e4ded6` | 12.8 / 10.7 / 9.1 | Not used on its own yet; `theme-deep` falls back to it |
-| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 11.9 on the boards in use (captions 5.0 to 8.4) | Editorial boards: Charcoal & Brass (StackedName), Clean Lines (BandDetails), Quiet Drape (SplitThumbs), Cocoa Lounge (CroppedTitle, 11.5 / 9.5 / 8.2 on cocoa `#442e1d`); the colour block of Stone & Water's StatementBlock (no text) |
+| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 11.9 on the boards in use (captions 5.0 to 8.4) | Editorial boards: Charcoal & Brass (StackedName), Clean Lines (BandDetails), Quiet Drape (SplitThumbs); the colour block of Stone & Water's StatementBlock (no text) |
 | `theme-accent` | project `--accent` | `--on-accent` (ink or paper) | same | 5.5 to 6.3 on the boards in use | Editorial boards: Garden Light (SplitThumbs), Sunlit Oak (TitleBehind), Soft Light (StackedName); the colour block of Sunny Side's StatementBlock (no text) |
 | `theme-ochre` | `#f4bb09` | ink `#2e2a26` | ink | 8.1 | Home: Sunny Side split |
 | `theme-oak` | `#c89e78` | ink `#2e2a26` | ink | 5.8 | Home: Garden Light split |
-| `theme-cocoa` | `#442e1d` | paper `#f5f3ef` | `#e4ded6` | 11.5 / 9.5 / 8.2 | Home: Cocoa Lounge split |
+| `theme-cocoa` | `#442e1d` | paper `#f5f3ef` | `#e4ded6` | 11.5 / 9.5 / 8.2 | Home: Cocoa Lounge split; Cocoa Lounge's CroppedTitle board (`tone: 'cocoa'`, paper type on cocoa) |
 | `theme-sage` | `#9ca781` | ink `#2e2a26` | ink | 5.6 | Not used yet (Sage & Sky palette) |
 | `theme-sky` | `#6f8fa0` | ink `#2e2a26` | ink | **4.1: large type only** | Not used yet (Sage & Sky palette) |
 | `theme-photo` | the photo (no background) | white `#fff` | white | depends on photo and shade | Home cover, project heroes, `over` covers, the featured works card, collage overlay words |

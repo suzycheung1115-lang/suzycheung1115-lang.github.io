@@ -163,14 +163,15 @@ export function PaletteStrips({ swatches, materials = [], text, variant = 'flat'
 /* ---------------------------------------------------------------- tags -- */
 
 /* Scattered tags over the photo, upright: [left %, top %]. Suzy wants
-   nothing tilted (December 2026), so the scatter comes from position only. */
+   nothing tilted (December 2026), so the scatter comes from position only:
+   three columns a clear step apart, the middle one dropped. */
 const TAGS: [number, number][] = [
   [48, 6],
-  [62, 2],
-  [77, 9],
-  [55, 50],
-  [70, 49],
-  [84, 53],
+  [62, 14],
+  [76, 6],
+  [55, 52],
+  [69, 60],
+  [83, 52],
 ];
 
 function Tag({ swatch, i, style }: { swatch: Swatch; i: number; style?: CSSProperties }) {

@@ -7,6 +7,7 @@
     "build": "node scripts/next.mjs build",
     "start": "npx serve out",
     "photos": "node scripts/photos.mjs",
+    "check:photos": "node scripts/check-photos.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
