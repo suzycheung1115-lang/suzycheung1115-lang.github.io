@@ -22,17 +22,19 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
   switch (s.kind) {
     case 'cover':
       body = (
-        <div className={`theme-photo ${styles.cover}`}>
-          <Photo photo={s.photo} eager className={styles.bg} />
-          <div className={styles.coverShade} aria-hidden="true" />
-          <span className={`t-label ${styles.coverKicker}`}>{s.kicker}</span>
-          <div className={styles.coverInsets}>
-            {s.insets.map((p, i) => (
-              <Photo key={p.src} photo={p} eager className={`${styles.print} ${styles[`coverInset${i}`]}`} />
-            ))}
+        <div className={styles.coverGrid}>
+          <div className={`theme-photo ${styles.cover}`}>
+            <Photo photo={s.photo} eager className={styles.bg} />
+            <div className={styles.coverShade} aria-hidden="true" />
+            <span className={`t-label ${styles.coverKicker}`}>{s.kicker}</span>
+            <div className={styles.coverFoot}>
+              <h1 className={styles.coverTitle}>{s.title}</h1>
+            </div>
           </div>
-          <div className={styles.coverFoot}>
-            <h1 className={styles.coverTitle}>{s.title}</h1>
+          <div className={styles.coverSide}>
+            {s.insets.map((p) => (
+              <Photo key={p.src} photo={p} eager className={styles.coverSidePhoto} />
+            ))}
             <p className={styles.coverLine}>{s.line}</p>
           </div>
         </div>
@@ -60,7 +62,10 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
       body = (
         <div className={`${styles.split} ${s.side === 'right' ? styles.splitFlip : ''}`}>
           <div className={`theme-${s.theme} ${styles.panel}`}>
-            <span className={styles.meta}>{s.meta}</span>
+            <div className={styles.panelTop}>
+              <span className={styles.meta}>{s.meta}</span>
+              <Photo photo={s.inset} className={styles.panelPhoto} />
+            </div>
             <h2 className={styles.splitName}>{s.name}</h2>
             <p className={styles.splitText}>{s.text}</p>
             <More href={s.href} />
@@ -68,7 +73,6 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
           <div className={styles.splitPhoto}>
             <Photo photo={s.photo} />
           </div>
-          <Photo photo={s.inset} className={`${styles.print} ${styles.seam}`} />
         </div>
       );
       break;
@@ -76,23 +80,25 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
 
     case 'backdrop':
       body = (
-        <div className={styles.backdrop}>
-          <Photo photo={s.photo} className={styles.bg} />
-          <div className={styles.backdropShade} aria-hidden="true" />
-          <span className={`${styles.meta} ${styles.backdropMeta}`}>{s.meta}</span>
-          <h2 className={styles.backdropName} style={{ fontSize: `min(${Math.round(1240 / (s.name.length * 0.68))}px, ${(1240 / (s.name.length * 0.68) / 13.6).toFixed(2)}vw)` }}>
-            {s.name.toUpperCase()}
-          </h2>
-          <div className={styles.backdropInsets}>
+        <>
+          <div className={styles.backdrop}>
+            <Photo photo={s.photo} className={styles.bg} />
+            <div className={styles.backdropShade} aria-hidden="true" />
+            <span className={`${styles.meta} ${styles.backdropMeta}`}>{s.meta}</span>
+            <h2 className={styles.backdropName} style={{ fontSize: `min(${Math.round(1240 / (s.name.length * 0.68))}px, ${(1240 / (s.name.length * 0.68) / 13.6).toFixed(2)}vw)` }}>
+              {s.name.toUpperCase()}
+            </h2>
+          </div>
+          <div className={styles.backdropRow}>
+            <div className={styles.backdropFoot}>
+              <p className={styles.backdropText}>{s.text}</p>
+              <More href={s.href} />
+            </div>
             {s.insets.map((p) => (
-              <Photo key={p.src} photo={p} className={styles.print} />
+              <Photo key={p.src} photo={p} className={styles.backdropPhoto} />
             ))}
           </div>
-          <div className={styles.backdropFoot}>
-            <p className={styles.backdropText}>{s.text}</p>
-            <More href={s.href} />
-          </div>
-        </div>
+        </>
       );
       break;
 
@@ -101,7 +107,6 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
         <div className={styles.vertical}>
           <h2 className={styles.verticalName}>{s.name.toUpperCase()}</h2>
           <Photo photo={s.photos[0]} className={styles.vMain} />
-          {s.photos[1] && <Photo photo={s.photos[1]} className={`${styles.print} ${styles.vSecond}`} />}
           <div className={styles.vText}>
             <span className={styles.meta}>{s.meta}</span>
             <p className={styles.vLede}>{s.text}</p>
@@ -111,6 +116,7 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
               ))}
             </ul>
             <More href={s.href} />
+            {s.photos[1] && <Photo photo={s.photos[1]} className={styles.vSecond} />}
           </div>
         </div>
       );
@@ -121,16 +127,25 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
         <div className={styles.mosaic}>
           <div className={styles.mosaicHead}>
             <h2 className={styles.mosaicTitle}>{s.heading}</h2>
-            <p className="t-note">{s.text}</p>
+            <div className={styles.mosaicAside}>
+              <p className="t-note">{s.text}</p>
+              {/* The colours sampled from the first tiles: flat squares on the
+                  paper, no border, named beneath */}
+              <ul className={styles.chips}>
+                {s.colors.map((c) => (
+                  <li key={c.hex}>
+                    <span className={styles.chip} style={{ background: c.hex }} aria-hidden="true" />
+                    <span className={styles.chipName}>{c.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className={styles.tiles}>
-            {s.items.map((m, i) => (
+            {s.items.map((m) => (
               <figure key={m.name} className={styles.tile}>
                 <Photo photo={m.photo} />
                 <figcaption className={styles.tileName}>{m.name}</figcaption>
-                {s.colors[i] && (
-                  <span className={styles.chip} style={{ background: s.colors[i].hex }} title={`${s.colors[i].name} ${s.colors[i].hex}`} aria-hidden="true" />
-                )}
               </figure>
             ))}
           </div>

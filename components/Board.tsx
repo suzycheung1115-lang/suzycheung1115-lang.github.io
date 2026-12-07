@@ -5,8 +5,9 @@ import styles from './Board.module.css';
 type Props = {
   marks?: BoardMarks;
   id?: string;
-  /** 'padded' for flowing content, 'flush' when children place themselves, 'frame' for a hero photo. */
-  variant?: 'padded' | 'flush' | 'frame';
+  /** 'padded' for flowing content, 'flush' when children place themselves
+   *  (hero photos too: no paper frame round a photo). */
+  variant?: 'padded' | 'flush';
   reveal?: boolean;
   /** The panel's theme (docs/themes.md). 'deep' and 'accent' use the project's tones. */
   tone?: ThemeName;

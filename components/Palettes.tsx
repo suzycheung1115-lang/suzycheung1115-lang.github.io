@@ -3,7 +3,7 @@ import type { BoardMarks, Material, PaletteDisplay, Photo as PhotoData, Swatch }
 import Board, { BoardIntro } from './Board';
 import { Palette, PaletteField } from './Materials';
 import Photo from './Photo';
-import { luminance, onColour, surfaceVars } from './tones';
+import { luminance, surfaceVars } from './tones';
 import styles from './Palettes.module.css';
 
 /**
@@ -216,49 +216,6 @@ export function PaletteTags({ swatches, photo, variant = 'grid', ...head }: Pale
   );
 }
 
-/* ----------------------------------------------------------------- fan -- */
-
-/** A fan deck: long chips fanned from one rivet, with a legend beside. */
-export function PaletteFan({ swatches, ...head }: PaletteProps) {
-  const n = swatches.length;
-  const step = n > 1 ? 72 / (n - 1) : 0;
-  return (
-    <Board marks={head.marks} id={head.id}>
-      <div className={styles.fanWrap}>
-        <div className={styles.fan} aria-hidden="true">
-          {swatches.map((s, i) => {
-            const { fg } = onColour(s.hex);
-            return (
-              <span key={s.hex} className={styles.blade} style={vars({ '--a': -36 + step * i, background: s.hex, color: fg })}>
-                <span className={styles.bladeText}>
-                  {s.name}
-                  <span className={styles.bladeHex}> · {s.hex}</span>
-                </span>
-                <span className={styles.bladeNo}>{no(i)}</span>
-              </span>
-            );
-          })}
-          <span className={styles.rivet} />
-        </div>
-        <div className={styles.fanText}>
-          <h2 className={styles.big}>{head.heading}</h2>
-          {head.intro && <p className="t-note">{head.intro}</p>}
-          <ol className={styles.fanLegend}>
-            {swatches.map((s, i) => (
-              <li key={s.hex}>
-                <span className={styles.fanChip} style={{ background: s.hex }} />
-                <span className={styles.legendNo}>{no(i)}</span>
-                <span className="t-label">{s.name}</span>
-                <span className={styles.hexInline}>{s.hex}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </Board>
-  );
-}
-
 /* ---------------------------------------------------------- proportion -- */
 
 /** One bar, each colour as wide as its share of the rooms, with the names
@@ -369,8 +326,6 @@ export function PaletteSection({ display, ...p }: PaletteProps & { display: Pale
       return <PaletteStrips {...p} variant={display.variant} text={display.text ?? p.text} />;
     case 'tags':
       return <PaletteTags {...p} variant={display.variant} />;
-    case 'fan':
-      return <PaletteFan {...p} />;
     case 'proportion':
       return <PaletteProportion {...p} />;
     case 'index':

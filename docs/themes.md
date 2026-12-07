@@ -63,7 +63,7 @@ Nothing below has been changed, so the site looks the same. Each is a proposal f
 
 ## Palette displays
 
-A project's `palette` section can be drawn in ten ways (`components/Palettes.tsx`, plus `Palette` and `PaletteField` in `components/Materials.tsx`). Every display takes the same data, the section's `swatches` (`name`, `hex`, optional `note` and `share`) and `photo`, plus the page's material samples and opening lede, so any project can switch style with one line in `content/projects.ts`:
+A project's `palette` section can be drawn in nine ways, all of them straight (no fanned or tilted chips) (`components/Palettes.tsx`, plus `Palette` and `PaletteField` in `components/Materials.tsx`). Every display takes the same data, the section's `swatches` (`name`, `hex`, optional `note` and `share`) and `photo`, plus the page's material samples and opening lede, so any project can switch style with one line in `content/projects.ts`:
 
 ```ts
 { type: 'palette', style: 'overlay', variant: 'cascade', … }
@@ -80,12 +80,11 @@ A project's `palette` section can be drawn in ten ways (`components/Palettes.tsx
 | `strips` (`material`) | Material crops alternating with flat colours | Projects whose character is texture (fabric, stone) | Quiet Drape |
 | `tags` (`grid`) | Paint-chip hang tags with a punched hole, number, colour square, name and hex, on the ground | Soft, pastel or plaster palettes | Soft Glow |
 | `tags` (`scatter`) | The tags scattered upright over the photo, at staggered heights | Colourful tile or paint selections | Sage & Sky |
-| `fan` | A fan deck of long chips from one rivet, legend beside | Tonal ranges (oaks, creams) | Sunlit Oak |
 | `proportion` | One bar, each colour as wide as its share (`share`, else most-used first) | Minimal palettes of few colours | Clean Lines |
 | `index` | A numbered list: large numerals in the project's deep tone, a colour bar, name, hex, note | Classic, high-contrast palettes | Modern Classic |
-| `column` (`flip`) | A column of colour blocks sized by share beside a tall photo | Portrait photos | Stone & Water |
+| `column` (`flip`) | A column of colour blocks sized by share beside a tall photo; `flip` puts the photo on the right | Portrait photos; tonal ranges (oaks, creams) | Stone & Water; Sunlit Oak (flip, beside the portrait galley photo) |
 
-No two neighbouring projects in Selected Works share a display. Every style and variant is drawn on `/library/` with real data.
+No two neighbouring projects in Selected Works share a display (Sunlit Oak's column sits between Modern Classic's index and Clean Lines' proportion bar). The `fan` deck was removed in December 2026: Suzy asked to "always keep straight display". Every style and variant is drawn on `/library/` with real data.
 
 ### Text on a palette colour
 
@@ -143,6 +142,8 @@ Set `page.tones: { deep: '#…', accent: '#…' }` on a project to choose them b
 - Take colours from the project's own photographs and palette. Don't invent new ones.
 - Keep the type: Cormorant Garamond for display, EB Garamond for text, spaced small-caps labels. A theme changes colour only, never fonts or spacing.
 - Check contrast before using a theme for body text. On a colour block, keep the copy short and the type large.
-- Keep everything upright. Suzy (December 2026) doesn't like tilted or crooked placements: photos, prints, tags and cards sit square to the page, and variety comes from size and position on a clear grid. The palette `fan` deck is the one exception still in place, pending her answer.
-- Don't lay small framed photos over a large photo on project pages. Extra photos stand on their own, borderless (see SplitThumbs).
+- Keep everything upright. Suzy (December 2026) doesn't like tilted or crooked placements: photos, tags, cards and colour chips sit square to the page, and variety comes from size and position on a clear grid. The only `rotate()` allowed is `rotate(180deg)` with `writing-mode`, for vertical text.
+- Don't lay small photos over a large photo, on project pages or on the home page. Extra photos stand on their own beside or below the big one, borderless, at varied sizes on a clear grid (see SplitThumbs, the home spreads and the Scatter board).
+- No white or paper borders, frames or mats on any photo or colour chip ("I don't like any white borders", December 2026). Photos and chips sit edge to edge on the paper or the colour block. The paint-chip hang tags of the `tags` palette are white cards by design and stay. Soft drop shadows are not borders: the material-collage pieces, overlay palette cards, tags and the overlay room card keep theirs.
+- `npm run check:layout` (`scripts/check-layout.mjs`) guards the two rules above: it fails on any rotate/skew other than the vertical-text 180deg, and on a white, `#fff` or `var(--paper)` border, outline or hard ring on a photo or chip selector. Allow-listed exceptions are listed at the top of the script.
 - White type over a photo (`theme-photo`) always needs a shade under it, as `HeroImage`, `Cover` and the home cover have.

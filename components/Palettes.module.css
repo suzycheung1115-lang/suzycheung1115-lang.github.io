@@ -2,7 +2,7 @@
    --on-surface variables that surfaceVars() sets on each block. */
 
 ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
-.fanLegend, .bar, .propLegend, .index, .colBlocks {
+.bar, .propLegend, .index, .colBlocks {
   list-style: none; margin: 0; padding: 0;
 }
 
@@ -65,17 +65,16 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
 .dotRow li { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .dot {
   width: clamp(96px, 12vw, 164px); aspect-ratio: 1; border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--rule);
   margin-bottom: 8px;
 }
 .dotHex { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--on-surface); }
 .ground { margin: 64px 0 0; text-align: center; }
 
-.stripsLegend li, .fanLegend li {
+.stripsLegend li {
   display: flex; align-items: baseline; gap: 14px;
   padding: 12px 0; border-bottom: 1px solid var(--rule);
 }
-.stripsLegend li .hexInline, .fanLegend li .hexInline { margin-left: auto; }
+.stripsLegend li .hexInline { margin-left: auto; }
 
 /* ---- Strips ---- */
 .stripsHead { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 40px; }
@@ -125,32 +124,6 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
 .tagPhoto { position: absolute; inset: 0; }
 .tagsOver { position: absolute; inset: 0; }
 .tagsOver .tag { position: absolute; width: 12%; }
-
-/* ---- Fan deck ---- */
-.fanWrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
-.fan { --spread: 1; --h: 420px; --w: 88px; position: relative; height: calc(var(--h) + 60px); }
-.blade {
-  position: absolute; left: 50%; bottom: 20px;
-  width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
-  transform-origin: 50% calc(100% - 28px);
-  transform: rotate(calc(var(--a) * var(--spread) * 1deg));
-  box-shadow: 0 6px 20px rgba(40, 30, 20, 0.16);
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: 18px 0 56px;
-}
-.bladeText {
-  writing-mode: vertical-rl;
-  font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-  white-space: nowrap;
-}
-.bladeNo { font-family: var(--font-display); font-style: italic; font-size: 18px; }
-.rivet {
-  position: absolute; left: 50%; bottom: 48px; width: 16px; height: 16px; margin: 0 0 -8px -8px;
-  border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1px var(--ink-mute), 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-.fanText { display: flex; flex-direction: column; gap: 16px; }
-.fanLegend { margin-top: 24px; border-top: 1px solid var(--rule); }
-.fanChip { width: 14px; height: 14px; flex: none; align-self: center; }
 
 /* ---- Proportion bar ---- */
 .propHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
@@ -233,8 +206,6 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
   }
   .tagsOver .tag { position: relative; left: auto !important; top: auto !important; width: auto; }
 
-  .fanWrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .fan { --spread: 0.78; --h: 280px; --w: 60px; }
   .blade { padding: 12px 0 48px; }
   .bladeText { font-size: 10px; letter-spacing: 0.12em; }
   .bladeHex { display: none; }

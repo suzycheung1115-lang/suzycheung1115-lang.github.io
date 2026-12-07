@@ -31,7 +31,7 @@ export function toneVars(project: Project): Record<string, string> {
 
 /* ---- Text on a colour ----
    WCAG contrast, used wherever words sit on a palette colour (field bands,
-   overlay cards, dots grounds, tags, fans). */
+   overlay cards, dots grounds, tags, column blocks). */
 
 const PAPER = '#f5f3ef';
 const BLACK = '#000000';

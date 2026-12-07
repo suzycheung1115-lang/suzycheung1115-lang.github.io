@@ -22,7 +22,7 @@ type Placed = { x: number; y: number; w: number; h?: number };
 
 export type CollageItem = Placed &
   (
-    | { kind: 'photo'; photo: Photo; framed?: boolean; overlay?: string }
+    | { kind: 'photo'; photo: Photo; overlay?: string }
     | { kind: 'text'; heading?: string; body: string[]; size?: 'small' }
     | { kind: 'panel'; heading: string; body: string; color?: string }
     | { kind: 'facts'; facts: { label: string; value: string }[] }
@@ -58,8 +58,6 @@ export type PaletteDisplay =
   /** Paint-chip hang tags with a punched hole: a 'grid' on paper, or
    *  'scatter'ed (upright, at staggered heights) over the photo. */
   | { style: 'tags'; variant?: 'grid' | 'scatter' }
-  /** A fan deck: long chips fanned from one pivot, with a legend. */
-  | { style: 'fan' }
   /** One bar, each colour as wide as its share, with a legend beneath. */
   | { style: 'proportion' }
   /** A numbered index: large numerals, a colour bar, name, hex and note. */

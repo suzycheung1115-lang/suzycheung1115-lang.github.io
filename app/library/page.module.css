@@ -202,7 +202,6 @@
 /* ---- Board and Photo demos ---- */
 
 .flushFill { height: 240px; }
-.frameFill { height: 360px; }
 
 .photoPair {
   display: grid;

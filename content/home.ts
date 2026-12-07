@@ -19,7 +19,7 @@ export const about: { height: number; items: CollageItem[] } = {
         { label: 'Bachelor of Architecture', value: 'Tianjin University' },
       ],
     },
-    { kind: 'photo', photo: ph.plaster, x: 960, y: 380, w: 150, h: 110 },
+    { kind: 'photo', photo: ph.plaster, x: 1032, y: 292, w: 136, h: 180 },
   ],
 };
 

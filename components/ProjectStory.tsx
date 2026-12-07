@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { BoardMarks, Photo as PhotoData } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
@@ -111,16 +112,23 @@ export function Room({
   );
 }
 
-/* Scatter slots, in % of the board area: [left, top, width, height]. */
-const SCATTER: [number, number, number, number][] = [
-  [0, 22, 27, 33],
-  [33, 0, 22, 30],
-  [76, 12, 24, 34],
-  [12, 62, 23, 37],
-  [50, 56, 40, 44],
-];
+/* Scatter layouts on a 12-column grid, one per number of photos, as
+   [column, column span, row, row span]. The heading and the text have
+   their own cells, so a photo can never cover them, and the last row of
+   photos closes the board, so there is no empty band at the foot. Rows
+   grow if the text needs more room. */
+type Cell = [number, number, number, number];
+const SCATTER: Record<number, { head: Cell; text: Cell; photos: Cell[] }> = {
+  1: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[6, 7, 1, 6]] },
+  2: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[6, 7, 1, 5], [2, 4, 6, 4]] },
+  3: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[6, 7, 1, 5], [2, 4, 6, 5], [7, 6, 7, 4]] },
+  4: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[7, 6, 1, 4], [1, 4, 6, 4], [5, 5, 5, 5], [10, 3, 6, 4]] },
+  5: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[7, 3, 1, 3], [10, 3, 1, 5], [5, 4, 4, 4], [1, 4, 7, 4], [6, 7, 8, 3]] },
+};
+const MAX = 5;
+const place = ([c, cs, r, rs]: Cell) => ({ '--c': c, '--cs': cs, '--r': r, '--rs': rs }) as CSSProperties;
 
-/** Several rooms scattered at different sizes, with a heading and a note. */
+/** Several rooms at different sizes on a clear grid, with a heading and a note. */
 export function Scatter({
   marks,
   heading,
@@ -134,29 +142,30 @@ export function Scatter({
   text: string[];
   items: { label: string; photo: PhotoData }[];
 }) {
+  const shown = items.slice(0, MAX);
+  const layout = SCATTER[Math.max(1, shown.length)];
   return (
     <Board marks={marks}>
       <div className={styles.scatter}>
-        <div className={styles.scatterHead}>
+        <div className={styles.scatterHead} style={place(layout.head)}>
           <h2 className={styles.scatterTitle}>{heading}</h2>
           {sub && <span className="t-label">{sub}</span>}
         </div>
-        <div className={styles.scatterText}>
+        <div className={styles.scatterText} style={place(layout.text)}>
           {text.map((t) => (
             <p key={t} className="t-body">
               {t}
             </p>
           ))}
         </div>
-        {items.slice(0, SCATTER.length).map((it, i) => {
-          const [x, y, w, h] = SCATTER[i];
-          return (
-            <figure key={it.photo.src} className={styles.scatterItem} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}>
+        {shown.map((it, i) => (
+          <figure key={it.photo.src} className={styles.scatterItem} style={place(layout.photos[i])}>
+            <div className={styles.scatterPic}>
               <Photo photo={it.photo} />
-              <figcaption className="t-label">{it.label}</figcaption>
-            </figure>
-          );
-        })}
+            </div>
+            <figcaption className="t-label">{it.label}</figcaption>
+          </figure>
+        ))}
       </div>
     </Board>
   );

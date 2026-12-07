@@ -9,7 +9,6 @@
 
 .padded { padding: 104px var(--board-pad-x) 96px; }
 .flush { overflow: hidden; }
-.frame { padding: 28px; }
 
 .topLeft, .topRight, .signature { position: absolute; z-index: 2; }
 .topLeft { left: 40px; top: 32px; }
@@ -26,7 +25,6 @@
 
 @media (max-width: 860px) {
   .padded { padding: 80px 20px 64px; }
-  .frame { padding: 12px; }
   .topLeft { left: 20px; top: 24px; }
   .topRight { right: 20px; top: 24px; }
   .signature { right: 20px; bottom: 20px; }

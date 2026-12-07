@@ -8,7 +8,9 @@
     "start": "npx serve out",
     "photos": "node scripts/photos.mjs",
     "check:photos": "node scripts/check-photos.mjs",
-    "typecheck": "tsc --noEmit"
+    "check:layout": "node scripts/check-layout.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run check:layout && npm run build && npm run check:photos"
   },
   "dependencies": {
     "next": "^16.5.0",

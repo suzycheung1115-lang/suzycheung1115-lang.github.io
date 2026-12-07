@@ -6,8 +6,6 @@
 .textSmall { gap: 8px; }
 .textSmall :global(.t-title) { font-size: 18px; letter-spacing: 0.18em; }
 
-.framed { border: 10px solid var(--paper); }
-
 .overlay {
   position: absolute;
   inset: 0;

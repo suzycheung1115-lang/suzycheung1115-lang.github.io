@@ -40,7 +40,7 @@ function Piece({ item }: { item: CollageItem }) {
     case 'photo':
       return (
         <>
-          <Photo photo={item.photo} className={item.framed ? styles.framed : undefined} />
+          <Photo photo={item.photo} />
           {item.overlay && (
             <span className={`theme-photo ${styles.overlay}`} aria-hidden="true">
               {item.overlay}

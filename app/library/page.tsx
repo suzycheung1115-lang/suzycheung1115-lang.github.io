@@ -123,16 +123,16 @@ const PALETTES: { style: PaletteStyle; name: string; file: string; about: string
   { style: 'dots', name: 'PaletteDots', file: 'components/Palettes.tsx', about: "A centred row of circles on a ground of one of the project's own colours (`ground`, default the darkest), hex and name beneath each.", variants: ['row'], fallback: 'quiet-walnut' },
   { style: 'strips', name: 'PaletteStrips', file: 'components/Palettes.tsx', about: "Tall strips side by side above a concept paragraph (`text`, else the page's opening lede) and a numbered legend. Flat colours, or the page's material crops alternating with its colours.", variants: ['flat', 'material'], fallback: 'soft-light' },
   { style: 'tags', name: 'PaletteTags', file: 'components/Palettes.tsx', about: 'Paint-chip hang tags: a punched hole, number, colour square, name and hex. A row on the ground, or scattered upright over the photo at staggered heights.', variants: ['grid', 'scatter'], fallback: 'soft-glow' },
-  { style: 'fan', name: 'PaletteFan', file: 'components/Palettes.tsx', about: 'A fan deck: long chips fanned from one rivet, name and hex along each, with a legend beside.', fallback: 'sunlit-oak' },
   { style: 'proportion', name: 'PaletteProportion', file: 'components/Palettes.tsx', about: "One bar, each colour as wide as its share of the rooms (`swatch.share`, else most-used first), names in step beneath.", fallback: 'clean-lines' },
   { style: 'index', name: 'PaletteIndex', file: 'components/Palettes.tsx', about: "A numbered colour index: large numerals in the project's deep tone, a colour bar, name, hex and note.", fallback: 'modern-classic' },
-  { style: 'column', name: 'PaletteColumn', file: 'components/Palettes.tsx', about: 'A column of colour blocks, sized by share, beside a tall photo. `flip` puts the photo on the right.', fallback: 'stone-and-water' },
+  { style: 'column', name: 'PaletteColumn', file: 'components/Palettes.tsx', about: 'A column of colour blocks, sized by share, beside a tall photo. `flip` puts the photo on the right.', variants: ['plain', 'flip'], fallback: 'stone-and-water' },
 ];
 const DEFAULT_VARIANT: Partial<Record<PaletteStyle, string>> = { overlay: 'left', dots: 'row', strips: 'flat', tags: 'grid' };
 
 /** 'style/variant' of a palette section, with defaults filled in. */
 const key = (s: PaletteDisplay) => {
   const style = s.style ?? 'chips';
+  if (s.style === 'column') return `column/${s.flip ? 'flip' : 'plain'}`;
   return `${style}/${('variant' in s && s.variant) || DEFAULT_VARIANT[style] || ''}`;
 };
 
@@ -172,7 +172,7 @@ function paletteEntries(): Entry[] {
         const user = withPages.find((p) => key(paletteOf(p).s) === k);
         const project = user ?? withPages.find((p) => p.slug === d.fallback) ?? withPages[0];
         const { s, props } = paletteOf(project);
-        const display = (user ? s : { style: d.style, variant: v }) as PaletteDisplay;
+        const display = (user ? s : d.style === 'column' ? { style: 'column', flip: v === 'flip' } : { style: d.style, variant: v }) as PaletteDisplay;
         return {
           label: v ?? d.style,
           note: user ? project.name : `${project.name} (demo; not on its page)`,
@@ -227,8 +227,8 @@ const scatters = withPages
   .map((p) => ({ project: p, s: p.page!.sections.find((s): s is Of<'scatter'> => s.type === 'scatter') }))
   .filter((x): x is { project: Project; s: Of<'scatter'> } => !!x.s)
   .sort((a, b) => b.s.items.length - a.s.items.length);
-const scatterMost = scatters[0];
-const scatterFew = scatters.at(-1) !== scatters[0] ? scatters.at(-1) : undefined;
+/** One scatter board per photo count: each count has its own grid layout. */
+const scatterByCount = scatters.filter((x, i) => scatters.findIndex((y) => y.s.items.length === x.s.items.length) === i);
 const overview = find('overview');
 const collages = sections.filter(({ s }) => s.type === 'collage') as { project: Project; s: Of<'collage'> }[];
 const list = find('materials', (s) => (s.style ?? 'list') === 'list');
@@ -247,12 +247,11 @@ const groups: Group[] = [
         name: 'Board',
         file: 'components/Board.tsx',
         about: 'The paper panel every section sits on, with labels in its corners.',
-        props: ['marks { topLeft, topRight, signature }', "variant: 'padded' | 'flush' | 'frame'", "tone: ThemeName (default 'paper'; see Themes)", 'reveal', 'id'],
+        props: ['marks { topLeft, topRight, signature }', "variant: 'padded' | 'flush'", "tone: ThemeName (default 'paper'; see Themes)", 'reveal', 'id'],
         usedIn: ['Every page: wraps every section, spread and cover'],
         variants: [
           { label: 'padded · paper', note: 'Flowing content', node: <Board marks={{ topLeft: 'Top left', topRight: 'Top right', signature: 'Signature' }}><BoardIntro heading="Padded board" intro="104px above, 96px below, the page margin at the sides" /></Board> },
           { label: 'flush', note: 'Children place themselves; no padding', node: <Board variant="flush" marks={{ topLeft: 'Flush', signature: 'Yan' }}><div className={styles.flushFill}><Photo photo={ph.plaster} /></div></Board> },
-          { label: 'frame', note: 'A 28px paper frame round a photo', node: <Board variant="frame"><div className={styles.frameFill}><Photo photo={sageSky.page!.hero} /></div></Board> },
           ...opt(boardDeep, ({ project }) => ({ label: 'tone · deep', note: `${project.name} tones`, project, node: <Board tone="deep" marks={{ topLeft: 'Deep', topRight: project.name, signature: 'Yan' }}><BoardIntro heading="Deep tone" intro="The project's darkest colour; text follows it" /></Board> })),
           ...opt(boardAccent, ({ project }) => ({ label: 'tone · accent', note: `${project.name} tones`, project, node: <Board tone="accent" marks={{ topLeft: 'Accent', topRight: project.name, signature: 'Yan' }}><BoardIntro heading="Accent tone" intro="The project's brightest colour" /></Board> })),
         ],
@@ -434,12 +433,11 @@ const groups: Group[] = [
         id: 'scatter',
         name: 'Scatter',
         file: 'components/ProjectStory.tsx',
-        about: 'Several rooms as photos of different sizes scattered over the board (up to five).',
+        about: 'Several rooms as photos of different sizes on a 12-column grid, with a large heading top left and a short text (up to five photos; one layout per count). The heading and text have their own cells, so no photo ever covers them, and the last photos close the board, so it has no empty foot. Pairs up on phones.',
         props: ['marks', 'heading', 'sub?', 'text: string[]', 'items { label, photo }[]'],
         usedIn: usedBy('scatter'),
         variants: [
-          ...opt(scatterMost, ({ project, s }) => ({ label: `${s.items.length} photos`, note: project.name, project, node: <Scatter {...s} /> })),
-          ...opt(scatterFew, ({ project, s }) => ({ label: `${s.items.length} photos`, note: project.name, project, node: <Scatter {...s} /> })),
+          ...scatterByCount.map(({ project, s }) => ({ label: `${s.items.length} photos`, note: project.name, project, node: <Scatter {...s} /> })),
         ],
       },
       {
@@ -447,22 +445,22 @@ const groups: Group[] = [
         name: 'Collage',
         file: 'components/Collage.tsx',
         about: 'Freely placed photos, text, a colour panel and facts, in the canvas’s 1280-wide coordinates. Stacks on phones.',
-        props: ['marks?', 'height', "items: photo (framed?, overlay?) | text (size: 'small'?) | panel (color?) | facts", 'id?'],
+        props: ['marks?', 'height', "items: photo (overlay?) | text (size: 'small'?) | panel (color?) | facts", 'id?'],
         usedIn: [...usedBy('collage'), 'Home · About'],
         variants: [
           ...collages.map(({ project, s }, i) => ({ label: `photos + text ${i + 1}`, note: `${project.name}, ${s.marks.topRight ?? ''}`, project, node: <Collage marks={s.marks} height={s.height} items={s.items} /> })),
           { label: 'panel + facts', note: 'Home · About', node: <Collage marks={{ topLeft: 'About', topRight: 'Education', signature: 'Yan' }} {...about} /> },
           {
-            label: 'framed photo · overlay word',
+            label: 'overlay word',
             note: 'Item options not used yet, shown with Sage & Sky photos',
             node: (
               <Collage
                 marks={{ topLeft: 'Library', topRight: 'Collage options', signature: 'Yan' }}
                 height={520}
                 items={[
-                  { kind: 'photo', photo: ph.sageSkyKitchen, x: 112, y: 80, w: 460, h: 360, framed: true },
+                  { kind: 'photo', photo: ph.sageSkyKitchen, x: 112, y: 80, w: 460, h: 360 },
                   { kind: 'photo', photo: ph.sageSkyPrimaryBath, x: 640, y: 80, w: 300, h: 360, overlay: 'Sage' },
-                  { kind: 'text', x: 990, y: 120, w: 220, heading: 'Options', body: ['framed: true adds a paper mat. overlay prints a large word across the photo.'], size: 'small' },
+                  { kind: 'text', x: 990, y: 120, w: 220, heading: 'Options', body: ['overlay prints a large word across the photo. Photos never take a paper mat or border.'], size: 'small' },
                 ]}
               />
             ),
@@ -529,7 +527,7 @@ const groups: Group[] = [
         id: 'spread',
         name: 'Spread',
         file: 'components/Spread.tsx',
-        about: 'A magazine-style spread on the home page. The kind is set in content/home.ts.',
+        about: 'A magazine-style spread on the home page. The kind is set in content/home.ts. Extra photos stand on their own, borderless and upright, never laid over the big photo: the cover puts two beside the wordmark photo, a split sets one in its colour panel, a backdrop puts two in a row under the photo beside the text, and the vertical spread sets its second photo under the lede.',
         props: ["spread: { kind: 'cover' | 'statement' | 'split' | 'backdrop' | 'vertical' | 'mosaic', … }", 'id?'],
         usedIn: Object.entries(spreads).map(([k, s]) => `${k} (${s.kind}${s.kind === 'split' ? ` ${s.side}` : ''})`),
         variants: spreadVariants(),

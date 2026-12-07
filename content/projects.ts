@@ -465,7 +465,7 @@ export const projects: Project[] = [
         { type: 'behind', tone: 'accent', marks: { topLeft: 'Interior Design', topRight: 'Kitchen Remodel · 2026', signature: 'Sunlit Oak' }, photo: ph.sunlitOakHero, kicker: 'Galley', text: 'A closed galley was opened to the rooms around it, so light now reaches the kitchen from both sides throughout the day.' },
         {
           type: 'palette',
-          style: 'fan',
+          style: 'column', flip: true,
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sunlit Oak' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',

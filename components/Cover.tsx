@@ -69,7 +69,7 @@ export default function Cover({ name, photo, variant, meta, year, category, tagl
   }
 
   return (
-    <Board variant="frame" reveal={false}>
+    <Board variant="flush" reveal={false}>
       <div className={`theme-photo ${styles.over}`}>
         <Photo photo={photo} eager />
         <div className={styles.shade} aria-hidden="true" />

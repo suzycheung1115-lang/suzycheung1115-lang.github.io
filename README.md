@@ -12,6 +12,8 @@ npm run dev        # http://localhost:3000
 npm run build      # static site in out/
 npm run photos     # resize originals from photos-src/ into public/img/
 npm run check:photos  # after a build: every photo in public/img/ is on its project's page
+npm run check:layout  # nothing tilted, no white or paper borders on photos or colour chips
+npm run check        # typecheck, check:layout, build and check:photos in one go
 ```
 
 ## Where things live
@@ -31,11 +33,11 @@ npm run check:photos  # after a build: every photo in public/img/ is on its proj
 ## Components
 
 - `Board`: the paper panel with corner labels. Every section sits on one.
-- `Collage`: freely placed photos and text, using the canvas's coordinates. It scales with the screen and stacks on phones.
-- `HeroImage`: full-width photo with white type laid over it.
+- `Collage`: freely placed photos and text (photos never take a paper mat), using the canvas's coordinates. It scales with the screen and stacks on phones.
+- `HeroImage`: full-width photo, edge to edge of its board (no paper frame), with white type laid over it.
 - `WorksGrid`: the featured card plus thumbnails.
 - `SampleRow`, `MaterialList`, `Palette`, `DetailGrid`: material and detail boards.
-- `Palettes`: the palette displays (overlay, dots, strips, tags, fan, proportion, index, column, plus chips and field). See "Palette displays" in [docs/themes.md](docs/themes.md).
+- `Palettes`: the palette displays (overlay, dots, strips, tags, proportion, index, column, plus chips and field). See "Palette displays" in [docs/themes.md](docs/themes.md).
 - `ProjectSections`: draws a project's `sections` list in order.
 - `ProjectStory`: the overview, room and scatter boards used on most project pages.
 - `Editorial`: eight text-and-image boards after editorial studio websites, one per project page: `StudioIntro` (`intro`), `CroppedTitle` (`cropped`), `IndexGrid` (`index`), `BandDetails` (`band`), `SplitThumbs` (`split`), `TitleBehind` (`behind`), `StatementBlock` (`statement`) and `StackedName` (`stacked`). Fields they leave out (name, facts, year, material list) are filled from the project by `ProjectSections`.
@@ -53,7 +55,7 @@ Every component and its variants, drawn with real projects, is on one review pag
 1. Put its photos in `photos-src/<slug>/` and run `npm run photos`.
 2. Add the photos to `content/photos.ts`.
 3. In `content/projects.ts`, give the project a `page` with a `hero` and `sections`. Most pages use three section types: `overview` (opening sentence, description, facts), `room` (a numbered label, a caption and one or two photos, `left`, `right` or `wide`) and one editorial board (`intro`, `cropped`, `index`, `band`, `split`, `behind`, `statement` or `stacked`: words and photos together, see `content/types.ts`). Copy Charcoal & Brass as a starting point. Sage & Sky shows the collage, palette, material and detail boards.
-   Give each project its own character: choose a `cover`, a `palette` style (`chips`, `field`, `overlay`, `dots`, `strips`, `tags`, `fan`, `proportion`, `index` or `column`; see docs/themes.md), a `materials` style (`collage` with a `concept` photo, optionally `flip`), an editorial board and its tone (`paper`, `deep` or `accent`), `overlay` rooms and a `scatter` board for groups of smaller rooms. Vary the mix from project to project.
+   Give each project its own character: choose a `cover`, a `palette` style (`chips`, `field`, `overlay`, `dots`, `strips`, `tags`, `proportion`, `index` or `column`; see docs/themes.md), a `materials` style (`collage` with a `concept` photo, optionally `flip`), an editorial board and its tone (`paper`, `deep` or `accent`), `overlay` rooms and a `scatter` board for groups of smaller rooms. Vary the mix from project to project.
    Material samples are crops of the project's own photos, saved as `photos-src/<slug>/materials/<name>.png` (600x400) and run through `npm run photos`; palette colours are sampled from the same photos.
 4. Every photo of a project must appear on that project's page. After `npm run build`, run `npm run check:photos` (`scripts/check-photos.mjs`): it reads `out/works/*/index.html` and fails, listing the files, if any image under `public/img/<folder>/` is missing from `/works/<folder>/`. Two folders map to another slug: `charcoal-brass` to `charcoal-and-brass`, and the top-level `materials` to `sage-and-sky` (the `ALIAS` list in the script). Extra photos can go in a room's `photos`, a `scatter` board or an editorial board's `thumbs`.
 
@@ -65,3 +67,7 @@ Windows Application Control blocks downloaded native modules here. The workaroun
 - `scripts/photos.mjs` uses `jimp`, which is pure JavaScript, instead of `sharp`.
 
 GitHub Actions runs the same commands on Linux.
+
+## Layout rules the checks guard
+
+Suzy's standing rules (December 2026): nothing tilted or rotated (vertical text with `writing-mode` is fine), no small photo laid over a big one, and no white or paper borders, frames or mats on photos or colour chips. `npm run check:layout` (`scripts/check-layout.mjs`, offline, under a second) scans the stylesheets in `components/` and `app/` and fails on a rotate/skew other than the vertical-text `rotate(180deg)`, or on a white/`#fff`/`var(--paper)` border, outline or hard ring on a photo or chip selector. The paint-chip hang tags are allow-listed in the script. Run `npm run check` before pushing.
