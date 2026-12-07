@@ -39,20 +39,32 @@ export type Section =
   | { type: 'collage'; marks: BoardMarks; height: number; items: CollageItem[] }
   | { type: 'palette'; marks: BoardMarks; heading: string; intro: string; swatches: Swatch[]; photo: Photo }
   | { type: 'materials'; marks: BoardMarks; heading: string; intro: string; items: Material[] }
-  | { type: 'details'; marks: BoardMarks; heading: string; intro: string; feature: Photo; items: Detail[] };
+  | { type: 'details'; marks: BoardMarks; heading: string; intro: string; feature: Photo; items: Detail[] }
+  /** Opening board: a short lede, the description and the project facts. */
+  | { type: 'overview'; marks: BoardMarks; lede: string; body: string[]; facts: { label: string; value: string }[] }
+  /** One room: a numbered label, a caption and one or two photos at their
+   *  own proportions. 'left'/'right' is the side the main photo sits on;
+   *  'wide' runs it across the whole board with the text below. */
+  | { type: 'room'; marks: BoardMarks; label: string; caption?: string; photos: Photo[]; layout: 'left' | 'right' | 'wide' }
+  /** A single large sentence between rooms. */
+  | { type: 'story'; marks?: BoardMarks; text: string };
 
 export type Project = {
   slug: string;
   name: string;
+  /** Leave empty until it's known; it's left out of captions. */
   city: string;
   scope: string;
   category: 'Residential' | 'Commercial';
   year: string;
   /** Square thumbnail and card image */
   cover: Photo;
+  /** One sentence for listings */
+  summary?: string;
   /** Full project page; projects without one show in the grid only. */
   page?: {
-    tagline: string;
+    /** Short line over the hero photo; leave out to show the name alone. */
+    tagline?: string;
     hero: Photo;
     sections: Section[];
   };

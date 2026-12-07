@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import HeroImage from '@/components/HeroImage';
 import ProjectNav from '@/components/ProjectNav';
 import ProjectSections from '@/components/ProjectSections';
-import { getProject, nextProject, projectsWithPages } from '@/content/projects';
+import { getProject, nextProject, projectMeta, projectsWithPages } from '@/content/projects';
 import styles from './page.module.css';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project?.page) return {};
   return {
     title: project.name,
-    description: `${project.name} — ${project.scope}, ${project.city}. ${project.page.tagline}.`,
+    description: `${project.name} — ${projectMeta(project, ', ')}. ${project.summary ?? project.page.tagline ?? ''}`.trim(),
   };
 }
 
@@ -35,8 +35,8 @@ export default async function ProjectPage({ params }: Params) {
         height={680}
         shade="edges"
         top={<h1 className={styles.name}>{project.name.toUpperCase()}</h1>}
-        center={<p className={styles.tagline}>{page.tagline}</p>}
-        bottomLeft={`${project.city} · ${project.scope}`}
+        center={page.tagline ? <p className={styles.tagline}>{page.tagline}</p> : undefined}
+        bottomLeft={projectMeta(project)}
         bottomRight="Interior Design"
       />
       <ProjectSections sections={page.sections} />

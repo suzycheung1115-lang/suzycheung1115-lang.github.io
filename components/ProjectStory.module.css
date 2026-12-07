@@ -1,0 +1,70 @@
+/* ---- Overview ---- */
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #ddd6cc;
+}
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 0;
+  border-top: 1px solid #ddd6cc;
+}
+.facts dd { margin: 0; text-align: right; }
+
+.copy { display: flex; flex-direction: column; gap: 20px; }
+
+.lede {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+/* ---- Room ---- */
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 56px;
+  align-items: end;
+}
+.flip { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+.flip .main { order: 2; }
+
+.side { display: flex; flex-direction: column; gap: 32px; }
+
+.text { display: flex; flex-direction: column; gap: 10px; }
+
+/* Photos keep their own proportions here instead of filling a box */
+.natural { height: auto; }
+
+.wide { display: flex; flex-direction: column; gap: 28px; }
+.wide .text { max-width: 560px; }
+
+/* ---- Story ---- */
+.story {
+  max-width: 760px;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .overview, .room, .flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .flip .main { order: 0; }
+}

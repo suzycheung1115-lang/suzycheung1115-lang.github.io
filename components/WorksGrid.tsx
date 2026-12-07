@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Project } from '@/content/types';
-import { projectHref } from '@/content/projects';
+import { projectHref, projectMeta } from '@/content/projects';
 import Board, { BoardIntro } from './Board';
 import Photo from './Photo';
 import styles from './WorksGrid.module.css';
@@ -36,7 +36,7 @@ function FeaturedCard({ project }: { project: Project }) {
       <div className={styles.cardShade} aria-hidden="true" />
       <span className={styles.cardName}>{project.name.toUpperCase()}</span>
       <span className={`t-label text-light ${styles.cardMeta}`}>
-        {project.city} · {project.scope}
+        {projectMeta(project)}
       </span>
       {href && <span className={`t-note text-light ${styles.cardCta}`}>View project →</span>}
     </>
@@ -58,7 +58,7 @@ function Thumb({ project }: { project: Project }) {
       <figcaption>
         <span className="t-label">{project.name}</span>
         <span className={`t-note ${styles.sub}`}>
-          {project.city} · {project.scope}
+          {projectMeta(project)}
         </span>
       </figcaption>
     </figure>
@@ -66,7 +66,7 @@ function Thumb({ project }: { project: Project }) {
   return href ? <Link href={href} className={styles.thumbLink}>{figure}</Link> : figure;
 }
 
-const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
 function numberWord(n: number) {
   const w = words[n] ?? String(n);
   return w[0].toUpperCase() + w.slice(1);

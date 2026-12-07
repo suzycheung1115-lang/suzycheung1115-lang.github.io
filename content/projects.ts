@@ -127,3 +127,6 @@ export const nextProject = (slug: string) => {
 };
 
 export const projectHref = (p: Project) => (p.page ? `/works/${p.slug}/` : undefined);
+
+/** "City · Scope", leaving out whatever isn't known yet. */
+export const projectMeta = (p: Project, sep = ' · ') => [p.city, p.scope].filter(Boolean).join(sep);
