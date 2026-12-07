@@ -49,6 +49,7 @@ export const projects: Project[] = [
         },
         {
           type: 'palette',
+          style: 'tags', variant: 'scatter',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sage & Sky' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -142,7 +143,7 @@ export const projects: Project[] = [
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Primary bath', signature: 'Stone & Water' }, label: '03 — Primary Bath', caption: 'Dark stone walls, warm walnut and brushed brass, with a double walk-in shower and a freestanding tub under a skylight.', layout: 'left', photos: [ph.stoneAndWaterPrimaryBath, ph.stoneAndWaterPrimaryBath2] },
         {
           type: 'palette',
-          style: 'field',
+          style: 'column',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Stone & Water' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -209,7 +210,7 @@ export const projects: Project[] = [
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Quiet Walnut' }, heading: 'The Baths', sub: 'Powder · Guest · Primary', text: ['A backlit onyx vanity and wall glow amber beneath three brass pendants.', 'A walnut vanity and a backlit oval mirror against large-format gray stone.', 'A frameless glass shower in pale gray stone, a lit mirror and a floating walnut vanity.'], items: [{ label: 'Powder Room', photo: ph.quietWalnutPowderRoom }, { label: 'Powder Room', photo: ph.quietWalnutPowderRoom2 }, { label: 'Guest Bath', photo: ph.quietWalnutGuestBath }, { label: 'Primary Bath', photo: ph.quietWalnutPrimaryBath }, { label: 'Primary Bath', photo: ph.quietWalnutPrimaryBath2 }] },
         {
           type: 'palette',
-          style: 'chips',
+          style: 'dots', variant: 'row', ground: 0,
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Quiet Walnut' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -338,7 +339,7 @@ export const projects: Project[] = [
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Charcoal & Brass' }, heading: 'Quiet Rooms', sub: 'Study & three baths', text: ['A quiet workspace tucked under the roof, lit by a single skylight.', 'A black double vanity, marble walls, a glass shower and a freestanding tub.', 'A warm stone counter and fluted wood vanity under brass globe lights.', 'A marble-look tub surround, matte black fixtures and a scalloped brass mirror.'], items: [{ label: 'Study', photo: ph.charcoalAndBrassStudy }, { label: 'Primary Bath', photo: ph.charcoalAndBrassPrimaryBath }, { label: 'Guest Bath', photo: ph.charcoalAndBrassGuestBath }, { label: 'Hall Bath', photo: ph.charcoalAndBrassHallBath }] },
         {
           type: 'palette',
-          style: 'field',
+          style: 'overlay', variant: 'left',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Charcoal & Brass' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -401,7 +402,7 @@ export const projects: Project[] = [
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Modern Classic' }, heading: 'Bath & Play', sub: 'Bathrooms · Game room', text: ['A floating oak vanity with twin oval mirrors, and a bright walk-in shower in white tile and matte black.', 'The former garage, now a game room and lounge with a dark bar wall and swivel chairs.'], items: [{ label: 'Bathrooms', photo: ph.modernClassicBathrooms }, { label: 'Bathrooms', photo: ph.modernClassicBathrooms2 }, { label: 'Game Room', photo: ph.modernClassicGameRoom }, { label: 'Game Room', photo: ph.modernClassicGameRoom2 }] },
         {
           type: 'palette',
-          style: 'field',
+          style: 'index',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Modern Classic' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -462,7 +463,7 @@ export const projects: Project[] = [
         { type: 'story', tone: 'accent', marks: { signature: 'Sunlit Oak' }, text: 'A closed galley was opened to the rooms around it, so light now reaches the kitchen from both sides throughout the day.' },
         {
           type: 'palette',
-          style: 'chips',
+          style: 'fan',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sunlit Oak' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -523,7 +524,7 @@ export const projects: Project[] = [
         { type: 'story', tone: 'deep', marks: { signature: 'Clean Lines' }, text: 'Two materials, white lacquer and pale oak, and nothing more, so that proportion and alignment do the work.' },
         {
           type: 'palette',
-          style: 'field',
+          style: 'proportion',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Clean Lines' },
           heading: 'Palette',
           intro: 'Four tones taken from the photographs',
@@ -583,7 +584,7 @@ export const projects: Project[] = [
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Restroom', signature: 'Sunny Side' }, label: '03 — Restroom', caption: 'Yellow circle tile, sage walls and a softly backlit oval mirror.', layout: 'right', photos: [ph.sunnySideRestroom] },
         {
           type: 'palette',
-          style: 'field',
+          style: 'dots', variant: 'cluster', ground: 0,
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sunny Side' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -647,7 +648,7 @@ export const projects: Project[] = [
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Consultation', signature: 'Warm Shadow' }, label: '03 — Consultation', caption: 'A quiet desk beside the sample wall, lit by daylight from the garden side.', layout: 'left', photos: [ph.warmShadowConsultation] },
         {
           type: 'palette',
-          style: 'field',
+          style: 'overlay', variant: 'cascade',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Warm Shadow' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -705,7 +706,7 @@ export const projects: Project[] = [
         },
         {
           type: 'palette',
-          style: 'chips',
+          style: 'tags', variant: 'grid',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Soft Glow' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -824,7 +825,8 @@ export const projects: Project[] = [
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Event space', signature: 'Quiet Drape' }, label: '02 — Event Space', caption: 'An open room for talks and workshops, framed by sheer curtains and ring lights.', layout: 'overlay', photos: [ph.quietDrapeEventSpace] },
         {
           type: 'palette',
-          style: 'field',
+          style: 'strips', variant: 'material',
+          text: 'Concrete, pale oak and sheer white keep the showroom quiet, so the fabrics carry the colour. Grey and linen come from the samples themselves; oak shelving and pleated sample tables add warmth without competing with what hangs on them.',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Quiet Drape' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',
@@ -888,7 +890,7 @@ export const projects: Project[] = [
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Soft Light' }, heading: 'Private Rooms', sub: 'Gallery · Bath · Bedroom', text: ['A beamed hallway with a built-in window seat, washed in daylight along its length.', 'A freestanding tub and a marble walk-in shower, continuing the vanity\'s soft backlit palette.', 'Oak shelving wraps the fireplace wall, opposite a deep window seat over the trees.'], items: [{ label: 'Gallery', photo: ph.softLightGallery }, { label: 'Primary Bath', photo: ph.softLightPrimaryBath }, { label: 'Bedroom', photo: ph.softLightBedroom }, { label: 'Bedroom', photo: ph.softLightBedroom2 }] },
         {
           type: 'palette',
-          style: 'chips',
+          style: 'overlay', variant: 'right',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Soft Light' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',

@@ -6,7 +6,8 @@ import Board, { BoardIntro } from '@/components/Board';
 import Collage from '@/components/Collage';
 import Cover from '@/components/Cover';
 import HeroImage from '@/components/HeroImage';
-import { DetailGrid, MaterialCollage, MaterialList, Palette, PaletteField, SampleRow } from '@/components/Materials';
+import { DetailGrid, MaterialCollage, MaterialList, SampleRow } from '@/components/Materials';
+import { PaletteSection } from '@/components/Palettes';
 import Photo from '@/components/Photo';
 import ProjectNav from '@/components/ProjectNav';
 import { Overview, Room, Scatter, Story } from '@/components/ProjectStory';
@@ -17,7 +18,7 @@ import { toneVars } from '@/components/tones';
 import { about, spreads } from '@/content/home';
 import { photos as ph } from '@/content/photos';
 import { nextProject, projectMeta, projects } from '@/content/projects';
-import type { CollageItem, Project, Section } from '@/content/types';
+import type { CollageItem, PaletteDisplay, PaletteStyle, Project, Section } from '@/content/types';
 import homeStyles from '../page.module.css';
 import workStyles from '../works/[slug]/page.module.css';
 import styles from './page.module.css';
@@ -109,6 +110,79 @@ const typeStyles = [
   { cls: 't-mark', use: 'The YAN wordmark in header and footer', sample: 'YAN' },
 ];
 
+
+/* ------------------------------------------------------------ palettes -- */
+
+/** Every palette display (components/Palettes.tsx), its variants, and the
+ *  project drawn when no page uses a variant yet. */
+const PALETTES: { style: PaletteStyle; name: string; file: string; about: string; variants?: string[]; fallback: string }[] = [
+  { style: 'chips', name: 'Palette', file: 'components/Materials.tsx', about: 'Colour cards beside the photo they were drawn from, an accent square over its corner. The default.', fallback: 'garden-light' },
+  { style: 'field', name: 'PaletteField', file: 'components/Materials.tsx', about: 'Tall bands edge to edge, widest first, numbered and named inside each band.', fallback: 'cocoa-lounge' },
+  { style: 'overlay', name: 'PaletteOverlay', file: 'components/Palettes.tsx', about: 'Colour cards over the full-bleed photo, name in spaced caps and hex in italic, each in ink or paper by contrast. A column on the left, right or centre, or a staggered cascade.', variants: ['left', 'right', 'centre', 'cascade'], fallback: 'quiet-drape' },
+  { style: 'dots', name: 'PaletteDots', file: 'components/Palettes.tsx', about: "Circles on a ground of one of the project's own colours (`ground`, default the darkest). A centred row with hex beneath, or an overlapping cluster with a numbered legend.", variants: ['row', 'cluster'], fallback: 'quiet-walnut' },
+  { style: 'strips', name: 'PaletteStrips', file: 'components/Palettes.tsx', about: "Tall strips side by side above a concept paragraph (`text`, else the page's opening lede) and a numbered legend. Flat colours, or the page's material crops alternating with its colours.", variants: ['flat', 'material'], fallback: 'soft-light' },
+  { style: 'tags', name: 'PaletteTags', file: 'components/Palettes.tsx', about: 'Paint-chip hang tags: a punched hole, number, colour square, name and hex. A row on the ground, or tilted and scattered over the photo.', variants: ['grid', 'scatter'], fallback: 'soft-glow' },
+  { style: 'fan', name: 'PaletteFan', file: 'components/Palettes.tsx', about: 'A fan deck: long chips fanned from one rivet, name and hex along each, with a legend beside.', fallback: 'sunlit-oak' },
+  { style: 'proportion', name: 'PaletteProportion', file: 'components/Palettes.tsx', about: "One bar, each colour as wide as its share of the rooms (`swatch.share`, else most-used first), names in step beneath.", fallback: 'clean-lines' },
+  { style: 'index', name: 'PaletteIndex', file: 'components/Palettes.tsx', about: "A numbered colour index: large numerals in the project's deep tone, a colour bar, name, hex and note.", fallback: 'modern-classic' },
+  { style: 'column', name: 'PaletteColumn', file: 'components/Palettes.tsx', about: 'A column of colour blocks, sized by share, beside a tall photo. `flip` puts the photo on the right.', fallback: 'stone-and-water' },
+];
+const DEFAULT_VARIANT: Partial<Record<PaletteStyle, string>> = { overlay: 'left', dots: 'row', strips: 'flat', tags: 'grid' };
+
+/** 'style/variant' of a palette section, with defaults filled in. */
+const key = (s: PaletteDisplay) => {
+  const style = s.style ?? 'chips';
+  return `${style}/${('variant' in s && s.variant) || DEFAULT_VARIANT[style] || ''}`;
+};
+
+/** A project's palette section, its material samples and its lede. */
+function paletteOf(p: Project) {
+  const ss = p.page!.sections;
+  const s = ss.find((x): x is Of<'palette'> => x.type === 'palette')!;
+  return {
+    s,
+    props: {
+      marks: s.marks,
+      heading: s.heading,
+      intro: s.intro,
+      swatches: s.swatches,
+      photo: s.photo,
+      materials: ss.find((x): x is Of<'materials'> => x.type === 'materials')?.items,
+      text: ss.find((x): x is Of<'overview'> => x.type === 'overview')?.lede,
+    },
+  };
+}
+
+function paletteEntries(): Entry[] {
+  return PALETTES.map((d) => {
+    const variants = d.variants ?? [undefined];
+    return {
+      id: `palette-${d.style}`,
+      name: d.name,
+      file: d.file,
+      about: `${d.about} A palette section with style '${d.style}'.`,
+      props: ['marks', 'heading', 'intro', 'swatches { name, hex, note?, share? }[]', 'photo', 'materials', 'text', ...(d.variants ? ['variant'] : []), ...(d.style === 'dots' ? ['ground'] : []), ...(d.style === 'column' ? ['flip'] : [])],
+      usedIn: variants.map((v) => {
+        const names = usedBy('palette', (s) => key(s) === `${d.style}/${v ?? ''}`);
+        return v ? `${v}: ${names.join(', ') || 'not used yet'}` : names.join(', ') || 'Not used yet';
+      }),
+      variants: variants.map((v): Variant => {
+        const k = `${d.style}/${v ?? ''}`;
+        const user = withPages.find((p) => key(paletteOf(p).s) === k);
+        const project = user ?? withPages.find((p) => p.slug === d.fallback) ?? withPages[0];
+        const { s, props } = paletteOf(project);
+        const display = (user ? s : { style: d.style, variant: v }) as PaletteDisplay;
+        return {
+          label: v ?? d.style,
+          note: user ? project.name : `${project.name} (demo; not on its page)`,
+          project,
+          node: <PaletteSection display={display} {...props} />,
+        };
+      }),
+    };
+  });
+}
+
 /* --------------------------------------------------------------- groups -- */
 
 const roomLeft = find('room', (s) => s.layout === 'left' && s.photos.length > 1);
@@ -128,8 +202,6 @@ const scatterMost = scatters[0];
 const scatterFew = scatters.at(-1) !== scatters[0] ? scatters.at(-1) : undefined;
 const overview = find('overview');
 const collages = sections.filter(({ s }) => s.type === 'collage') as { project: Project; s: Of<'collage'> }[];
-const chips = find('palette', (s) => (s.style ?? 'chips') === 'chips');
-const field = find('palette', (s) => s.style === 'field');
 const list = find('materials', (s) => (s.style ?? 'list') === 'list');
 const mcol = find('materials', (s) => s.style === 'collage' && !s.flip && !!s.concept);
 const mflip = find('materials', (s) => s.style === 'collage' && !!s.flip);
@@ -388,24 +460,7 @@ const groups: Group[] = [
     id: 'materials',
     title: 'Materials & palette',
     entries: [
-      {
-        id: 'palette',
-        name: 'Palette',
-        file: 'components/Materials.tsx',
-        about: "Colour chips beside the photo they were drawn from. A palette section with style 'chips' (or no style).",
-        props: ['marks', 'heading', 'intro', 'swatches { name, hex }[]', 'photo'],
-        usedIn: usedBy('palette', (s) => (s.style ?? 'chips') === 'chips'),
-        variants: opt(chips, ({ project, s }) => ({ label: 'chips', note: project.name, project, node: <Palette marks={s.marks} heading={s.heading} intro={s.intro} swatches={s.swatches} photo={s.photo} /> })),
-      },
-      {
-        id: 'palette-field',
-        name: 'PaletteField',
-        file: 'components/Materials.tsx',
-        about: "Colours as tall bands edge to edge, widest first. A palette section with style 'field'.",
-        props: ['marks', 'heading', 'intro', 'swatches { name, hex }[]'],
-        usedIn: usedBy('palette', (s) => s.style === 'field'),
-        variants: opt(field, ({ project, s }) => ({ label: 'field', note: project.name, project, node: <PaletteField marks={s.marks} heading={s.heading} intro={s.intro} swatches={s.swatches} /> })),
-      },
+      ...paletteEntries(),
       {
         id: 'material-list',
         name: 'MaterialList',
@@ -552,8 +607,15 @@ function spreadVariants(): Variant[] {
 function DispatchTable() {
   const rows: { type: string; option: string; to: string; anchor: string; used: string[] }[] = [
     { type: 'collage', option: '', to: 'Collage', anchor: 'collage', used: usedBy('collage') },
-    { type: 'palette', option: "style 'chips' (default)", to: 'Palette', anchor: 'palette', used: usedBy('palette', (s) => (s.style ?? 'chips') === 'chips') },
-    { type: 'palette', option: "style 'field'", to: 'PaletteField', anchor: 'palette-field', used: usedBy('palette', (s) => s.style === 'field') },
+    ...PALETTES.flatMap((d) =>
+      (d.variants ?? [undefined]).map((v) => ({
+        type: 'palette',
+        option: `style '${d.style}'${d.style === 'chips' ? ' (default)' : ''}${v ? `, variant '${v}'` : ''}`,
+        to: d.name,
+        anchor: `palette-${d.style}`,
+        used: usedBy('palette', (s) => key(s) === `${d.style}/${v ?? ''}`),
+      })),
+    ),
     { type: 'materials', option: "style 'list' (default)", to: 'MaterialList', anchor: 'material-list', used: usedBy('materials', (s) => (s.style ?? 'list') === 'list') },
     { type: 'materials', option: "style 'collage', concept, flip", to: 'MaterialCollage', anchor: 'material-collage', used: usedBy('materials', (s) => s.style === 'collage') },
     { type: 'details', option: '', to: 'DetailGrid', anchor: 'detail-grid', used: usedBy('details') },

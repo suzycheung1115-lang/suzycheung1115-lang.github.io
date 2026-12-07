@@ -1,6 +1,7 @@
 import type { BoardMarks, Detail, Material, Photo as PhotoData, Swatch } from '@/content/types';
 import Board, { BoardIntro } from './Board';
 import Photo from './Photo';
+import { onColour } from './tones';
 import styles from './Materials.module.css';
 
 type Head = { marks?: BoardMarks; heading: string; intro?: string; id?: string };
@@ -86,7 +87,8 @@ export function DetailGrid({ feature, items, ...head }: Head & { feature: PhotoD
   );
 }
 
-/** Colours as tall bands edge to edge, widest first, named inside each band. */
+/** Colours as tall bands edge to edge, widest first, named inside each band
+ *  in ink or paper, whichever passes contrast (onColour). */
 export function PaletteField({ swatches, ...head }: Head & { swatches: Swatch[] }) {
   const weights = [2.6, 1.8, 1.3, 1, 0.8];
   return (
@@ -97,7 +99,7 @@ export function PaletteField({ swatches, ...head }: Head & { swatches: Swatch[] 
       </div>
       <ul className={styles.field}>
         {swatches.map((s, i) => (
-          <li key={s.hex} style={{ background: s.hex, flexGrow: weights[i] ?? 1, color: light(s.hex) ? 'var(--ink)' : 'var(--paper)' }}>
+          <li key={s.hex} style={{ background: s.hex, flexGrow: weights[i] ?? 1, color: onColour(s.hex).fg }}>
             <span className={styles.fieldNo}>{String(i + 1).padStart(2, '0')}</span>
             <span className={styles.fieldName}>
               <span className={styles.fieldLabel}>{s.name}</span>
@@ -109,11 +111,6 @@ export function PaletteField({ swatches, ...head }: Head & { swatches: Swatch[] 
     </Board>
   );
 }
-
-const light = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 150;
-};
 
 /* Where each sample sits on the collage, in % of the board area:
    [left, top, width, height]. The concept photo takes the first slot. */

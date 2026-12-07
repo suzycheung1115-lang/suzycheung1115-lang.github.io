@@ -59,9 +59,14 @@ export const contrast = (a: string, b: string) => {
 export function onColour(hex: string, size: 'small' | 'large' = 'small') {
   const need = size === 'large' ? 3 : 4.5;
   const inkFirst = contrast(hex, INK) >= contrast(hex, PAPER);
-  let fg = inkFirst ? INK : PAPER;
-  for (let t = 0.1; contrast(hex, fg) < need && t <= 1.0001; t += 0.1) fg = mix(inkFirst ? INK : PAPER, inkFirst ? BLACK : WHITE, t);
-  return { fg, ratio: contrast(hex, fg), dark: inkFirst };
+  const sides = inkFirst ? [[INK, BLACK], [PAPER, WHITE]] : [[PAPER, WHITE], [INK, BLACK]];
+  // Step both ends outward together; the first colour that passes wins
+  for (let t = 0; t <= 1.0001; t += 0.05)
+    for (const [from, to] of sides) {
+      const fg = mix(from, to, t);
+      if (contrast(hex, fg) >= need) return { fg, ratio: contrast(hex, fg), dark: from === INK };
+    }
+  return { fg: BLACK, ratio: contrast(hex, BLACK), dark: true };
 }
 
 /** CSS variables that make a block of `hex` a theme: its surface and the

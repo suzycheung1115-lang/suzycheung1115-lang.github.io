@@ -1,0 +1,416 @@
+/* Editorial text-and-image boards (components/Editorial.tsx).
+   Colours read the theme variables, so each board follows its tone;
+   giant type takes the project's --deep tone on paper. */
+
+.deep { color: var(--deep); }
+.onSurface { color: var(--on-surface); }
+.italic { font-style: italic; }
+
+.kicker { display: block; margin-bottom: 14px; letter-spacing: 0.32em; color: var(--on-surface-mute); }
+
+/* A short list set in the text face, one item per line */
+.list {
+  margin: 0; padding: 0; list-style: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--on-surface-soft);
+}
+
+/* ============================================ 1. StudioIntro ==== */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    'index index'
+    'field field'
+    'copy .'
+    'foot foot';
+  padding: 80px 40px 72px;
+}
+.introIndex {
+  grid-area: index;
+  display: flex; flex-wrap: wrap; gap: 8px 32px;
+  margin: 0 0 16px; padding: 0 0 12px; list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+.introIndex li:first-child { margin-right: auto; }
+.introField {
+  grid-area: field;
+  position: relative;
+  height: clamp(300px, 30vw, 400px);
+  background: color-mix(in srgb, var(--on-surface) 6%, var(--surface));
+}
+.introPhotos {
+  position: absolute; top: 0; right: 0;
+  display: flex; gap: 12px;
+  height: 78%;
+}
+.introPhoto { width: auto; aspect-ratio: 4 / 5; height: 100%; }
+.introPhotos > :first-child { margin-top: 12%; height: 88%; }
+.introCopy {
+  grid-area: copy;
+  display: flex; flex-direction: column; gap: 14px;
+  max-width: 460px;
+  padding-top: 36px;
+}
+.introNote {
+  position: absolute; left: 28px; bottom: 24px;
+  max-width: 44%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+.introFoot {
+  grid-area: foot;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+  margin-top: 72px;
+}
+.introName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.introMeta { padding-bottom: 0.4em; text-align: right; letter-spacing: 0.16em; }
+
+/* ============================================ 2. CroppedTitle === */
+.crop { position: relative; padding: 80px 40px 0; }
+.cropTop {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+}
+.cropInfo { display: flex; flex-direction: column; padding-top: 8px; padding-left: 26%; }
+.cropFacts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; }
+.cropFacts dt { color: var(--on-surface-mute); letter-spacing: 0.2em; }
+.cropFacts dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--on-surface);
+}
+.cropText { margin-top: 36px; max-width: 420px; }
+.cropPhoto { width: 100%; aspect-ratio: 4 / 5; max-height: 560px; }
+.cropAside {
+  display: flex; justify-content: flex-end; align-items: baseline; gap: 40px;
+  margin-top: 20px;
+}
+.cropAside ul { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.cropAside li { letter-spacing: 0.2em; }
+/* The word sits on the board's foot; the box cuts its lower part away */
+.cropWordBox { overflow: hidden; height: 0.66em; margin-top: 8px; }
+.cropWord {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin-left: -0.04em;
+}
+
+/* ============================================ 3. IndexGrid ====== */
+.index { padding: 80px 40px 48px; }
+.indexHead {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.indexTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin-left: -0.04em;
+}
+.indexSub {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1;
+  color: var(--on-surface);
+}
+.indexText { max-width: 360px; }
+.indexGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--on-surface);
+}
+.indexGrid li {
+  display: flex; flex-direction: column; gap: 8px;
+  min-height: 300px;
+  padding: 10px 12px 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cellNo { display: flex; align-items: center; gap: 6px; letter-spacing: 0.12em; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--on-surface); }
+.cellPhoto { width: 100%; aspect-ratio: 4 / 5; }
+.cellLabel {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--on-surface);
+}
+.cellNote { font-family: var(--font-body); font-size: 13px; line-height: 1.4; color: var(--on-surface-mute); }
+
+/* ============================================ 4. BandDetails ==== */
+.band { padding: 72px 0 56px; }
+.bandIndex {
+  display: flex; gap: 40px;
+  margin: 0; padding: 0 40px 14px; list-style: none;
+}
+.bandIndex li:first-child { margin-right: auto; }
+.bandPhoto { width: 100%; height: clamp(240px, 36vw, 480px); }
+.bandBody {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 64px;
+  align-items: start;
+  padding: 40px 40px 0;
+}
+.bandHead {
+  margin: 0;
+  display: flex; flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.bandTable dl { margin: 12px 0 0; border-top: 1px solid var(--on-surface); }
+.bandTable dl div {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.bandTable dt { color: var(--on-surface-mute); letter-spacing: 0.16em; padding-top: 3px; }
+.bandTable dd { margin: 0; }
+.bandText { margin-top: 24px; }
+
+/* ============================================ 5. SplitThumbs ==== */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: min(860px, 92vh);
+}
+.splitFlip .splitMain { order: 2; }
+.splitMain { position: relative; min-height: 520px; }
+.splitPhoto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thumbs {
+  position: absolute; left: 24px; right: 24px; bottom: 24px;
+  display: flex; justify-content: center; gap: 8px;
+}
+.thumb {
+  width: 68px; height: 84px;
+  border: 4px solid var(--paper);
+  box-shadow: 0 10px 24px rgba(30, 22, 16, 0.22);
+}
+.splitText {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 48px;
+  padding: 88px 48px 80px;
+  text-align: center;
+}
+.splitTitle {
+  margin: 0;
+  display: flex; flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 4.4vw, 66px);
+  line-height: 1.02;
+}
+.splitInsetRow { display: flex; align-items: flex-end; gap: 14px; margin-top: auto; }
+.upright { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.3em; color: var(--on-surface-mute); }
+.splitInset { width: clamp(160px, 15vw, 220px); aspect-ratio: 4 / 5; }
+.splitCaption { max-width: 300px; }
+
+/* ============================================ 6. TitleBehind ==== */
+.behind { padding: 84px 40px 56px; }
+.behindWord {
+  position: relative; z-index: 0;
+  margin: 0;
+  font-size: 1em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.015em;
+  text-align: center;
+  white-space: nowrap;
+}
+.behindRow {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 32%) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.behindPhoto { width: 100%; aspect-ratio: 4 / 5; margin-top: -0.3em; max-height: 640px; }
+.behindCol { max-width: 300px; padding-top: 28px; }
+.behindRight { justify-self: end; text-align: right; }
+
+/* ============================================ 7. StatementBlock = */
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+  min-height: min(760px, 88vh);
+}
+.statementFlip .stmtBlock { order: -1; }
+.stmtSmall {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  padding: 84px 24px 40px 40px;
+}
+.stmtPhoto { width: 100%; aspect-ratio: 4 / 5; max-width: 260px; }
+.stmtFacts { margin: 0; }
+.stmtFacts div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+}
+.stmtFacts dt { color: var(--on-surface-mute); letter-spacing: 0.14em; padding-top: 2px; }
+.stmtFacts dd { margin: 0; font-family: var(--font-body); font-size: 14px; color: var(--on-surface); }
+.stmtText {
+  position: relative;
+  display: flex; flex-direction: column; gap: 22px;
+  padding: 84px 40px 72px 24px;
+}
+.stmtLead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.5vw, 36px);
+  line-height: 1.14;
+  color: var(--on-surface);
+}
+.stmtList { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--rule); }
+.stmtBlock {
+  display: flex; align-items: center; justify-content: center;
+  padding: 72px 12%;
+}
+.stmtFeature { width: 100%; aspect-ratio: 3 / 4; max-height: 600px; }
+
+/* ============================================ 8. StackedName ==== */
+.stacked {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  min-height: min(860px, 92vh);
+}
+.stackedText {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+  padding: 80px 40px 72px;
+}
+.stackedHead { position: relative; }
+.stack {
+  margin: 0;
+  display: flex; flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+.line0 { padding-left: 0; }
+.line1 { padding-left: 0; }
+.line2 { padding-left: 0.9em; font-style: italic; }
+.line3 { padding-left: 0.1em; }
+.stackedInset {
+  position: absolute; top: 0.1em; right: 0;
+  width: clamp(110px, 11vw, 150px); aspect-ratio: 4 / 5;
+}
+.stackedFoot {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px;
+  align-items: end;
+}
+.stackedNote { margin: 0; max-width: 300px; color: var(--on-surface-soft); line-height: 1.5; }
+.stackedList {
+  margin: 0; padding: 0; list-style: none;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--on-surface);
+}
+.stackedPhoto { width: 100%; height: 100%; min-height: 520px; }
+
+/* ============================================ Phones ============ */
+@media (max-width: 860px) {
+  .kicker { margin-bottom: 10px; }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'index' 'field' 'copy' 'foot';
+    padding: 64px 20px 24px;
+  }
+  .introIndex { gap: 6px 18px; }
+  .introIndex li:first-child { flex-basis: 100%; }
+  .introField { height: auto; padding-bottom: 18px; }
+  .introPhotos { position: static; justify-content: flex-end; height: 56vw; gap: 8px; }
+  .introNote { position: static; max-width: none; padding: 16px 16px 0; font-size: 24px; }
+  .introCopy { padding-top: 24px; }
+  .introFoot { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 40px; }
+  .introName { white-space: normal; font-size: var(--phone) !important; }
+  .introMeta { text-align: left; padding: 0; }
+
+  .crop { padding: 64px 20px 0; }
+  .cropTop { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .cropInfo { padding-left: 0; order: 2; }
+  .cropPhoto { order: 1; max-height: none; }
+  .cropAside { justify-content: space-between; gap: 16px; }
+  .cropAside ul { gap: 6px 16px; }
+
+  .index { padding: 64px 20px 56px; }
+  .indexHead { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .indexTitle { white-space: normal; font-size: var(--phone) !important; }
+  .indexGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .indexGrid li { min-height: 0; padding-right: 0; }
+  .cellEmpty { display: none !important; }
+
+  .band { padding: 60px 0 64px; }
+  .bandIndex { padding: 0 20px 12px; gap: 6px 16px; flex-wrap: wrap; }
+  .bandIndex li:first-child { flex-basis: 100%; }
+  .bandPhoto { height: 58vw; }
+  .bandBody { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 20px 0; }
+
+  .split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .splitFlip .splitMain { order: 0; }
+  .splitMain { min-height: 0; height: 118vw; }
+  .thumbs { left: 12px; right: 12px; bottom: 14px; gap: 6px; }
+  .thumb { width: 52px; height: 64px; border-width: 3px; }
+  .splitText { padding: 64px 20px 64px; gap: 28px; }
+
+  .behind { padding: 64px 20px 56px; font-size: var(--phone) !important; }
+  .behindWord { white-space: normal; line-height: 0.84; }
+  .behindRow { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .behindPhoto { order: -1; width: 78%; justify-self: center; margin-top: -0.08em; }
+  .behindCol { max-width: none; padding-top: 0; }
+  .behindRight { justify-self: start; text-align: left; }
+
+  .statement { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .statementFlip .stmtBlock { order: 0; }
+  .stmtSmall { padding: 64px 20px 0; flex-direction: row; align-items: flex-end; gap: 20px; }
+  .stmtPhoto { width: 42%; flex: none; }
+  .stmtFacts { flex: 1; }
+  .stmtText { padding: 60px 20px 64px; }
+  .stmtBlock { padding: 40px 14%; }
+
+  .stacked { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .stackedText { padding: 64px 20px 64px; gap: 32px; }
+  .stack { font-size: var(--phone) !important; }
+  .stackedInset { position: static; display: block; width: 44vw; height: 55vw; margin: 20px 0 0 auto; }
+  .stackedFoot { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .stackedPhoto { height: 120vw; min-height: 0; }
+}
