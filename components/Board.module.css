@@ -7,6 +7,10 @@
   scroll-margin-top: 24px;
 }
 
+/* Coloured panels: text and corner marks follow the ground */
+.deep { background: var(--deep, var(--ink)); --ink: #f5f3ef; --ink-soft: #e4ded6; --ink-mute: #d6cec4; color: var(--ink); }
+.accent { background: var(--accent, var(--walnut)); --ink: var(--on-accent, #f5f3ef); --ink-soft: var(--on-accent, #f5f3ef); --ink-mute: var(--on-accent, #f5f3ef); color: var(--ink); }
+
 .padded { padding: 104px var(--board-pad-x) 96px; }
 .flush { overflow: hidden; }
 .frame { padding: 28px; }

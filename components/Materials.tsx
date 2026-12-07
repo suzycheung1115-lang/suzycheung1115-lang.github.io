@@ -85,3 +85,77 @@ export function DetailGrid({ feature, items, ...head }: Head & { feature: PhotoD
     </Board>
   );
 }
+
+/** Colours as tall bands edge to edge, widest first, named inside each band. */
+export function PaletteField({ swatches, ...head }: Head & { swatches: Swatch[] }) {
+  const weights = [2.6, 1.8, 1.3, 1, 0.8];
+  return (
+    <Board marks={head.marks} id={head.id} variant="flush">
+      <div className={styles.fieldHead}>
+        <h2 className={styles.big}>{head.heading}</h2>
+        {head.intro && <p className="t-note">{head.intro}</p>}
+      </div>
+      <ul className={styles.field}>
+        {swatches.map((s, i) => (
+          <li key={s.hex} style={{ background: s.hex, flexGrow: weights[i] ?? 1, color: light(s.hex) ? '#2e2a26' : '#f5f3ef' }}>
+            <span className={styles.fieldNo}>{String(i + 1).padStart(2, '0')}</span>
+            <span className={styles.fieldName}>
+              <span className={styles.fieldLabel}>{s.name}</span>
+              <span className={styles.fieldHex}>{s.hex}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Board>
+  );
+}
+
+const light = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 150;
+};
+
+/* Where each sample sits on the collage, in % of the board area:
+   [left, top, width, height]. The concept photo takes the first slot. */
+const SLOTS: [number, number, number, number][] = [
+  [0, 0, 33, 84],
+  [39, 0, 31, 40],
+  [75, 5, 25, 36],
+  [49, 34, 17, 29],
+  [61, 47, 39, 37],
+  [37, 58, 15, 27],
+  [86, 38, 12, 17],
+];
+
+/** Numbered samples overlapping beside a concept photo, with a legend. */
+export function MaterialCollage({ items, concept, flip, ...head }: Head & { items: Material[]; concept?: PhotoData; flip?: boolean }) {
+  const pieces = [...(concept ? [{ name: 'Concept', photo: concept }] : []), ...items];
+  const at = (i: number) => {
+    const [x, y, w, h] = SLOTS[concept ? i : i + 1];
+    return { left: `${flip ? 100 - x - w : x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` };
+  };
+  return (
+    <Board marks={head.marks} id={head.id}>
+      <div className={`${styles.collageHead} ${flip ? styles.collageHeadFlip : ''}`}>
+        <h2 className={styles.big}>{head.heading}</h2>
+        {head.intro && <p className="t-note">{head.intro}</p>}
+      </div>
+      <div className={styles.collage}>
+        {pieces.map((m, i) => (
+          <figure key={m.name} className={styles.piece} style={at(i)}>
+            <Photo photo={m.photo} />
+            <figcaption className={styles.pieceNo}>{concept && i === 0 ? 'Concept' : `${concept ? i : i + 1}.`}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <ol className={styles.legend}>
+        {items.map((m) => (
+          <li key={m.name}>
+            <span className="t-label">{m.name}</span>
+            {m.note && <span className={`t-note ${styles.small}`}> / {m.note}</span>}
+          </li>
+        ))}
+      </ol>
+    </Board>
+  );
+}

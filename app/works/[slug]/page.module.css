@@ -14,3 +14,6 @@
   font-size: clamp(36px, 5vw, 64px);
   line-height: 1.1;
 }
+
+/* Carries the project's tones to every board; lays out like the main column */
+.page { display: contents; }

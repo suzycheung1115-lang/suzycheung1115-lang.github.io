@@ -1,7 +1,7 @@
 import type { Section } from '@/content/types';
 import Collage from './Collage';
-import { DetailGrid, MaterialList, Palette } from './Materials';
-import { Overview, Room, Story } from './ProjectStory';
+import { DetailGrid, MaterialCollage, MaterialList, Palette, PaletteField } from './Materials';
+import { Overview, Room, Scatter, Story } from './ProjectStory';
 
 /** Renders a project's sections in order, each as its matching board. */
 export default function ProjectSections({ sections }: { sections: Section[] }) {
@@ -12,8 +12,11 @@ export default function ProjectSections({ sections }: { sections: Section[] }) {
           case 'collage':
             return <Collage key={i} marks={s.marks} height={s.height} items={s.items} />;
           case 'palette':
+            if (s.style === 'field') return <PaletteField key={i} marks={s.marks} heading={s.heading} intro={s.intro} swatches={s.swatches} />;
             return <Palette key={i} marks={s.marks} heading={s.heading} intro={s.intro} swatches={s.swatches} photo={s.photo} />;
           case 'materials':
+            if (s.style === 'collage')
+              return <MaterialCollage key={i} marks={s.marks} heading={s.heading} intro={s.intro} items={s.items} concept={s.concept} flip={s.flip} />;
             return <MaterialList key={i} marks={s.marks} heading={s.heading} intro={s.intro} items={s.items} />;
           case 'details':
             return <DetailGrid key={i} marks={s.marks} heading={s.heading} intro={s.intro} feature={s.feature} items={s.items} />;
@@ -22,7 +25,9 @@ export default function ProjectSections({ sections }: { sections: Section[] }) {
           case 'room':
             return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} />;
           case 'story':
-            return <Story key={i} marks={s.marks} text={s.text} />;
+            return <Story key={i} marks={s.marks} text={s.text} tone={s.tone} />;
+          case 'scatter':
+            return <Scatter key={i} marks={s.marks} heading={s.heading} sub={s.sub} text={s.text} items={s.items} />;
         }
       })}
     </>

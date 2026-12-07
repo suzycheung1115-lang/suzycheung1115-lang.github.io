@@ -51,15 +51,35 @@ export function Room({
   label: string;
   caption?: string;
   photos: PhotoData[];
-  layout: 'left' | 'right' | 'wide';
+  layout: 'left' | 'right' | 'wide' | 'overlay';
 }) {
   const [main, ...more] = photos;
+  // "01 — Kitchen" prints as a large numeral over the room's name.
+  const numbered = label.match(/^(\d+) — (.+)$/);
   const text = (
     <div className={styles.text}>
-      <span className="t-label">{label}</span>
+      {numbered ? (
+        <>
+          <span className={styles.numeral}>{numbered[1]}</span>
+          <span className={styles.roomName}>{numbered[2]}</span>
+        </>
+      ) : (
+        <span className="t-label">{label}</span>
+      )}
       {caption && <p className="t-body">{caption}</p>}
     </div>
   );
+
+  if (layout === 'overlay') {
+    return (
+      <Board marks={marks}>
+        <div className={styles.overlay}>
+          <Photo photo={main} className={styles.natural} />
+          <div className={styles.card}>{text}</div>
+        </div>
+      </Board>
+    );
+  }
 
   if (layout === 'wide') {
     return (
@@ -91,11 +111,63 @@ export function Room({
   );
 }
 
-/** A single large sentence between rooms. */
-export function Story({ marks, text }: { marks?: BoardMarks; text: string }) {
+/** A single large sentence between rooms, on paper or one of the
+ *  project's tones; on a tone it reads left-aligned and larger. */
+export function Story({ marks, text, tone = 'paper' }: { marks?: BoardMarks; text: string; tone?: 'paper' | 'deep' | 'accent' }) {
+  return (
+    <Board marks={marks} tone={tone}>
+      <p className={tone === 'paper' ? styles.story : styles.storyTone}>{text}</p>
+    </Board>
+  );
+}
+
+/* Scatter slots, in % of the board area: [left, top, width, height]. */
+const SCATTER: [number, number, number, number][] = [
+  [0, 22, 27, 33],
+  [33, 0, 22, 30],
+  [76, 12, 24, 34],
+  [12, 62, 23, 37],
+  [50, 56, 40, 44],
+];
+
+/** Several rooms scattered at different sizes, with a heading and a note. */
+export function Scatter({
+  marks,
+  heading,
+  sub,
+  text,
+  items,
+}: {
+  marks: BoardMarks;
+  heading: string;
+  sub?: string;
+  text: string[];
+  items: { label: string; photo: PhotoData }[];
+}) {
   return (
     <Board marks={marks}>
-      <p className={styles.story}>{text}</p>
+      <div className={styles.scatter}>
+        <div className={styles.scatterHead}>
+          <h2 className={styles.scatterTitle}>{heading}</h2>
+          {sub && <span className="t-label">{sub}</span>}
+        </div>
+        <div className={styles.scatterText}>
+          {text.map((t) => (
+            <p key={t} className="t-body">
+              {t}
+            </p>
+          ))}
+        </div>
+        {items.slice(0, SCATTER.length).map((it, i) => {
+          const [x, y, w, h] = SCATTER[i];
+          return (
+            <figure key={it.photo.src} className={styles.scatterItem} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }}>
+              <Photo photo={it.photo} />
+              <figcaption className="t-label">{it.label}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
     </Board>
   );
 }

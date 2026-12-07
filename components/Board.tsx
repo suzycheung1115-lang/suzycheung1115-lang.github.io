@@ -8,13 +8,15 @@ type Props = {
   /** 'padded' for flowing content, 'flush' when children place themselves, 'frame' for a hero photo. */
   variant?: 'padded' | 'flush' | 'frame';
   reveal?: boolean;
+  /** 'deep' and 'accent' colour the panel with the project's tones. */
+  tone?: 'paper' | 'deep' | 'accent';
   children: ReactNode;
 };
 
 /** The pale paper panel every section sits on, with labels in its corners. */
-export default function Board({ marks, id, variant = 'padded', reveal = true, children }: Props) {
+export default function Board({ marks, id, variant = 'padded', reveal = true, tone = 'paper', children }: Props) {
   return (
-    <section id={id} className={[styles.board, styles[variant], reveal && 'reveal'].filter(Boolean).join(' ')}>
+    <section id={id} className={[styles.board, styles[variant], tone !== 'paper' && styles[tone], reveal && 'reveal'].filter(Boolean).join(' ')}>
       {marks?.topLeft && <span className={`t-label ${styles.topLeft}`}>{marks.topLeft}</span>}
       {marks?.topRight && <span className={`t-label ${styles.topRight}`}>{marks.topRight}</span>}
       {marks?.signature && <span className={`t-note ${styles.signature}`}>{marks.signature}</span>}
