@@ -99,6 +99,7 @@ export const photos = {
   charcoalAndBrassStudy: p('/img/charcoal-and-brass/study.jpg', 'Charcoal & Brass — study', 'afb872a3aa03be9375980324c5bf3c21'),
   charcoalAndBrassPrimaryBath: p('/img/charcoal-and-brass/primary-bath.jpg', 'Charcoal & Brass — primary bath', '2769f1769cf12b9d7bb07b8b453f107a'),
   charcoalAndBrassGuestBath: p('/img/charcoal-and-brass/guest-bath.jpg', 'Charcoal & Brass — guest bath', 'b1656f86827efd03f3fb0b179cfca644'),
+  charcoalAndBrassPrimaryVanity: { src: '/img/charcoal-and-brass/primary-vanity.jpg', alt: 'Charcoal & Brass — primary bath double vanity' },
   charcoalAndBrassHallBath: p('/img/charcoal-and-brass/hall-bath.jpg', 'Charcoal & Brass — hall bath', 'd9d7fb4db6cf8377434e4c285757273b'),
 
   // modern-classic
