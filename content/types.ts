@@ -33,7 +33,41 @@ export type CollageItem = Placed &
  *  See docs/themes.md. */
 export type ThemeName = 'paper' | 'ground' | 'walnut' | 'ink' | 'deep' | 'accent' | 'ochre' | 'oak' | 'sage' | 'sky' | 'cocoa';
 
-export type Swatch = { name: string; hex: string };
+/** A palette colour. `note` is an optional line about where it appears;
+ *  `share` (any number) weights it in the proportion bar. */
+export type Swatch = { name: string; hex: string; note?: string; share?: number };
+
+/** How a palette section is displayed. Every style takes the same data
+ *  (swatches, photo and the page's material samples), so any project can use
+ *  any style. Table of looks: docs/themes.md, "Palette displays". */
+export type PaletteDisplay =
+  /** Colour cards beside the photo, an accent square over its corner. */
+  | { style?: 'chips' }
+  /** Tall bands edge to edge, widest first, named inside each band. */
+  | { style: 'field' }
+  /** Colour cards laid over the full-bleed photo: a column on the left,
+   *  right or centre, or a staggered 'cascade'. */
+  | { style: 'overlay'; variant?: 'left' | 'right' | 'centre' | 'cascade' }
+  /** Circles on a ground of one of the swatches (`ground` is its index,
+   *  default the darkest): a 'row', or an overlapping 'cluster'. */
+  | { style: 'dots'; variant?: 'row' | 'cluster'; ground?: number }
+  /** Tall strips side by side above a concept paragraph (`text`, else the
+   *  page's opening lede): 'flat' colours, or 'material' crops alternating
+   *  with the colours. */
+  | { style: 'strips'; variant?: 'flat' | 'material'; text?: string }
+  /** Paint-chip hang tags with a punched hole: a 'grid' on paper, or
+   *  'scatter'ed and tilted over the photo. */
+  | { style: 'tags'; variant?: 'grid' | 'scatter' }
+  /** A fan deck: long chips fanned from one pivot, with a legend. */
+  | { style: 'fan' }
+  /** One bar, each colour as wide as its share, with a legend beneath. */
+  | { style: 'proportion' }
+  /** A numbered index: large numerals, a colour bar, name, hex and note. */
+  | { style: 'index' }
+  /** A column of colour blocks beside a tall photo; `flip` puts the photo right. */
+  | { style: 'column'; flip?: boolean };
+
+export type PaletteStyle = NonNullable<PaletteDisplay['style']>;
 
 export type Material = { name: string; note?: string; photo: Photo };
 
@@ -42,9 +76,9 @@ export type Detail = { caption: string; photo: Photo };
 /** The blocks a project page is built from, in order. */
 export type Section =
   | { type: 'collage'; marks: BoardMarks; height: number; items: CollageItem[] }
-  /** 'chips' sets small colour cards beside the photo; 'field' runs the
-   *  colours edge to edge as tall bands of different widths. */
-  | { type: 'palette'; marks: BoardMarks; heading: string; intro: string; swatches: Swatch[]; photo: Photo; style?: 'chips' | 'field' }
+  /** The project's colours, shown in one of the palette displays (see
+   *  PaletteDisplay above for the styles and their variants). */
+  | ({ type: 'palette'; marks: BoardMarks; heading: string; intro: string; swatches: Swatch[]; photo: Photo } & PaletteDisplay)
   /** 'list' is two columns of strips; 'collage' overlaps numbered samples
    *  beside a concept photo, mirrored when `flip` is set. */
   | { type: 'materials'; marks: BoardMarks; heading: string; intro: string; items: Material[]; style?: 'list' | 'collage'; concept?: Photo; flip?: boolean }

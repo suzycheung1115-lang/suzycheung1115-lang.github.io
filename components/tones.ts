@@ -28,3 +28,54 @@ export function toneVars(project: Project): Record<string, string> {
     '--on-accent': lum(accent) > 0.45 ? INK : '#f5f3ef',
   };
 }
+
+/* ---- Text on a colour ----
+   WCAG contrast, used wherever words sit on a palette colour (field bands,
+   overlay cards, dots grounds, tags, fans). */
+
+const PAPER = '#f5f3ef';
+const BLACK = '#000000';
+const WHITE = '#ffffff';
+
+/** WCAG relative luminance (linearised sRGB). */
+export const luminance = (hex: string) => {
+  const [r, g, b] = rgb(hex).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** WCAG contrast ratio between two colours, 1 to 21. */
+export const contrast = (a: string, b: string) => {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+
+/**
+ * The text colour for words set on `hex`: ink or paper, whichever contrasts
+ * more. `size` is the text it carries: 'small' (body, captions, hex codes,
+ * 11px caps) needs 4.5:1; 'large' (24px+ display type) needs 3:1. When
+ * neither ink nor paper reaches that on a mid-tone, the winner is deepened
+ * toward black (or lifted to white) just far enough to pass.
+ */
+export function onColour(hex: string, size: 'small' | 'large' = 'small') {
+  const need = size === 'large' ? 3 : 4.5;
+  const inkFirst = contrast(hex, INK) >= contrast(hex, PAPER);
+  let fg = inkFirst ? INK : PAPER;
+  for (let t = 0.1; contrast(hex, fg) < need && t <= 1.0001; t += 0.1) fg = mix(inkFirst ? INK : PAPER, inkFirst ? BLACK : WHITE, t);
+  return { fg, ratio: contrast(hex, fg), dark: inkFirst };
+}
+
+/** CSS variables that make a block of `hex` a theme: its surface and the
+ *  ink or paper text on it (see .theme-* in globals.css). */
+export function surfaceVars(hex: string): Record<string, string> {
+  const { fg, dark } = onColour(hex);
+  return {
+    '--surface': hex,
+    '--on-surface': fg,
+    '--on-surface-soft': fg,
+    '--on-surface-mute': fg,
+    '--rule': dark ? 'rgba(46, 42, 38, 0.24)' : 'rgba(245, 243, 239, 0.28)',
+  };
+}
+
+/** Perceived brightness 0-1 (exported for ordering swatches light to dark). */
+export const brightness = lum;
