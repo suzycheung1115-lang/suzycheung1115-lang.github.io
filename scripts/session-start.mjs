@@ -75,7 +75,7 @@ out.push(
   '',
   suzyAi
     ? 'Suzy AI plugin: installed. Follow its standing instructions and skills.'
-    : 'Suzy AI plugin: NOT installed for this session, so Suzy\'s standing instructions are missing. Tell Suzy. Fix: add it at claude.ai/customize/plugins, or put scripts/cloud-setup.sh in the cloud environment\'s setup script. Until then, read https://github.com/suzycheung-dot/suzy-ai/blob/main/AGENTS.md.',
+    : 'Suzy AI plugin: NOT installed for this session, so Suzy\'s standing instructions are missing. Tell Suzy. Fix: in the cloud environment\'s settings, list suzycheung-dot/suzy-ai under Repositories and use scripts/cloud-setup.sh as the setup script, then start a new session. Until then, read https://github.com/suzycheung-dot/suzy-ai/blob/main/AGENTS.md.',
 );
 
 process.stdout.write(out.join('\n') + '\n');
