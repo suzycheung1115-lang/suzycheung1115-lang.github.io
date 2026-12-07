@@ -2,7 +2,6 @@
   position: relative;
   min-height: 420px;
   overflow: hidden;
-  color: #fff;
 }
 
 .shade { position: absolute; inset: 0; }

@@ -35,18 +35,18 @@ function FeaturedCard({ project }: { project: Project }) {
       <Photo photo={project.cover} alt="" />
       <div className={styles.cardShade} aria-hidden="true" />
       <span className={styles.cardName}>{project.name.toUpperCase()}</span>
-      <span className={`t-label text-light ${styles.cardMeta}`}>
+      <span className={`t-label ${styles.cardMeta}`}>
         {projectMeta(project)}
       </span>
-      {href && <span className={`t-note text-light ${styles.cardCta}`}>View project →</span>}
+      {href && <span className={`t-note ${styles.cardCta}`}>View project →</span>}
     </>
   );
   return href ? (
-    <Link href={href} className={styles.card}>
+    <Link href={href} className={`theme-photo ${styles.card}`}>
       {body}
     </Link>
   ) : (
-    <div className={styles.card}>{body}</div>
+    <div className={`theme-photo ${styles.card}`}>{body}</div>
   );
 }
 

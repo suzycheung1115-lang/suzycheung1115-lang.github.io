@@ -97,7 +97,7 @@ export function PaletteField({ swatches, ...head }: Head & { swatches: Swatch[] 
       </div>
       <ul className={styles.field}>
         {swatches.map((s, i) => (
-          <li key={s.hex} style={{ background: s.hex, flexGrow: weights[i] ?? 1, color: light(s.hex) ? '#2e2a26' : '#f5f3ef' }}>
+          <li key={s.hex} style={{ background: s.hex, flexGrow: weights[i] ?? 1, color: light(s.hex) ? 'var(--ink)' : 'var(--paper)' }}>
             <span className={styles.fieldNo}>{String(i + 1).padStart(2, '0')}</span>
             <span className={styles.fieldName}>
               <span className={styles.fieldLabel}>{s.name}</span>

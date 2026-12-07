@@ -42,7 +42,7 @@ function Piece({ item }: { item: CollageItem }) {
         <>
           <Photo photo={item.photo} className={item.framed ? styles.framed : undefined} />
           {item.overlay && (
-            <span className={styles.overlay} aria-hidden="true">
+            <span className={`theme-photo ${styles.overlay}`} aria-hidden="true">
               {item.overlay}
             </span>
           )}
@@ -61,8 +61,8 @@ function Piece({ item }: { item: CollageItem }) {
       );
     case 'panel':
       return (
-        <div className={styles.panelBox} style={{ background: item.color ?? 'var(--walnut)' }}>
-          <h2 className="t-title text-light">{item.heading}</h2>
+        <div className={`theme-walnut ${styles.panelBox}`} style={item.color ? { background: item.color } : undefined}>
+          <h2 className="t-title">{item.heading}</h2>
           <p className={styles.panelText}>{item.body}</p>
         </div>
       );

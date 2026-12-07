@@ -1,0 +1,116 @@
+# Themes
+
+A theme is a named pairing of a surface and the text that sits on it: ink on paper, paper on walnut, ink on yolk yellow. Each one is a `.theme-<name>` class in `app/globals.css`. Put the class on a section and its background, and every type style inside it (`.t-label`, `.t-title`, `.t-body`, `.t-note`, links), follow.
+
+## Role tokens
+
+The palette lives in `:root` in `app/globals.css`. Change a value there and every theme that uses it follows.
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--ground` | `#e9e5df` | Page background |
+| `--paper` | `#f5f3ef` | Board panels; text on dark surfaces |
+| `--ink` | `#2e2a26` | Headings and labels; text on light surfaces |
+| `--ink-soft` | `#4a433c` | Body copy |
+| `--ink-mute` | `#5a524a` | Captions |
+| `--accent` | `#7e4a2e` (walnut) | Accent. Project pages replace it with their own, from `tones.ts` |
+| `--walnut` | alias of `--accent` | The house walnut. Stays walnut on project pages (statement italics, link hover) |
+
+Supporting tokens: `--paper-soft` `#e4ded6` and `--paper-mute` `#d6cec4` (softer text levels on dark surfaces), `--rule-paper` `#ddd6cc` (hairlines on paper), and the colour blocks `--ochre` `#f4bb09`, `--cocoa` `#442e1d`, `--oak` `#c89e78`, `--sage` `#9ca781`, `--sky` `#6f8fa0`, all taken from the projects' palettes.
+
+Each theme class sets five variables, and type styles read only these:
+
+| Variable | Meaning |
+| --- | --- |
+| `--surface` | The background |
+| `--on-surface` | Headings, labels, links |
+| `--on-surface-soft` | Body copy |
+| `--on-surface-mute` | Captions |
+| `--rule` | Hairline rules |
+
+Outside any theme they default to ink on the ground.
+
+## The themes
+
+Contrast is the WCAG ratio. Body text needs 4.5:1; large or spaced display titles need 3:1.
+
+| Theme | Surface | Text | Soft text | Contrast (text / soft / mute) | Where it's used |
+| --- | --- | --- | --- | --- | --- |
+| `theme-paper` | paper `#f5f3ef` | ink `#2e2a26` | `#4a433c` | 12.8 / 8.8 / 6.9 | Every board (the `Board` default). Rule `#ddd6cc` in the project facts |
+| `theme-ground` | ground `#e9e5df` | ink `#2e2a26` | `#4a433c` | 11.4 / 7.8 / 6.1 | The page itself, header and footer (the `:root` default) |
+| `theme-walnut` | walnut `#7e4a2e` | paper `#f5f3ef` | `#e4ded6` | 6.5 / 5.4 / 4.6 | Home: the About panel (which sets pure white, 7.2:1) |
+| `theme-ink` | ink `#2e2a26` | paper `#f5f3ef` | `#e4ded6` | 12.8 / 10.7 / 9.1 | Not used on its own yet; `theme-deep` falls back to it |
+| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 12.7 on the boards in use | Story boards: Stone & Water, Charcoal & Brass, Modern Classic, Clean Lines, Warm Shadow, Quiet Drape |
+| `theme-accent` | project `--accent` | `--on-accent` (ink or paper) | same | 5.5 to 8.1 on the boards in use | Story boards: Garden Light, Sunlit Oak, Sunny Side, Soft Light |
+| `theme-ochre` | `#f4bb09` | ink `#2e2a26` | ink | 8.1 | Home: Sunny Side split |
+| `theme-oak` | `#c89e78` | ink `#2e2a26` | ink | 5.8 | Home: Garden Light split |
+| `theme-cocoa` | `#442e1d` | paper `#f5f3ef` | `#e4ded6` | 11.5 / 9.5 / 8.2 | Home: Cocoa Lounge split |
+| `theme-sage` | `#9ca781` | ink `#2e2a26` | ink | 5.6 | Not used yet (Sage & Sky palette) |
+| `theme-sky` | `#6f8fa0` | ink `#2e2a26` | ink | **4.1: large type only** | Not used yet (Sage & Sky palette) |
+| `theme-photo` | the photo (no background) | white `#fff` | white | depends on photo and shade | Home cover, project heroes, `over` covers, the featured works card, collage overlay words |
+
+On the light colour blocks (ochre, oak, sage, sky) all three text levels are ink: the softer browns drop below 4.5:1 there (ochre mute 4.4, oak soft 4.0).
+
+### Pairs that don't pass yet
+
+Nothing below has been changed, so the site looks the same. Each is a proposal for Suzy.
+
+- **Sky** with ink is 4.1:1, enough for a large title but not for body text; with paper it is 3.1:1. To use sky behind body copy, lighten it toward paper: `#8aa3b0` (20% paper) gives 5.4:1 with ink. Or darken it toward ink, `#55676f`, for 5.3:1 with paper.
+- **Accent on paper as type.** The year on `split` covers is set in `--accent`. On Sage & Sky (2.7:1), Garden Light (2.2:1) and Sunlit Oak (2.0:1) it is below 3:1 even at its large size. Fix: set the year in `--deep`, or choose a darker `page.tones.accent`.
+- **Accent boards on some projects.** `theme-accent` passes on every project that uses it now. On Cocoa Lounge (3.5:1), Soft Glow (3.3:1), Quiet Walnut (4.0:1) and Warm Shadow (4.4:1) the accent with ink is large-type only, so the small corner labels would fail. Before giving those projects an accent story, set a lighter `page.tones.accent`.
+- **Deep boards, captions.** `--paper-mute` on the deep tones of Sunlit Oak (4.2:1), Garden Light (4.3:1) and Sunny Side (4.5:1) is borderline. Those projects don't use deep boards today.
+- **Palette field bands** pick ink or paper by brightness. Three bands with paper text fall below 3:1: Clean Lines "Oak" `#B78455` (2.9), Warm Shadow "Pale oak" `#AC8F78` (2.7) and "Timber" `#A78970` (2.9). Ink would give 4.4, 4.7 and 4.4. Fix: choose whichever of ink and paper contrasts more.
+
+## Using a theme
+
+On a board, pass the theme as its tone:
+
+```tsx
+<Board tone="ochre">…</Board>
+```
+
+A project's story sentence, in `content/projects.ts`:
+
+```ts
+{ type: 'story', tone: 'deep', text: '…' }
+```
+
+A home page split, in `content/home.ts`:
+
+```ts
+{ kind: 'split', theme: 'cocoa', … }
+```
+
+Any other element:
+
+```tsx
+<div className="theme-walnut">…</div>
+```
+
+In a component's CSS, colour text with the theme variables, never with `--ink` or a hex value, so it follows whatever theme it lands in:
+
+```css
+.caption { color: var(--on-surface-mute); border-top: 1px solid var(--rule); }
+```
+
+Use `--ink`, `--paper` and the other role tokens directly only for something that keeps its own colour wherever it sits, such as the paper number tag on a material sample.
+
+To add a theme, add its colour to `:root`, add a `.theme-<name>` block that sets all five variables, add the name to the shared background rule above the themes and to `ThemeName` in `content/types.ts`, check its contrast, and add a row to the table here.
+
+## Per-project tones
+
+`components/tones.ts` gives each project page two colours, set as CSS variables on the page wrapper:
+
+- `--deep`: the darkest palette swatch, mixed 60% toward ink when it is pale. Used by `theme-deep` and for the large display type on paper: the `behind` and `split` cover names and the room numerals.
+- `--accent`: the most colourful swatch. Used by `theme-accent` and the year on `split` covers. `--on-accent` is ink when the accent is light and paper when it is dark.
+
+Set `page.tones: { deep: '#…', accent: '#…' }` on a project to choose them by hand. Off project pages, `--deep` is ink and `--accent` is walnut.
+
+## Rules
+
+- Paper is the default. Most boards stay `theme-paper`; colour is the exception that makes a page memorable.
+- Use one, at most two, colourful blocks per page (a deep or accent story board, a colour split). On the home page, keep colour splits apart, with photo or paper spreads between them.
+- Take colours from the project's own photographs and palette. Don't invent new ones.
+- Keep the type: Cormorant Garamond for display, EB Garamond for text, spaced small-caps labels. A theme changes colour only, never fonts or spacing.
+- Check contrast before using a theme for body text. On a colour block, keep the copy short and the type large.
+- White type over a photo (`theme-photo`) always needs a shade under it, as `HeroImage`, `Cover` and the home cover have.

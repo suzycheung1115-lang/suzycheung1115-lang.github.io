@@ -5,14 +5,10 @@ import Board from './Board';
 import Photo from './Photo';
 import styles from './Spread.module.css';
 
-const isLight = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 150;
-};
-
-function More({ href, light }: { href: string; light?: boolean }) {
+/** Link to the project, in the text colour of the theme around it. */
+function More({ href }: { href: string }) {
   return (
-    <Link href={href} className={`${styles.more} ${light ? styles.moreLight : ''}`}>
+    <Link href={href} className={styles.more}>
       View project →
     </Link>
   );
@@ -26,10 +22,10 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
   switch (s.kind) {
     case 'cover':
       body = (
-        <div className={styles.cover}>
+        <div className={`theme-photo ${styles.cover}`}>
           <Photo photo={s.photo} eager className={styles.bg} />
           <div className={styles.coverShade} aria-hidden="true" />
-          <span className={`t-label text-light ${styles.coverKicker}`}>{s.kicker}</span>
+          <span className={`t-label ${styles.coverKicker}`}>{s.kicker}</span>
           <div className={styles.coverInsets}>
             {s.insets.map((p, i) => (
               <Photo key={p.src} photo={p} eager className={`${styles.print} ${styles[`coverInset${i}`]}`} />
@@ -61,14 +57,13 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
       break;
 
     case 'split': {
-      const light = isLight(s.color);
       body = (
         <div className={`${styles.split} ${s.side === 'right' ? styles.splitFlip : ''}`}>
-          <div className={styles.panel} style={{ background: s.color, color: light ? '#2e2a26' : '#f5f3ef' }}>
+          <div className={`theme-${s.theme} ${styles.panel}`}>
             <span className={styles.meta}>{s.meta}</span>
             <h2 className={styles.splitName}>{s.name}</h2>
             <p className={styles.splitText}>{s.text}</p>
-            <More href={s.href} light={!light} />
+            <More href={s.href} />
           </div>
           <div className={styles.splitPhoto}>
             <Photo photo={s.photo} />
@@ -95,7 +90,7 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
           </div>
           <div className={styles.backdropFoot}>
             <p className={styles.backdropText}>{s.text}</p>
-            <More href={s.href} light />
+            <More href={s.href} />
           </div>
         </div>
       );

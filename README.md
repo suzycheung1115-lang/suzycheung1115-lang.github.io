@@ -23,7 +23,8 @@ npm run photos     # resize originals from photos-src/ into public/img/
 | `content/photos.ts` | Every photo, with its alt text. |
 | `content/site.ts` | Name, navigation, social links, footer. |
 | `components/` | Reusable building blocks (below). |
-| `app/` | Pages: home, `works/[slug]`, 404. `globals.css` holds the colours, fonts and type styles. |
+| `app/` | Pages: home, `works/[slug]`, 404. `globals.css` holds the colours, themes, fonts and type styles. |
+| `docs/themes.md` | The colour themes (ink on paper, paper on walnut, yolk yellow and so on): what each pairs, where it's used, its contrast, and how to apply one. |
 | `photos-src/` | Your full-size originals. They stay on your computer and aren't committed. |
 
 ## Components
@@ -39,6 +40,10 @@ npm run photos     # resize originals from photos-src/ into public/img/
 - `tones.ts`: each project's deep and accent colours, taken from its palette, for coloured story boards and display type.
 - `Photo`: an image, or a labelled placeholder if the file isn't there yet.
 - `SiteHeader`, `SiteFooter`, `ProjectNav`.
+
+Colours come in named themes, `.theme-paper`, `.theme-walnut`, `.theme-ochre` and others, each a surface with its text. See [docs/themes.md](docs/themes.md).
+
+Every component and its variants, drawn with real projects, is on one review page at `/library/` (`app/library/page.tsx`). It isn't linked from the site and isn't indexed by search engines.
 
 ## Add a project page
 

@@ -17,17 +17,17 @@ type Props = {
   height?: number;
 };
 
-/** Full-width framed photo with white type laid over it. */
+/** Full-width framed photo with white type (theme-photo) laid over it. */
 export default function HeroImage({ photo, top, center, bottomLeft, bottomRight, shade = 'flat', height = 720 }: Props) {
   return (
     <Board variant="frame" reveal={false}>
-      <div className={styles.hero} style={{ height: `min(${height}px, 82vh)` }}>
+      <div className={`theme-photo ${styles.hero}`} style={{ height: `min(${height}px, 82vh)` }}>
         <Photo photo={photo} eager />
         <div className={`${styles.shade} ${styles[shade]}`} aria-hidden="true" />
         {top && <div className={styles.top}>{top}</div>}
         {center && <div className={styles.center}>{center}</div>}
-        {bottomLeft && <span className={`t-label text-light ${styles.bl}`}>{bottomLeft}</span>}
-        {bottomRight && <span className={`t-label text-light ${styles.br}`}>{bottomRight}</span>}
+        {bottomLeft && <span className={`t-label ${styles.bl}`}>{bottomLeft}</span>}
+        {bottomRight && <span className={`t-label ${styles.br}`}>{bottomRight}</span>}
       </div>
     </Board>
   );

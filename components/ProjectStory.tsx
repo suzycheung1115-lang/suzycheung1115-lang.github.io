@@ -1,4 +1,4 @@
-import type { BoardMarks, Photo as PhotoData } from '@/content/types';
+import type { BoardMarks, Photo as PhotoData, ThemeName } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
 import styles from './ProjectStory.module.css';
@@ -111,9 +111,10 @@ export function Room({
   );
 }
 
-/** A single large sentence between rooms, on paper or one of the
- *  project's tones; on a tone it reads left-aligned and larger. */
-export function Story({ marks, text, tone = 'paper' }: { marks?: BoardMarks; text: string; tone?: 'paper' | 'deep' | 'accent' }) {
+/** A single large sentence between rooms, on paper or another theme
+ *  (usually the project's deep or accent tone); off paper it reads
+ *  left-aligned and larger. */
+export function Story({ marks, text, tone = 'paper' }: { marks?: BoardMarks; text: string; tone?: ThemeName }) {
   return (
     <Board marks={marks} tone={tone}>
       <p className={tone === 'paper' ? styles.story : styles.storyTone}>{text}</p>

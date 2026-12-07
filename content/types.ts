@@ -28,6 +28,11 @@ export type CollageItem = Placed &
     | { kind: 'facts'; facts: { label: string; value: string }[] }
   );
 
+/** A named surface and the text on it: a `.theme-<name>` class in
+ *  app/globals.css. 'deep' and 'accent' take the project's own tones.
+ *  See docs/themes.md. */
+export type ThemeName = 'paper' | 'ground' | 'walnut' | 'ink' | 'deep' | 'accent' | 'ochre' | 'oak' | 'sage' | 'sky' | 'cocoa';
+
 export type Swatch = { name: string; hex: string };
 
 export type Material = { name: string; note?: string; photo: Photo };
@@ -54,8 +59,8 @@ export type Section =
   /** Several rooms as photos of different sizes scattered over the board. */
   | { type: 'scatter'; marks: BoardMarks; heading: string; sub?: string; text: string[]; items: { label: string; photo: Photo }[] }
   /** A single large sentence between rooms. 'deep' sets it on the project's
-   *  darkest tone, 'accent' on its brightest colour. */
-  | { type: 'story'; marks?: BoardMarks; text: string; tone?: 'paper' | 'deep' | 'accent' };
+   *  darkest tone, 'accent' on its brightest colour; any other theme works too. */
+  | { type: 'story'; marks?: BoardMarks; text: string; tone?: ThemeName };
 
 export type Project = {
   slug: string;
@@ -86,14 +91,15 @@ export type Project = {
 };
 
 /** One spread on the home page. Each links to its project when `href` is
- *  set. `color` is a hex from that project's palette. */
+ *  set. A split's `theme` is its colour block, taken from that project's
+ *  palette. */
 export type Spread =
   /** Full-bleed photo, a giant wordmark and small prints laid on top. */
   | { kind: 'cover'; photo: Photo; title: string; kicker: string; line: string; insets: Photo[] }
   /** Lines of mixed-size type with a few small photos around them. */
   | { kind: 'statement'; lines: { text: string; style?: 'italic' | 'caps' | 'small' }[]; photos: Photo[] }
   /** A block of colour beside a full-height photo, a print over the seam. */
-  | { kind: 'split'; href: string; name: string; meta: string; text: string; color: string; photo: Photo; inset: Photo; side: 'left' | 'right' }
+  | { kind: 'split'; href: string; name: string; meta: string; text: string; theme: ThemeName; photo: Photo; inset: Photo; side: 'left' | 'right' }
   /** A photo as the whole background, a giant title across it, prints on top. */
   | { kind: 'backdrop'; href: string; name: string; meta: string; text: string; photo: Photo; insets: Photo[] }
   /** The name set vertically beside overlapping photos and colour dots. */

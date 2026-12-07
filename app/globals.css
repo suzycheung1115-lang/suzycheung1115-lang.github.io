@@ -1,12 +1,43 @@
 /* Design tokens, taken from the "高奢排版方向" canvas. Change a value here and
-   every page follows. */
+   every page follows. Themes (below) pair these into surfaces and text;
+   see docs/themes.md. */
 :root {
+  /* Role tokens: the palette. Read them through a theme's --surface and
+     --on-surface* rather than directly, so text follows the surface. */
   --ground: #e9e5df;      /* page background */
   --paper: #f5f3ef;       /* board panels */
   --ink: #2e2a26;         /* headings, labels */
   --ink-soft: #4a433c;    /* body copy */
   --ink-mute: #5a524a;    /* captions */
-  --walnut: #7e4a2e;      /* accent */
+  --accent: #7e4a2e;      /* accent: walnut. Project pages replace it with their own (tones.ts) */
+  --walnut: var(--accent); /* the house walnut; stays walnut on project pages */
+
+  /* Paper-coloured text levels for dark surfaces */
+  --paper-soft: #e4ded6;
+  --paper-mute: #d6cec4;
+
+  /* Hairline rule on paper */
+  --rule-paper: #ddd6cc;
+
+  /* Colour blocks, taken from the projects' palettes */
+  --ochre: #f4bb09;       /* Sunny Side yolk yellow */
+  --cocoa: #442e1d;       /* Cocoa Lounge */
+  --oak: #c89e78;         /* Garden Light white oak */
+  --sky: #6f8fa0;         /* Sage & Sky tile */
+  --sage: #9ca781;        /* Sage & Sky sage tile */
+
+  /* Per-project tones. tones.ts sets them on each project page; these are
+     the defaults elsewhere. */
+  --deep: var(--ink);
+  --on-accent: var(--paper);
+
+  /* The current theme. Every text style reads these; a .theme-* class
+     resets them for its section. Default: ink on the ground. */
+  --surface: var(--ground);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink-soft);
+  --on-surface-mute: var(--ink-mute);
+  --rule: var(--rule-paper);
 
   --board-max: 1280px;
   --board-gap: 48px;
@@ -24,12 +55,12 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--ground);
-  color: var(--ink);
+  color: var(--on-surface);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--ink); }
+a { color: var(--on-surface); }
 a:hover { color: var(--walnut); }
 
 img { display: block; max-width: 100%; }
@@ -44,7 +75,7 @@ figure { margin: 0; }
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
 /* Italic note: signatures, sub-captions */
@@ -52,7 +83,7 @@ figure { margin: 0; }
   font-family: var(--font-body);
   font-style: italic;
   font-size: 15px;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
 /* Spaced section title */
@@ -63,7 +94,7 @@ figure { margin: 0; }
   font-size: 22px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
 /* Body copy */
@@ -72,7 +103,7 @@ figure { margin: 0; }
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.6;
-  color: var(--ink-soft);
+  color: var(--on-surface-soft);
 }
 
 /* Spaced wordmark */
@@ -81,6 +112,7 @@ figure { margin: 0; }
   letter-spacing: 0.42em;
 }
 
+/* White type straight on a photo; prefer .theme-photo on the container */
 .text-light { color: #fff; }
 
 .visually-hidden {
@@ -89,6 +121,116 @@ figure { margin: 0; }
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ---- Themes: a surface and the text that sits on it ----
+   Put one class on a section; its background and every text style inside
+   follow. Table, contrast ratios and rules: docs/themes.md. */
+.theme-paper, .theme-ground, .theme-walnut, .theme-ink, .theme-deep, .theme-accent,
+.theme-ochre, .theme-oak, .theme-sage, .theme-sky, .theme-cocoa, .theme-photo {
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+/* Ink on paper: every board (the default) */
+.theme-paper {
+  --surface: var(--paper);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink-soft);
+  --on-surface-mute: var(--ink-mute);
+  --rule: var(--rule-paper);
+}
+
+/* Ink on the ground: the page itself, header and footer */
+.theme-ground {
+  --surface: var(--ground);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink-soft);
+  --on-surface-mute: var(--ink-mute);
+  --rule: var(--rule-paper);
+}
+
+/* Paper on walnut */
+.theme-walnut {
+  --surface: var(--walnut);
+  --on-surface: var(--paper);
+  --on-surface-soft: var(--paper-soft);
+  --on-surface-mute: var(--paper-mute);
+  --rule: rgba(245, 243, 239, 0.24);
+}
+
+/* Paper on near-black ink */
+.theme-ink {
+  --surface: var(--ink);
+  --on-surface: var(--paper);
+  --on-surface-soft: var(--paper-soft);
+  --on-surface-mute: var(--paper-mute);
+  --rule: rgba(245, 243, 239, 0.18);
+}
+
+/* Paper on the project's deep tone (ink where there is none) */
+.theme-deep {
+  --surface: var(--deep);
+  --on-surface: var(--paper);
+  --on-surface-soft: var(--paper-soft);
+  --on-surface-mute: var(--paper-mute);
+  --rule: rgba(245, 243, 239, 0.2);
+}
+
+/* The project's accent colour, with ink or paper chosen by tones.ts */
+.theme-accent {
+  --surface: var(--accent);
+  --on-surface: var(--on-accent);
+  --on-surface-soft: var(--on-accent);
+  --on-surface-mute: var(--on-accent);
+  --rule: color-mix(in srgb, var(--on-accent) 24%, transparent);
+}
+
+/* Colour blocks. On these all text levels are one colour, for contrast. */
+.theme-ochre {
+  --surface: var(--ochre);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink);
+  --on-surface-mute: var(--ink);
+  --rule: rgba(46, 42, 38, 0.24);
+}
+.theme-oak {
+  --surface: var(--oak);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink);
+  --on-surface-mute: var(--ink);
+  --rule: rgba(46, 42, 38, 0.24);
+}
+.theme-sage {
+  --surface: var(--sage);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink);
+  --on-surface-mute: var(--ink);
+  --rule: rgba(46, 42, 38, 0.24);
+}
+/* Sky passes for large type only (4.1:1 with ink); see docs/themes.md */
+.theme-sky {
+  --surface: var(--sky);
+  --on-surface: var(--ink);
+  --on-surface-soft: var(--ink);
+  --on-surface-mute: var(--ink);
+  --rule: rgba(46, 42, 38, 0.24);
+}
+.theme-cocoa {
+  --surface: var(--cocoa);
+  --on-surface: var(--paper);
+  --on-surface-soft: var(--paper-soft);
+  --on-surface-mute: var(--paper-mute);
+  --rule: rgba(245, 243, 239, 0.2);
+}
+
+/* White type over a photo: no background of its own; pair it with a shade */
+.theme-photo {
+  --surface: transparent;
+  --on-surface: #fff;
+  --on-surface-soft: #fff;
+  --on-surface-mute: #fff;
+  --rule: rgba(255, 255, 255, 0.4);
 }
 
 /* ---- Scroll reveal (no JS; browsers without view timelines just show it) ---- */

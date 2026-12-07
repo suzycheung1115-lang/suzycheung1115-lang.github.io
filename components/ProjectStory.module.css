@@ -10,7 +10,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #ddd6cc;
+  border-bottom: 1px solid var(--rule);
 }
 .facts div {
   display: flex;
@@ -18,7 +18,7 @@
   align-items: baseline;
   gap: 24px;
   padding: 14px 0;
-  border-top: 1px solid #ddd6cc;
+  border-top: 1px solid var(--rule);
 }
 .facts dd { margin: 0; text-align: right; }
 
@@ -30,7 +30,7 @@
   font-style: italic;
   font-size: clamp(24px, 2.4vw, 32px);
   line-height: 1.35;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
 /* ---- Room ---- */
@@ -61,7 +61,7 @@
   font-size: clamp(24px, 2.6vw, 34px);
   line-height: 1.45;
   text-align: center;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
 /* Room numeral and name */
@@ -70,14 +70,14 @@
   font-weight: 300;
   font-size: clamp(64px, 7vw, 104px);
   line-height: 0.8;
-  color: var(--deep, var(--ink));
+  color: var(--deep);
 }
 .roomName {
   font-family: var(--font-display);
   font-size: 22px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--on-surface);
   margin-bottom: 6px;
 }
 
@@ -99,7 +99,7 @@
   font-weight: 300;
   font-size: clamp(32px, 4.2vw, 58px);
   line-height: 1.12;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 
 /* Scatter */
@@ -112,12 +112,12 @@
   font-size: clamp(36px, 4.4vw, 64px);
   line-height: 0.95;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--on-surface);
 }
 .scatterText { position: absolute; left: 33%; top: 36%; width: 38%; display: flex; flex-direction: column; gap: 12px; }
 .scatterItem { position: absolute; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .scatterItem :global(img), .scatterItem > div:first-child { flex: 1; min-height: 0; }
-.scatterItem figcaption { color: var(--ink-mute); }
+.scatterItem figcaption { color: var(--on-surface-mute); }
 
 @media (max-width: 860px) {
   .overlay { padding-bottom: 0; }

@@ -70,15 +70,15 @@ export default function Cover({ name, photo, variant, meta, year, category, tagl
 
   return (
     <Board variant="frame" reveal={false}>
-      <div className={styles.over}>
+      <div className={`theme-photo ${styles.over}`}>
         <Photo photo={photo} eager />
         <div className={styles.shade} aria-hidden="true" />
-        <span className={`t-label text-light ${styles.overTop}`}>{category} · {year}</span>
+        <span className={`t-label ${styles.overTop}`}>{category} · {year}</span>
         <div className={styles.overFoot}>
           <h1 className={styles.overName} style={fit(name, 1100, 168, 0.48)}>
             {name}
           </h1>
-          <span className="t-label text-light">{meta}</span>
+          <span className="t-label">{meta}</span>
         </div>
       </div>
     </Board>
