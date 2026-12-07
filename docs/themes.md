@@ -40,8 +40,8 @@ Contrast is the WCAG ratio. Body text needs 4.5:1; large or spaced display title
 | `theme-ground` | ground `#e9e5df` | ink `#2e2a26` | `#4a433c` | 11.4 / 7.8 / 6.1 | The page itself, header and footer (the `:root` default) |
 | `theme-walnut` | walnut `#7e4a2e` | paper `#f5f3ef` | `#e4ded6` | 6.5 / 5.4 / 4.6 | Home: the About panel (which sets pure white, 7.2:1) |
 | `theme-ink` | ink `#2e2a26` | paper `#f5f3ef` | `#e4ded6` | 12.8 / 10.7 / 9.1 | Not used on its own yet; `theme-deep` falls back to it |
-| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 12.7 on the boards in use | Story boards: Stone & Water, Charcoal & Brass, Modern Classic, Clean Lines, Warm Shadow, Quiet Drape |
-| `theme-accent` | project `--accent` | `--on-accent` (ink or paper) | same | 5.5 to 8.1 on the boards in use | Story boards: Garden Light, Sunlit Oak, Sunny Side, Soft Light |
+| `theme-deep` | project `--deep` | paper `#f5f3ef` | `#e4ded6` | 7.0 to 11.9 on the boards in use (captions 5.0 to 8.4) | Editorial boards: Charcoal & Brass (StackedName), Clean Lines (BandDetails), Quiet Drape (SplitThumbs); the colour block of Stone & Water's StatementBlock (no text) |
+| `theme-accent` | project `--accent` | `--on-accent` (ink or paper) | same | 5.5 to 6.3 on the boards in use | Editorial boards: Garden Light (SplitThumbs), Sunlit Oak (TitleBehind), Soft Light (StackedName); the colour block of Sunny Side's StatementBlock (no text) |
 | `theme-ochre` | `#f4bb09` | ink `#2e2a26` | ink | 8.1 | Home: Sunny Side split |
 | `theme-oak` | `#c89e78` | ink `#2e2a26` | ink | 5.8 | Home: Garden Light split |
 | `theme-cocoa` | `#442e1d` | paper `#f5f3ef` | `#e4ded6` | 11.5 / 9.5 / 8.2 | Home: Cocoa Lounge split |
@@ -57,7 +57,7 @@ Nothing below has been changed, so the site looks the same. Each is a proposal f
 
 - **Sky** with ink is 4.1:1, enough for a large title but not for body text; with paper it is 3.1:1. To use sky behind body copy, lighten it toward paper: `#8aa3b0` (20% paper) gives 5.4:1 with ink. Or darken it toward ink, `#55676f`, for 5.3:1 with paper.
 - **Accent on paper as type.** The year on `split` covers is set in `--accent`. On Sage & Sky (2.7:1), Garden Light (2.2:1) and Sunlit Oak (2.0:1) it is below 3:1 even at its large size. Fix: set the year in `--deep`, or choose a darker `page.tones.accent`.
-- **Accent boards on some projects.** `theme-accent` passes on every project that uses it now. On Cocoa Lounge (3.5:1), Soft Glow (3.3:1), Quiet Walnut (4.0:1) and Warm Shadow (4.4:1) the accent with ink is large-type only, so the small corner labels would fail. Before giving those projects an accent story, set a lighter `page.tones.accent`.
+- **Accent boards on some projects.** `theme-accent` passes on every project that uses it now. On Cocoa Lounge (3.5:1), Soft Glow (3.3:1), Quiet Walnut (4.0:1) and Warm Shadow (4.4:1) the accent with ink is large-type only, so the small corner labels would fail. Before giving those projects an accent board with text, set a lighter `page.tones.accent`. (A StatementBlock's colour block carries no text, so it is safe on any project.)
 - **Deep boards, captions.** `--paper-mute` on the deep tones of Sunlit Oak (4.2:1), Garden Light (4.3:1) and Sunny Side (4.5:1) is borderline. Those projects don't use deep boards today.
 - ~~**Palette field bands**~~ Fixed: every word set on a palette colour now goes through `onColour()` in `components/tones.ts` (see "Text on a palette colour" below). Clean Lines "Oak", Warm Shadow "Pale oak" and "Timber" now take ink (4.6 to 4.7:1).
 
@@ -100,10 +100,10 @@ On a board, pass the theme as its tone:
 <Board tone="ochre">…</Board>
 ```
 
-A project's story sentence, in `content/projects.ts`:
+An editorial board in `content/projects.ts` (any of the eight takes a `tone`; a StatementBlock also takes a `block` for its colour field):
 
 ```ts
-{ type: 'story', tone: 'deep', text: '…' }
+{ type: 'split', tone: 'deep', photo: ph.…, title: ['The', 'Showroom'], text: '…' }
 ```
 
 A home page split, in `content/home.ts`:
@@ -140,7 +140,7 @@ Set `page.tones: { deep: '#…', accent: '#…' }` on a project to choose them b
 ## Rules
 
 - Paper is the default. Most boards stay `theme-paper`; colour is the exception that makes a page memorable.
-- Use one, at most two, colourful blocks per page (a deep or accent story board, a colour split). On the home page, keep colour splits apart, with photo or paper spreads between them.
+- Use one, at most two, colourful blocks per page (a deep or accent editorial board, a StatementBlock's colour field, a colour split). On the home page, keep colour splits apart, with photo or paper spreads between them.
 - Take colours from the project's own photographs and palette. Don't invent new ones.
 - Keep the type: Cormorant Garamond for display, EB Garamond for text, spaced small-caps labels. A theme changes colour only, never fonts or spacing.
 - Check contrast before using a theme for body text. On a colour block, keep the copy short and the type large.

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { BoardMarks, Photo as PhotoData, ThemeName } from '@/content/types';
+import type { BoardMarks, Fact, Photo as PhotoData, ThemeName } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
 import boardStyles from './Board.module.css';
@@ -15,8 +15,7 @@ import styles from './Editorial.module.css';
  * theme and the project's --deep tone.
  */
 
-/** A label and its value, as in a project's facts. */
-export type Fact = { label: string; value: string };
+export type { Fact };
 
 type Base = {
   marks?: BoardMarks;

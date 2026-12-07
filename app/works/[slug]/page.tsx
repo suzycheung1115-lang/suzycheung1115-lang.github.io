@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Params) {
           bottomRight="Interior Design"
         />
       )}
-      <ProjectSections sections={page.sections} />
+      <ProjectSections project={project} sections={page.sections} />
       <ProjectNav next={nextProject(project.slug)} />
     </div>
   );

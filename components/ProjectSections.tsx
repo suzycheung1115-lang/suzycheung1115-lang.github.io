@@ -1,14 +1,34 @@
-import type { Section } from '@/content/types';
+import { projectMeta } from '@/content/projects';
+import type { Fact, Project, Section } from '@/content/types';
 import Collage from './Collage';
+import { BandDetails, CroppedTitle, IndexGrid, SplitThumbs, StackedName, StatementBlock, StudioIntro, TitleBehind } from './Editorial';
 import { DetailGrid, MaterialCollage, MaterialList } from './Materials';
 import { PaletteSection } from './Palettes';
-import { Overview, Room, Scatter, Story } from './ProjectStory';
+import { Overview, Room, Scatter } from './ProjectStory';
 
-/** Renders a project's sections in order, each as its matching board. */
-export default function ProjectSections({ sections }: { sections: Section[] }) {
+/** The project's facts: its overview's, or else built from its city,
+ *  year, scope and type. */
+export function projectFacts(project: Project): Fact[] {
+  const overview = project.page?.sections.find((s) => s.type === 'overview');
+  if (overview) return overview.facts;
+  return [
+    ...(project.city ? [{ label: 'Location', value: `${project.city}, California` }] : []),
+    { label: 'Year', value: project.year },
+    { label: 'Scope', value: project.scope },
+    { label: 'Type', value: project.category },
+  ];
+}
+
+/** Renders a project's sections in order, each as its matching board. The
+ *  editorial boards fill fields they leave out from `project` (see the
+ *  editorial section types in content/types.ts). */
+export default function ProjectSections({ project, sections }: { project: Project; sections: Section[] }) {
   // The palette displays can draw on the page's material samples and its opening lede
   const materials = sections.find((s) => s.type === 'materials')?.items;
   const lede = sections.find((s) => s.type === 'overview')?.lede;
+  const materialNames = materials?.map((m) => m.name);
+  const facts = projectFacts(project);
+  const meta = [projectMeta(project), project.year].filter(Boolean).join(' · ');
   return (
     <>
       {sections.map((s, i) => {
@@ -27,10 +47,24 @@ export default function ProjectSections({ sections }: { sections: Section[] }) {
             return <Overview key={i} marks={s.marks} lede={s.lede} body={s.body} facts={s.facts} />;
           case 'room':
             return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} />;
-          case 'story':
-            return <Story key={i} marks={s.marks} text={s.text} tone={s.tone} />;
           case 'scatter':
             return <Scatter key={i} marks={s.marks} heading={s.heading} sub={s.sub} text={s.text} items={s.items} />;
+          case 'intro':
+            return <StudioIntro key={i} {...s} name={s.name ?? project.name} meta={s.meta ?? meta} />;
+          case 'cropped':
+            return <CroppedTitle key={i} {...s} word={s.word ?? project.name} facts={s.facts ?? facts} />;
+          case 'index':
+            return <IndexGrid key={i} {...s} />;
+          case 'band':
+            return <BandDetails key={i} {...s} facts={s.facts ?? facts} kicker={s.kicker ?? project.year} />;
+          case 'split':
+            return <SplitThumbs key={i} {...s} />;
+          case 'behind':
+            return <TitleBehind key={i} {...s} word={s.word ?? project.name} list={s.list ?? materialNames} listLabel={s.listLabel ?? (s.list ? undefined : 'Materials')} />;
+          case 'statement':
+            return <StatementBlock key={i} {...s} list={s.list ?? materialNames ?? []} listLabel={s.listLabel ?? (s.list ? undefined : 'Materials')} />;
+          case 'stacked':
+            return <StackedName key={i} {...s} lines={s.lines ?? project.name.split(' ')} year={s.year ?? project.year} />;
         }
       })}
     </>

@@ -53,17 +53,6 @@
 .wide { display: flex; flex-direction: column; gap: 28px; }
 .wide .text { max-width: 560px; }
 
-/* ---- Story ---- */
-.story {
-  max-width: 760px;
-  margin: 0 auto;
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.6vw, 34px);
-  line-height: 1.45;
-  text-align: center;
-  color: var(--on-surface);
-}
-
 /* Room numeral and name */
 .numeral {
   font-family: var(--font-display);
@@ -89,17 +78,6 @@
   padding: 36px 40px;
   background: var(--paper);
   box-shadow: 0 24px 60px rgba(40, 30, 20, 0.12);
-}
-
-/* Story on a coloured board */
-.storyTone {
-  max-width: 920px;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(32px, 4.2vw, 58px);
-  line-height: 1.12;
-  color: var(--on-surface);
 }
 
 /* Scatter */

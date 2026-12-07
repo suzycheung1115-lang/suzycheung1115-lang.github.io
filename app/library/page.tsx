@@ -10,7 +10,8 @@ import { DetailGrid, MaterialCollage, MaterialList, SampleRow } from '@/componen
 import { PaletteSection } from '@/components/Palettes';
 import Photo from '@/components/Photo';
 import ProjectNav from '@/components/ProjectNav';
-import { Overview, Room, Scatter, Story } from '@/components/ProjectStory';
+import { Overview, Room, Scatter } from '@/components/ProjectStory';
+import ProjectSections from '@/components/ProjectSections';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import Spread from '@/components/Spread';
 import WorksGrid from '@/components/WorksGrid';
@@ -18,7 +19,7 @@ import { toneVars } from '@/components/tones';
 import { about, spreads } from '@/content/home';
 import { photos as ph } from '@/content/photos';
 import { nextProject, projectMeta, projects } from '@/content/projects';
-import type { CollageItem, PaletteDisplay, PaletteStyle, Project, Section } from '@/content/types';
+import type { CollageItem, PaletteDisplay, PaletteStyle, Project, Section, ThemeName } from '@/content/types';
 import homeStyles from '../page.module.css';
 import workStyles from '../works/[slug]/page.module.css';
 import styles from './page.module.css';
@@ -190,10 +191,38 @@ const roomRight = find('room', (s) => s.layout === 'right');
 const roomWide = find('room', (s) => s.layout === 'wide' && /^\d+ — /.test(s.label));
 const roomOverlay = find('room', (s) => s.layout === 'overlay');
 const roomDrawing = find('room', (s) => !/^\d+ — /.test(s.label));
-const storyDeep = find('story', (s) => s.tone === 'deep');
-const storyAccent = find('story', (s) => s.tone === 'accent');
-const storyTones = [...new Set(['paper', 'deep', 'accent', ...sections.flatMap(({ s }) => (s.type === 'story' && s.tone ? [s.tone] : []))])];
-const storyPaper = find('story', (s) => (s.tone ?? 'paper') === 'paper');
+/** The first project with a board in theme `t`, to show its tones. */
+const toned = (t: ThemeName) => sections.find(({ s }) => 'tone' in s && s.tone === t);
+const boardDeep = toned('deep');
+const boardAccent = toned('accent');
+
+/* The editorial text-and-image boards (components/Editorial.tsx), after
+   the studio-website references Suzy shared. Each is shown everywhere it is
+   used, drawn through ProjectSections so the project's defaults apply. */
+type EditorialType = 'intro' | 'cropped' | 'index' | 'band' | 'split' | 'behind' | 'statement' | 'stacked';
+const EDITORIAL: { type: EditorialType; name: string; about: string; props: string[] }[] = [
+  { type: 'intro', name: 'StudioIntro', about: 'A studio opening page: a thin index row, a pale field with two small photos and an italic line, a short intro, and the name large at the foot with a meta line.', props: ['name? (project name)', 'text: string | string[]', 'photos: Photo[] (2)', 'meta? (city · scope · year)', 'index?: string[]', 'note?', 'marks?', 'tone?'] },
+  { type: 'cropped', name: 'CroppedTitle', about: 'A giant word cut off by the board’s foot, a portrait photo top right and small columns of facts beside it.', props: ['word? (project name)', 'photo', 'facts? (the overview facts)', 'text?', 'kicker?', 'aside?: string[]', 'marks?', 'tone?'] },
+  { type: 'index', name: 'IndexGrid', about: 'A numbered index like a calendar page: a giant title, then a ruled grid of numbered cells, some holding a photo with a room name.', props: ['title', 'sub?', 'text?', 'items { label, note?, photo }[] (up to 7; 4 or fewer make one row)', 'marks?', 'tone?'] },
+  { type: 'band', name: 'BandDetails', about: 'A wide photo band, then a large two-line headline (second line italic) beside a hairline project-details table.', props: ['photo', 'headline: string[]', 'facts? (the overview facts)', 'text?', 'kicker? (year)', 'index?: string[]', 'marks?', 'tone?'] },
+  { type: 'split', name: 'SplitThumbs', about: 'Half and half: a tall photo with a row of thumbnails over its foot, and a two-line serif title, a small photo with an upright label and a short caption.', props: ['photo', 'thumbs?: Photo[] (up to 5)', 'title: string[]', 'inset?', 'text', 'kicker?', 'flip?', 'marks?', 'tone?'] },
+  { type: 'behind', name: 'TitleBehind', about: 'A giant headline with a centred photo laid over its lower third, a short text at left and a list at right.', props: ['word? (project name)', 'photo', 'text', 'list? (material names)', 'kicker?', 'listLabel?', 'marks?', 'tone?'] },
+  { type: 'statement', name: 'StatementBlock', about: 'Three parts: a small photo (and facts), a statement with a list, and a full-height block of the project’s colour holding a photo. The block carries no text.', props: ['statement', 'text?', 'photo', 'list? (material names)', 'listLabel?', 'facts?', 'feature', "block?: ThemeName (default 'deep')", 'flip?', 'marks?', 'tone?'] },
+  { type: 'stacked', name: 'StackedName', about: 'A giant light serif name stacked over three or four lines with the year, a small inset photo, a note and a short list, beside a tall photo.', props: ['lines? (the name’s words)', 'year? (project year)', 'inset?', 'photo', 'list?', 'note?', 'marks?', 'tone?'] },
+];
+const editorialEntries: Entry[] = EDITORIAL.map((d) => {
+  const hits = sections.filter(({ s }) => s.type === d.type);
+  const toneOf = (s: Section) => ('tone' in s && s.tone) || 'paper';
+  return {
+    id: `editorial-${d.type}`,
+    name: d.name,
+    file: 'components/Editorial.tsx',
+    about: d.about,
+    props: [`type: '${d.type}'`, ...d.props],
+    usedIn: hits.length ? hits.map(({ project, s }) => `${project.name} (${toneOf(s)})`) : ['not used yet'],
+    variants: hits.map(({ project, s }) => ({ label: toneOf(s), note: project.name, project, node: <ProjectSections project={project} sections={[s]} /> })),
+  };
+});
 const scatters = withPages
   .map((p) => ({ project: p, s: p.page!.sections.find((s): s is Of<'scatter'> => s.type === 'scatter') }))
   .filter((x): x is { project: Project; s: Of<'scatter'> } => !!x.s)
@@ -224,8 +253,8 @@ const groups: Group[] = [
           { label: 'padded · paper', note: 'Flowing content', node: <Board marks={{ topLeft: 'Top left', topRight: 'Top right', signature: 'Signature' }}><BoardIntro heading="Padded board" intro="104px above, 96px below, the page margin at the sides" /></Board> },
           { label: 'flush', note: 'Children place themselves; no padding', node: <Board variant="flush" marks={{ topLeft: 'Flush', signature: 'Yan' }}><div className={styles.flushFill}><Photo photo={ph.plaster} /></div></Board> },
           { label: 'frame', note: 'A 28px paper frame round a photo', node: <Board variant="frame"><div className={styles.frameFill}><Photo photo={sageSky.page!.hero} /></div></Board> },
-          ...opt(storyDeep, ({ project }) => ({ label: 'tone · deep', note: `${project.name} tones`, project, node: <Board tone="deep" marks={{ topLeft: 'Deep', topRight: project.name, signature: 'Yan' }}><BoardIntro heading="Deep tone" intro="The project's darkest colour; text follows it" /></Board> })),
-          ...opt(storyAccent, ({ project }) => ({ label: 'tone · accent', note: `${project.name} tones`, project, node: <Board tone="accent" marks={{ topLeft: 'Accent', topRight: project.name, signature: 'Yan' }}><BoardIntro heading="Accent tone" intro="The project's brightest colour" /></Board> })),
+          ...opt(boardDeep, ({ project }) => ({ label: 'tone · deep', note: `${project.name} tones`, project, node: <Board tone="deep" marks={{ topLeft: 'Deep', topRight: project.name, signature: 'Yan' }}><BoardIntro heading="Deep tone" intro="The project's darkest colour; text follows it" /></Board> })),
+          ...opt(boardAccent, ({ project }) => ({ label: 'tone · accent', note: `${project.name} tones`, project, node: <Board tone="accent" marks={{ topLeft: 'Accent', topRight: project.name, signature: 'Yan' }}><BoardIntro heading="Accent tone" intro="The project's brightest colour" /></Board> })),
         ],
       },
       {
@@ -372,7 +401,7 @@ const groups: Group[] = [
         name: 'ProjectSections',
         file: 'components/ProjectSections.tsx',
         about: "Draws a project's sections list in order, sending each section type to its board. The table shows where every type goes.",
-        props: ['sections: Section[] (content/types.ts)'],
+        props: ['project: Project (fills the editorial boards’ defaults)', 'sections: Section[] (content/types.ts)'],
         usedIn: ['Every project page'],
         variants: [{ label: 'dispatch table', node: <DispatchTable /> }],
       },
@@ -400,21 +429,7 @@ const groups: Group[] = [
           ...opt(roomDrawing, ({ project, s }) => ({ label: `${s.layout} · plain label`, note: `${project.name}, ${s.label}: a label without a number prints small`, project, node: <Room {...s} /> })),
         ],
       },
-      {
-        id: 'story',
-        name: 'Story',
-        file: 'components/ProjectStory.tsx',
-        about: "A single large sentence between rooms, on paper or one of the project's tones.",
-        props: ['marks?', 'text', "tone: ThemeName (paper, deep, accent or any theme)"],
-        usedIn: storyTones.map((t) => `${t}: ${usedBy('story', (s) => (s.tone ?? 'paper') === t).join(', ') || 'not used yet'}`),
-        variants: [
-          storyPaper
-            ? { label: 'paper', note: storyPaper.project.name, project: storyPaper.project, node: <Story {...storyPaper.s} /> }
-            : ({ label: 'paper', note: `Not used yet; shown with ${storyDeep?.project.name ?? 'a'} sentence`, project: storyDeep?.project, node: <Story marks={storyDeep?.s.marks} text={storyDeep?.s.text ?? ''} tone="paper" /> } as Variant),
-          ...opt(storyDeep, ({ project, s }) => ({ label: 'deep', note: project.name, project, node: <Story {...s} /> })),
-          ...opt(storyAccent, ({ project, s }) => ({ label: 'accent', note: project.name, project, node: <Story {...s} /> })),
-        ],
-      },
+      ...editorialEntries,
       {
         id: 'scatter',
         name: 'Scatter',
@@ -567,7 +582,7 @@ const groups: Group[] = [
         id: 'project-tones',
         name: 'Project tones',
         file: 'components/tones.ts',
-        about: "toneVars(project): each project's deep and accent colours, from page.tones or its palette. Story boards and Board tones use them.",
+        about: "toneVars(project): each project's deep and accent colours, from page.tones or its palette. Board tones and the editorial boards use them.",
         props: ['--deep', '--accent', '--on-accent'],
         usedIn: ['Every project page (app/works/[slug]/page.tsx)'],
         variants: [{ label: 'all projects', note: `${withPages.length} projects`, node: <ToneTable /> }],
@@ -580,7 +595,7 @@ const groups: Group[] = [
               file: 'app/globals.css',
               about: 'Theme classes: put one on a wrapper and everything inside takes its colours.',
               props: themes.map((t) => `.theme-${t}`),
-              usedIn: [themesDoc ? 'Rules and contrast: docs/themes.md' : 'See app/globals.css', 'Board tone, Story tone, split spreads'],
+              usedIn: [themesDoc ? 'Rules and contrast: docs/themes.md' : 'See app/globals.css', 'Board tone, editorial boards, split spreads'],
               variants: [{ label: `${themes.length} themes`, note: 'Outside a project page, deep falls back to ink and accent to walnut', node: <ThemePanels /> }],
             } satisfies Entry,
           ]
@@ -622,7 +637,7 @@ function DispatchTable() {
     { type: 'overview', option: '', to: 'Overview', anchor: 'overview', used: usedBy('overview') },
     ...(['left', 'right', 'wide', 'overlay'] as const).map((l) => ({ type: 'room', option: `layout '${l}'`, to: 'Room', anchor: 'room', used: usedBy('room', (s) => s.layout === l) })),
     { type: 'scatter', option: '', to: 'Scatter', anchor: 'scatter', used: usedBy('scatter') },
-    ...storyTones.map((t) => ({ type: 'story', option: `tone '${t}'`, to: 'Story', anchor: 'story', used: usedBy('story', (s) => (s.tone ?? 'paper') === t) })),
+    ...EDITORIAL.map((d) => ({ type: d.type, option: '', to: d.name, anchor: `editorial-${d.type}`, used: usedBy(d.type) })),
   ];
   return (
     <Board marks={{ topLeft: 'content/types.ts', topRight: 'Section → component', signature: 'Yan' }}>

@@ -92,9 +92,34 @@ export type Section =
   | { type: 'room'; marks: BoardMarks; label: string; caption?: string; photos: Photo[]; layout: 'left' | 'right' | 'wide' | 'overlay' }
   /** Several rooms as photos of different sizes scattered over the board. */
   | { type: 'scatter'; marks: BoardMarks; heading: string; sub?: string; text: string[]; items: { label: string; photo: Photo }[] }
-  /** A single large sentence between rooms. 'deep' sets it on the project's
-   *  darkest tone, 'accent' on its brightest colour; any other theme works too. */
-  | { type: 'story'; marks?: BoardMarks; text: string; tone?: ThemeName };
+  /* ---- Editorial text-and-image boards (components/Editorial.tsx) ----
+     Each takes words and photos from the project's own content. Left-out
+     fields are filled from the project: `name`/`word`/`lines` from its
+     name, `facts` from the overview (or city, year, scope, type), `meta`
+     from city, scope and year, `list` from its material names. `tone` is
+     the board's theme (docs/themes.md), paper by default. */
+  /** A pale field with two small photos, a short intro, the name large at the foot. */
+  | (EditorialBase & { type: 'intro'; name?: string; text: string | string[]; photos: Photo[]; meta?: string; index?: string[]; note?: string })
+  /** A giant word cropped by the board's foot, a portrait photo and small fact columns. */
+  | (EditorialBase & { type: 'cropped'; word?: string; photo: Photo; facts?: Fact[]; text?: string; kicker?: string; aside?: string[] })
+  /** A giant title over a numbered grid of cells, some holding photos. */
+  | (EditorialBase & { type: 'index'; title: string; sub?: string; text?: string; items: { label: string; note?: string; photo: Photo }[] })
+  /** A wide photo band, a two-line headline and a ruled details table. */
+  | (EditorialBase & { type: 'band'; photo: Photo; headline: string[]; facts?: Fact[]; text?: string; kicker?: string; index?: string[] })
+  /** A tall photo with thumbnails over its foot, beside a two-line title, a small photo and a caption. */
+  | (EditorialBase & { type: 'split'; photo: Photo; thumbs?: Photo[]; title: string[]; inset?: Photo; text: string; kicker?: string; flip?: boolean })
+  /** A giant word behind a centred photo, with text and a list either side. */
+  | (EditorialBase & { type: 'behind'; word?: string; photo: Photo; text: string; list?: string[]; kicker?: string; listLabel?: string })
+  /** A small photo and facts, a statement with a list, and a colour block holding a photo. */
+  | (EditorialBase & { type: 'statement'; statement: string; text?: string; photo: Photo; list?: string[]; listLabel?: string; facts?: Fact[]; feature: Photo; block?: ThemeName; flip?: boolean })
+  /** A light serif name stacked over three or four lines with the year, an inset photo, a list and a tall photo. */
+  | (EditorialBase & { type: 'stacked'; lines?: string[]; year?: string; inset?: Photo; photo: Photo; list?: string[]; note?: string });
+
+/** A label and its value, as in a project's facts. */
+export type Fact = { label: string; value: string };
+
+/** Corner marks and theme shared by the editorial boards. */
+type EditorialBase = { marks?: BoardMarks; tone?: ThemeName };
 
 export type Project = {
   slug: string;

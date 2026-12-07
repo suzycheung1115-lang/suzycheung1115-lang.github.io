@@ -47,6 +47,7 @@ export const projects: Project[] = [
             { kind: 'photo', photo: ph.brass, x: 760, y: 610, w: 150, h: 150 },
           ],
         },
+        { type: 'band', marks: { signature: 'Sage & Sky' }, index: ['Sage & Sky', 'Kitchen', 'Primary Bath', 'Second Bath'], photo: ph.sageSkyKitchen, headline: ['Warm wood,', 'sky & garden light'], text: 'Warm wood cabinetry, a sky-blue tile backsplash and a plaster hood in the kitchen, and a primary bath in sage-green tile, pale stone and brushed brass.' },
         {
           type: 'palette',
           style: 'tags', variant: 'scatter',
@@ -138,7 +139,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Pool & garden', signature: 'Stone & Water' }, label: '01 — Pool & Garden', caption: 'White stucco, black-framed glazing and a dark roofline open onto a long pool terrace and an outdoor kitchen.', layout: 'wide', photos: [ph.stoneAndWaterPoolGarden] },
-        { type: 'story', tone: 'deep', marks: { signature: 'Stone & Water' }, text: 'Materials were kept dark and few, so that the view to the pool and garden becomes the brightest thing in the room.' },
+        { type: 'statement', marks: { topLeft: 'Interior Design', topRight: 'Materials', signature: 'Stone & Water' }, block: 'deep', statement: 'Materials were kept dark and few, so that the view to the pool and garden becomes the brightest thing in the room.', photo: ph.stoneAndWaterPrimaryBath2, feature: ph.stoneAndWaterHero },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Stone & Water' }, label: '02 — Kitchen', caption: 'A waterfall island in black stone with fine gold veining, under a linear pendant, beside a lounge with a long fireplace.', layout: 'overlay', photos: [ph.stoneAndWaterKitchen] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Primary bath', signature: 'Stone & Water' }, label: '03 — Primary Bath', caption: 'Dark stone walls, warm walnut and brushed brass, with a double walk-in shower and a freestanding tub under a skylight.', layout: 'left', photos: [ph.stoneAndWaterPrimaryBath, ph.stoneAndWaterPrimaryBath2] },
         {
@@ -204,6 +205,7 @@ export const projects: Project[] = [
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Quiet Walnut' }, label: '01 — Kitchen', caption: 'A long walnut island under a crystal linear pendant, with full-height walnut storage and glass-front cabinets along the window wall.', layout: 'right', photos: [ph.quietWalnutKitchen] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Range & pantry wall', signature: 'Quiet Walnut' }, label: '02 — Range & Pantry Wall', caption: 'A stainless hood between black-framed glass cabinets; beside it, flush walnut panels conceal the refrigerator and pantry.', layout: 'left', photos: [ph.quietWalnutRangePantryWall, ph.quietWalnutRangePantryWall2] },
+        { type: 'cropped', marks: { topLeft: 'Interior Design', topRight: 'Walnut', signature: 'Quiet Walnut' }, word: 'Walnut', photo: ph.quietWalnutPowderRoom, kicker: 'Rooms', facts: [{ label: '01', value: 'Kitchen' }, { label: '02', value: 'Range & Pantry Wall' }, { label: '03', value: 'Wall Ovens' }, { label: '04', value: 'Marble Wall' }], text: 'Full-height walnut panels conceal the pantry and wall ovens.', aside: ['Walnut veneer', 'Veined feature stone', 'Backlit honey onyx'] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Wall ovens', signature: 'Quiet Walnut' }, label: '03 — Wall Ovens', caption: 'Twin ovens set flush into the walnut wall, framed by the veined marble backsplash.', layout: 'left', photos: [ph.quietWalnutWallOvens, ph.quietWalnutWallOvens2] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Marble wall', signature: 'Quiet Walnut' }, label: '04 — Marble Wall', caption: 'A single dramatically veined slab rises behind the counter, the one moment of movement in the room.', layout: 'overlay', photos: [ph.quietWalnutMarbleWall] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Sink wall', signature: 'Quiet Walnut' }, label: '05 — Sink Wall', caption: 'The walnut run continues beneath twin windows, with the marble returning at the corner.', layout: 'left', photos: [ph.quietWalnutSinkWall, ph.quietWalnutSinkWall2] },
@@ -270,7 +272,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen & dining', signature: 'Garden Light' }, label: '01 — Kitchen & Dining', caption: 'Skylights wash the kitchen and dining table in daylight, with white oak cabinetry and backlit open shelving.', layout: 'overlay', photos: [ph.gardenLightLiving] },
-        { type: 'story', tone: 'accent', marks: { signature: 'Garden Light' }, text: 'The addition opens the rear of the house to the garden, joining kitchen, dining and living into one bright room under a row of skylights.' },
+        { type: 'split', tone: 'accent', marks: { topLeft: 'Interior Design', topRight: 'Kitchen, dining & living', signature: 'Garden Light' }, photo: ph.gardenLightHero, thumbs: [ph.gardenLightKitchen, ph.gardenLightKitchen2, ph.gardenLightPrimaryBedroom, ph.gardenLightPrimaryBedroom2], title: ['Kitchen, Dining', '& Living'], inset: ph.gardenLightLivingRoom2, kicker: 'Addition & Remodel', text: 'The addition opens the rear of the house to the garden, joining kitchen, dining and living into one bright room under a row of skylights.' },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Living room', signature: 'Garden Light' }, label: '02 — Living Room', caption: 'Cream bouclé seating faces the garden through full-height sliding glass.', layout: 'left', photos: [ph.gardenLightLivingRoom, ph.gardenLightLivingRoom2] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Garden Light' }, label: '03 — Kitchen', caption: 'A long oak island and a brass rail of globe lights, set against a soft marble backsplash.', layout: 'left', photos: [ph.gardenLightKitchen, ph.gardenLightKitchen2] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Primary bedroom', signature: 'Garden Light' }, label: '04 — Primary Bedroom', caption: 'A cove-lit ceiling, an upholstered bed and sheer curtains filtering light from the trees.', layout: 'left', photos: [ph.gardenLightPrimaryBedroom, ph.gardenLightPrimaryBedroom2] },
@@ -334,7 +336,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Charcoal & Brass' }, label: '01 — Kitchen', caption: 'Charcoal base cabinets and white uppers, with brushed-brass pulls and open shelving.', layout: 'right', photos: [ph.charcoalAndBrassKitchen] },
-        { type: 'story', tone: 'deep', marks: { signature: 'Charcoal & Brass' }, text: 'The palette is deliberately restrained, so the few darker elements, the base cabinets, vanities and fixtures, give each room a clear sense of weight and order.' },
+        { type: 'stacked', tone: 'deep', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Charcoal & Brass' }, lines: ['Charcoal', '& Brass', 'San Mateo'], inset: ph.charcoalBrassKitchen, photo: ph.charcoalAndBrassGuestBath, list: ['Kitchen', 'Living Room', 'Study', 'Primary Bath', 'Guest Bath', 'Hall Bath'], note: 'The palette is deliberately restrained, so the few darker elements, the base cabinets, vanities and fixtures, give each room a clear sense of weight and order.' },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Living room', signature: 'Charcoal & Brass' }, label: '02 — Living Room', caption: 'Bouclé chairs, soft neutrals and warm wood, open to the kitchen and garden.', layout: 'overlay', photos: [ph.charcoalAndBrassLivingRoom] },
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Charcoal & Brass' }, heading: 'Quiet Rooms', sub: 'Study & three baths', text: ['A quiet workspace tucked under the roof, lit by a single skylight.', 'A black double vanity, marble walls, a glass shower and a freestanding tub.', 'A warm stone counter and fluted wood vanity under brass globe lights.', 'A marble-look tub surround, matte black fixtures and a scalloped brass mirror.'], items: [{ label: 'Study', photo: ph.charcoalAndBrassStudy }, { label: 'Primary Bath', photo: ph.charcoalAndBrassPrimaryBath }, { label: 'Guest Bath', photo: ph.charcoalAndBrassGuestBath }, { label: 'Hall Bath', photo: ph.charcoalAndBrassHallBath }] },
         {
@@ -397,7 +399,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen & dining', signature: 'Modern Classic' }, label: '01 — Kitchen & Dining', caption: 'A black island and white shaker cabinets, open to a round glass table under a crystal chandelier.', layout: 'left', photos: [ph.modernClassicKitchenDining, ph.modernClassicKitchenDining2] },
-        { type: 'story', tone: 'deep', marks: { signature: 'Modern Classic' }, text: 'Walls came down to join kitchen, dining and living into one continuous room, and the former garage became a place for the family to gather.' },
+        { type: 'intro', marks: { signature: 'Modern Classic' }, index: ['Residential · 2026', 'Kitchen & Dining', 'Living Room', 'Bathrooms', 'Game Room'], note: 'Kitchen · Dining · Living', photos: [ph.modernClassicGameRoom, ph.modernClassicBathrooms], text: 'Walls came down to join kitchen, dining and living into one continuous room, and the former garage became a place for the family to gather.' },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Living room', signature: 'Modern Classic' }, label: '02 — Living Room', caption: 'Swivel chairs and a glass table under a second chandelier, facing the front garden.', layout: 'overlay', photos: [ph.modernClassicLivingRoom] },
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Modern Classic' }, heading: 'Bath & Play', sub: 'Bathrooms · Game room', text: ['A floating oak vanity with twin oval mirrors, and a bright walk-in shower in white tile and matte black.', 'The former garage, now a game room and lounge with a dark bar wall and swivel chairs.'], items: [{ label: 'Bathrooms', photo: ph.modernClassicBathrooms }, { label: 'Bathrooms', photo: ph.modernClassicBathrooms2 }, { label: 'Game Room', photo: ph.modernClassicGameRoom }, { label: 'Game Room', photo: ph.modernClassicGameRoom2 }] },
         {
@@ -460,7 +462,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Galley', signature: 'Sunlit Oak' }, label: '01 — Galley', caption: 'Warm oak base cabinets and a waterfall quartz peninsula along the galley side.', layout: 'right', photos: [ph.sunlitOakGalley] },
-        { type: 'story', tone: 'accent', marks: { signature: 'Sunlit Oak' }, text: 'A closed galley was opened to the rooms around it, so light now reaches the kitchen from both sides throughout the day.' },
+        { type: 'behind', tone: 'accent', marks: { topLeft: 'Interior Design', topRight: 'Kitchen Remodel · 2026', signature: 'Sunlit Oak' }, photo: ph.sunlitOakHero, kicker: 'Galley', text: 'A closed galley was opened to the rooms around it, so light now reaches the kitchen from both sides throughout the day.' },
         {
           type: 'palette',
           style: 'fan',
@@ -521,7 +523,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Cooking wall', signature: 'Clean Lines' }, label: '01 — Cooking Wall', caption: 'Flat white uppers over pale oak drawers, with the refrigerator set into a tall oak wall.', layout: 'overlay', photos: [ph.cleanLinesCookingWall] },
-        { type: 'story', tone: 'deep', marks: { signature: 'Clean Lines' }, text: 'Two materials, white lacquer and pale oak, and nothing more, so that proportion and alignment do the work.' },
+        { type: 'band', tone: 'deep', marks: { signature: 'Clean Lines' }, index: ['Clean Lines', 'Cooking Wall'], photo: ph.cleanLinesHero, headline: ['White lacquer', '& pale oak'], text: 'Two materials, white lacquer and pale oak, and nothing more, so that proportion and alignment do the work.' },
         {
           type: 'palette',
           style: 'proportion',
@@ -579,7 +581,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Dining room', signature: 'Sunny Side' }, label: '01 — Dining Room', caption: 'Oak slats, a cloud-like line of light and green booth seating.', layout: 'right', photos: [ph.sunnySideDiningRoom] },
-        { type: 'story', tone: 'accent', marks: { signature: 'Sunny Side' }, text: 'The brand is translated into architecture: the egg becomes a ceiling light, the yolk an arch, and the menu a cheerful palette of yellow, sage and oak.' },
+        { type: 'statement', marks: { topLeft: 'Interior Design', topRight: 'Restaurant · 2026', signature: 'Sunny Side' }, block: 'accent', flip: true, statement: 'The brand is translated into architecture: the egg becomes a ceiling light, the yolk an arch, and the menu a cheerful palette of yellow, sage and oak.', photo: ph.sunnySideRestroom, feature: ph.sunnySide },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Entry', signature: 'Sunny Side' }, label: '02 — Entry', caption: 'Potted herbs set into arched niches beside a hand-wash counter.', layout: 'left', photos: [ph.sunnySideEntry] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Restroom', signature: 'Sunny Side' }, label: '03 — Restroom', caption: 'Yellow circle tile, sage walls and a softly backlit oval mirror.', layout: 'right', photos: [ph.sunnySideRestroom] },
         {
@@ -643,7 +645,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Work area', signature: 'Warm Shadow' }, label: '01 — Work Area', caption: 'Desks wrap around the dark timber core, with backlit shelving beyond.', layout: 'right', photos: [ph.warmShadowWorkArea] },
-        { type: 'story', tone: 'deep', marks: { signature: 'Warm Shadow' }, text: 'The dark timber core holds storage, shelving and services, freeing the perimeter for bright, open workspace along the windows.' },
+        { type: 'index', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Warm Shadow' }, title: 'Office', sub: 'Work Area · Material Library · Consultation', text: 'The dark timber core holds storage, shelving and services, freeing the perimeter for bright, open workspace along the windows.', items: [{ label: 'Office', photo: ph.warmShadow }, { label: 'Work Area', photo: ph.warmShadowWorkArea }, { label: 'Material Library', photo: ph.warmShadowMaterialLibrary }, { label: 'Consultation', photo: ph.warmShadowConsultation }] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Material library', signature: 'Warm Shadow' }, label: '02 — Material Library', caption: 'Sample shelving and a long worktable under track lighting, open to the patio.', layout: 'overlay', photos: [ph.warmShadowMaterialLibrary] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Consultation', signature: 'Warm Shadow' }, label: '03 — Consultation', caption: 'A quiet desk beside the sample wall, lit by daylight from the garden side.', layout: 'left', photos: [ph.warmShadowConsultation] },
         {
@@ -704,6 +706,7 @@ export const projects: Project[] = [
             { label: 'Type', value: 'Commercial' },
           ],
         },
+        { type: 'behind', marks: { topLeft: 'Interior Design', topRight: 'Reception', signature: 'Soft Glow' }, photo: ph.softGlowHero, kicker: 'Tenant Improvement', text: 'A spa reception wrapped in plaster and pale wood, with a terrazzo desk and cove lighting that keeps the room low, warm and quiet.' },
         {
           type: 'palette',
           style: 'tags', variant: 'grid',
@@ -762,6 +765,7 @@ export const projects: Project[] = [
             { label: 'Type', value: 'Commercial' },
           ],
         },
+        { type: 'cropped', marks: { topLeft: 'Interior Design', topRight: 'Lounge', signature: 'Cocoa Lounge' }, photo: ph.cocoaLoungeHero, kicker: 'Materials', facts: [{ label: '01', value: 'Coffered wood ceiling' }, { label: '02', value: 'Bouclé' }, { label: '03', value: 'Herringbone oak' }, { label: '04', value: 'Cocoa wood' }], text: 'A chocolate shop with a lounge at its heart: curved bouclé seating, a coffered wood ceiling and backlit shelves of product.' },
         {
           type: 'palette',
           style: 'field',
@@ -821,7 +825,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Quiet Drape' }, heading: 'The Showroom', sub: 'Consultation · Samples · Storefront', text: ['Curtain fabrics hang floor to ceiling beside a consultation table.', 'Round sample tables and long work desks under track lighting.', 'A black fascia and full-height glass open the showroom to the concourse.'], items: [{ label: 'Consultation', photo: ph.quietDrapeConsultation }, { label: 'Sample Area', photo: ph.quietDrapeSampleArea }, { label: 'Storefront', photo: ph.quietDrapeStorefront }] },
-        { type: 'story', tone: 'deep', marks: { signature: 'Quiet Drape' }, text: 'Fabric is the primary material of the space. Curtains divide, soften and frame each area, and draw back to open the showroom for events.' },
+        { type: 'split', tone: 'deep', flip: true, marks: { topLeft: 'Interior Design', topRight: 'The showroom', signature: 'Quiet Drape' }, photo: ph.quietDrapeSampleArea, thumbs: [ph.quietDrapeConsultation, ph.quietDrapeEventSpace, ph.quietDrapeStorefront], title: ['The', 'Showroom'], inset: ph.quietDrapeHero, kicker: 'Tenant Improvement', text: 'Fabric is the primary material of the space. Curtains divide, soften and frame each area, and draw back to open the showroom for events.' },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Event space', signature: 'Quiet Drape' }, label: '02 — Event Space', caption: 'An open room for talks and workshops, framed by sheer curtains and ring lights.', layout: 'overlay', photos: [ph.quietDrapeEventSpace] },
         {
           type: 'palette',
@@ -885,7 +889,7 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Soft Light' }, label: '01 — Kitchen', caption: 'Walnut cabinetry, a plaster range hood and black-framed glass cabinets on either side.', layout: 'right', photos: [ph.softLightKitchen] },
-        { type: 'story', tone: 'accent', marks: { signature: 'Soft Light' }, text: 'The addition is organized around light. A long gallery connects old and new, and each room opens toward the garden through deep window seats and tall glazing.' },
+        { type: 'stacked', tone: 'accent', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Soft Light' }, lines: ['Soft', 'Light', 'Menlo Park'], inset: ph.softLightGallery, photo: ph.softLightPrimaryBath, list: ['Kitchen', 'Living Room', 'Gallery', 'Primary Bath', 'Bedroom'], note: 'The addition is organized around light. A long gallery connects old and new, and each room opens toward the garden through deep window seats and tall glazing.' },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Living room', signature: 'Soft Light' }, label: '02 — Living Room', caption: 'A vaulted room centered on a full-height marble fireplace wall, with walnut shelving and a built-in bar.', layout: 'overlay', photos: [ph.softLightLivingRoom] },
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Soft Light' }, heading: 'Private Rooms', sub: 'Gallery · Bath · Bedroom', text: ['A beamed hallway with a built-in window seat, washed in daylight along its length.', 'A freestanding tub and a marble walk-in shower, continuing the vanity\'s soft backlit palette.', 'Oak shelving wraps the fireplace wall, opposite a deep window seat over the trees.'], items: [{ label: 'Gallery', photo: ph.softLightGallery }, { label: 'Primary Bath', photo: ph.softLightPrimaryBath }, { label: 'Bedroom', photo: ph.softLightBedroom }, { label: 'Bedroom', photo: ph.softLightBedroom2 }] },
         {

@@ -259,7 +259,7 @@
   gap: 40px;
   align-items: start;
 }
-.behindPhoto { width: 100%; aspect-ratio: 4 / 5; margin-top: -0.3em; max-height: 640px; }
+.behindPhoto { width: 100%; aspect-ratio: 4 / 5; margin-top: -0.2em; max-height: 640px; }
 .behindCol { max-width: 300px; padding-top: 28px; }
 .behindRight { justify-self: end; text-align: right; }
 
@@ -269,6 +269,7 @@
   grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
   min-height: min(760px, 88vh);
 }
+.statementFlip { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); }
 .statementFlip .stmtBlock { order: -1; }
 .stmtSmall {
   position: relative;
