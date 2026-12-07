@@ -59,7 +59,38 @@ Nothing below has been changed, so the site looks the same. Each is a proposal f
 - **Accent on paper as type.** The year on `split` covers is set in `--accent`. On Sage & Sky (2.7:1), Garden Light (2.2:1) and Sunlit Oak (2.0:1) it is below 3:1 even at its large size. Fix: set the year in `--deep`, or choose a darker `page.tones.accent`.
 - **Accent boards on some projects.** `theme-accent` passes on every project that uses it now. On Cocoa Lounge (3.5:1), Soft Glow (3.3:1), Quiet Walnut (4.0:1) and Warm Shadow (4.4:1) the accent with ink is large-type only, so the small corner labels would fail. Before giving those projects an accent story, set a lighter `page.tones.accent`.
 - **Deep boards, captions.** `--paper-mute` on the deep tones of Sunlit Oak (4.2:1), Garden Light (4.3:1) and Sunny Side (4.5:1) is borderline. Those projects don't use deep boards today.
-- **Palette field bands** pick ink or paper by brightness. Three bands with paper text fall below 3:1: Clean Lines "Oak" `#B78455` (2.9), Warm Shadow "Pale oak" `#AC8F78` (2.7) and "Timber" `#A78970` (2.9). Ink would give 4.4, 4.7 and 4.4. Fix: choose whichever of ink and paper contrasts more.
+- ~~**Palette field bands**~~ Fixed: every word set on a palette colour now goes through `onColour()` in `components/tones.ts` (see "Text on a palette colour" below). Clean Lines "Oak", Warm Shadow "Pale oak" and "Timber" now take ink (4.6 to 4.7:1).
+
+## Palette displays
+
+A project's `palette` section can be drawn in ten ways (`components/Palettes.tsx`, plus `Palette` and `PaletteField` in `components/Materials.tsx`). Every display takes the same data, the section's `swatches` (`name`, `hex`, optional `note` and `share`) and `photo`, plus the page's material samples and opening lede, so any project can switch style with one line in `content/projects.ts`:
+
+```ts
+{ type: 'palette', style: 'overlay', variant: 'cascade', … }
+```
+
+| Style (`variant`) | Look | Best for | Used in |
+| --- | --- | --- | --- |
+| `chips` (default) | Five colour cards beside the source photo, an accent square over its corner | Pale, close palettes that need the photo to read | Garden Light |
+| `field` | Tall bands edge to edge, widest first, numbered and named inside | Strong, deep palettes; a colour-block moment | Cocoa Lounge |
+| `overlay` (`left`, `right`, `centre`) | Colour cards stacked in a column over a full-bleed photo, name in spaced caps, hex in italic | A strong architectural or landscape photo | Charcoal & Brass (left), Soft Light (right); centre not used yet |
+| `overlay` (`cascade`) | The same cards stepping down and across the photo | Dark, graphic interiors with depth | Warm Shadow |
+| `dots` (`row`) | Circles on a ground of one swatch (`ground`, default the darkest), hex and name beneath | Warm, compact palettes | Quiet Walnut |
+| `dots` (`cluster`) | Overlapping circles like ink drops, with a numbered legend | Playful, bright palettes | Sunny Side |
+| `strips` (`flat`) | Tall strips side by side, a concept paragraph (`text`, else the lede) and a legend | Calm palettes with a story to tell | Not used yet |
+| `strips` (`material`) | Material crops alternating with flat colours | Projects whose character is texture (fabric, stone) | Quiet Drape |
+| `tags` (`grid`) | Paint-chip hang tags with a punched hole, number, colour square, name and hex, on the ground | Soft, pastel or plaster palettes | Soft Glow |
+| `tags` (`scatter`) | The tags tilted and scattered over the photo | Colourful tile or paint selections | Sage & Sky |
+| `fan` | A fan deck of long chips from one rivet, legend beside | Tonal ranges (oaks, creams) | Sunlit Oak |
+| `proportion` | One bar, each colour as wide as its share (`share`, else most-used first) | Minimal palettes of few colours | Clean Lines |
+| `index` | A numbered list: large numerals in the project's deep tone, a colour bar, name, hex, note | Classic, high-contrast palettes | Modern Classic |
+| `column` (`flip`) | A column of colour blocks sized by share beside a tall photo | Portrait photos | Stone & Water |
+
+No two neighbouring projects in Selected Works share a display. Every style and variant is drawn on `/library/` with real data.
+
+### Text on a palette colour
+
+`onColour(hex, size)` in `components/tones.ts` returns ink or paper, whichever contrasts more (WCAG ratio). Small text (labels, hex codes, notes) needs 4.5:1, large display type 3:1. On a mid-tone where neither passes, it deepens ink toward black (or lifts paper toward white) just far enough. `surfaceVars(hex)` turns a colour into a theme (`--surface`, `--on-surface…`, `--rule`) so the `.t-*` styles inside follow. Every palette display uses them; the lowest ratio on the site's palettes is 4.5:1 (Soft Glow "Pale wood", Cocoa Lounge "Oak" and "Copper", Stone & Water "Teak", which get a deepened ink).
 
 ## Using a theme
 

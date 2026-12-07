@@ -250,6 +250,7 @@ ul.ovCards, .dotRow, .clusterLegend, .strips, .stripsLegend, .tagGrid, .tagsOver
   .fan { --spread: 0.78; --h: 280px; --w: 60px; }
   .blade { padding: 12px 0 48px; }
   .bladeText { font-size: 10px; letter-spacing: 0.12em; }
+  .bladeHex { display: none; }
 
   .propHead { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
   .bar { height: 120px; }

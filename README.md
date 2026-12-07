@@ -34,6 +34,7 @@ npm run photos     # resize originals from photos-src/ into public/img/
 - `HeroImage`: full-width photo with white type laid over it.
 - `WorksGrid`: the featured card plus thumbnails.
 - `SampleRow`, `MaterialList`, `Palette`, `DetailGrid`: material and detail boards.
+- `Palettes`: the palette displays (overlay, dots, strips, tags, fan, proportion, index, column, plus chips and field). See "Palette displays" in [docs/themes.md](docs/themes.md).
 - `ProjectSections`: draws a project's `sections` list in order.
 - `ProjectStory`: the overview, room, scatter and story boards used on most project pages.
 - `Cover`: a project page's opening, with its name set large: `over` (inside the photo), `behind` (across the paper, under the photo) or `split` (stacked beside a tall photo).
@@ -50,7 +51,7 @@ Every component and its variants, drawn with real projects, is on one review pag
 1. Put its photos in `photos-src/<slug>/` and run `npm run photos`.
 2. Add the photos to `content/photos.ts`.
 3. In `content/projects.ts`, give the project a `page` with a `hero` and `sections`. Most pages use three section types: `overview` (opening sentence, description, facts), `room` (a numbered label, a caption and one or two photos, `left`, `right` or `wide`) and `story` (one large sentence). Copy Charcoal & Brass as a starting point. Sage & Sky shows the collage, palette, material and detail boards.
-   Give each project its own character: choose a `cover`, a `palette` style (`chips` or `field`), a `materials` style (`collage` with a `concept` photo, optionally `flip`), a `story` tone (`paper`, `deep` or `accent`), `overlay` rooms and a `scatter` board for groups of smaller rooms. Vary the mix from project to project.
+   Give each project its own character: choose a `cover`, a `palette` style (`chips`, `field`, `overlay`, `dots`, `strips`, `tags`, `fan`, `proportion`, `index` or `column`; see docs/themes.md), a `materials` style (`collage` with a `concept` photo, optionally `flip`), a `story` tone (`paper`, `deep` or `accent`), `overlay` rooms and a `scatter` board for groups of smaller rooms. Vary the mix from project to project.
    Material samples are crops of the project's own photos, saved as `photos-src/<slug>/materials/<name>.png` (600x400) and run through `npm run photos`; palette colours are sampled from the same photos.
 
 ## Notes for this Windows PC

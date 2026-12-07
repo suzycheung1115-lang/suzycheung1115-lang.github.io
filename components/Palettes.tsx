@@ -273,7 +273,8 @@ export function PaletteFan({ swatches, ...head }: PaletteProps) {
             return (
               <span key={s.hex} className={styles.blade} style={vars({ '--a': -36 + step * i, background: s.hex, color: fg })}>
                 <span className={styles.bladeText}>
-                  {s.name} · {s.hex}
+                  {s.name}
+                  <span className={styles.bladeHex}> · {s.hex}</span>
                 </span>
                 <span className={styles.bladeNo}>{no(i)}</span>
               </span>
