@@ -6,6 +6,12 @@ export type Photo = {
   /** CSS object-position, e.g. '50% 55%' */
   position?: string;
   canvas?: string;
+  /** 'contain' shows the whole picture inside its box instead of filling it,
+   *  for product shots on a plain background (a pendant, a faucet) that must
+   *  not be cut off. `ground` is that background's own colour, sampled from
+   *  the picture by `npm run photos`, and fills the rest of the box. */
+  fit?: 'contain';
+  ground?: string;
 };
 
 /** Small labels printed in a board's corners. */

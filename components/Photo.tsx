@@ -33,7 +33,11 @@ export default function Photo({ photo, className, style, eager, alt }: Props) {
   return (
     <img
       className={cls}
-      style={{ objectPosition: photo.position, ...style }}
+      style={{
+        objectPosition: photo.position,
+        ...(photo.fit === 'contain' ? { objectFit: 'contain', backgroundColor: photo.ground } : {}),
+        ...style,
+      }}
       src={photo.src}
       alt={label}
       loading={eager ? 'eager' : 'lazy'}

@@ -15,6 +15,14 @@ const p = (src: string, alt: string, canvas: string, position?: string): Photo =
   ...(position ? { position } : {}),
 });
 
+/** One of Suzy's own material sample images (flat textures, trimmed to the
+ *  sample's face by `npm run photos`). */
+const sample = (src: string, alt: string): Photo => ({ src, alt });
+
+/** A product shot on a plain background, shown whole (never cut off) on its
+ *  own background colour, as printed by `npm run photos`. */
+const product = (src: string, alt: string, ground: string): Photo => ({ src, alt, fit: 'contain', ground });
+
 export const photos = {
   // Garden Light — San Jose
   gardenLightHero: p('/img/garden-light/hero.jpg', 'Garden Light — a rear addition with pale oak and soft bouclé', '0a165a479b206e13fe253dd0a7c3c7d6'),
@@ -49,14 +57,7 @@ export const photos = {
   sageSkyTub: p('/img/sage-and-sky/tub.jpg', 'Tub, towel and walnut stool', 'e901444a7ac34d20eef73907d00e5c4b'),
 
   // Material samples
-  walnut: p('/img/materials/walnut.jpg', 'Walnut veneer sample', 'efa2c2ef5d9e76f3dfe054f6305c1e25'),
-  skyTile: p('/img/materials/sky-tile.jpg', 'Sky-blue glazed tile sample', '3538f44df192d97c818036ec2174c0e8'),
-  sageTile: p('/img/materials/sage-tile.jpg', 'Sage glazed tile sample', '0e1cfc84035d31e4779ef0ddbe87b79e'),
-  brass: p('/img/materials/brass.jpg', 'Brushed brass sample', '7ed6735faecf79bdad7ba51620de0f31'),
-  quartzite: p('/img/materials/quartzite.jpg', 'Honed quartzite sample', '03cb88820c9d900480ce70c33dde2478'),
-  whiteOak: p('/img/materials/white-oak.jpg', 'White oak sample', 'aa7b6717325478fd026a05193117a8bb'),
   plaster: p('/img/materials/plaster.jpg', 'Lime plaster sample', '39b02fbd3f1040032ddd389bfbd1be5e'),
-  porcelain: p('/img/materials/porcelain.jpg', 'Porcelain floor sample', '6233ae75647e536fc29df946083e03bc'),
 
   // stone-and-water
   stoneAndWaterHero: p('/img/stone-and-water/hero.jpg', 'Stone & Water — A dark, quiet kitchen that opens completely to the water', '6e97d8694d3c7dacc3252cd9a906027a', '60% 50%'),
@@ -149,12 +150,6 @@ export const photos = {
   softLightBedroom2: p('/img/soft-light/bedroom-2.jpg', 'Soft Light — bedroom', '75a0fbf032009e6852513c6e796bee4e'),
 
   // Material samples cropped from each project's own photos (npm run photos).
-  stoneAndWaterMatNeroStone: p('/img/stone-and-water/materials/nero-stone.jpg', 'Stone & Water — Gold-veined black stone sample', '7601f5d9e2875ee2133a8e2f7bb0350b'),
-  stoneAndWaterMatWalnut: p('/img/stone-and-water/materials/walnut.jpg', 'Stone & Water — Dark walnut sample', 'b7abbc10416ebad333616ba39a5221ba'),
-  stoneAndWaterMatTeak: p('/img/stone-and-water/materials/teak.jpg', 'Stone & Water — Teak slat floor sample', '7601f5d9e2875ee2133a8e2f7bb0350b'),
-  stoneAndWaterMatBrass: p('/img/stone-and-water/materials/brass.jpg', 'Stone & Water — Brushed brass sample', '7601f5d9e2875ee2133a8e2f7bb0350b'),
-  stoneAndWaterMatLimestone: p('/img/stone-and-water/materials/limestone.jpg', 'Stone & Water — Pale limestone sample', 'b7abbc10416ebad333616ba39a5221ba'),
-  stoneAndWaterMatPool: p('/img/stone-and-water/materials/pool.jpg', 'Stone & Water — Pool water sample', '6e97d8694d3c7dacc3252cd9a906027a'),
   quietWalnutMatWalnut: p('/img/quiet-walnut/materials/walnut.jpg', 'Quiet Walnut — Walnut veneer sample', '7e382a50ad92cb293ff4cc2f700c50f2'),
   quietWalnutMatVeinedStone: p('/img/quiet-walnut/materials/veined-stone.jpg', 'Quiet Walnut — Veined feature stone sample', '7e382a50ad92cb293ff4cc2f700c50f2'),
   quietWalnutMatOnyx: p('/img/quiet-walnut/materials/onyx.jpg', 'Quiet Walnut — Backlit honey onyx sample', '1c775c7816a96802fc128e91e612bc02'),
@@ -167,26 +162,6 @@ export const photos = {
   gardenLightMatRug: p('/img/garden-light/materials/rug.jpg', 'Garden Light — Woven wool rug sample', 'c85e9f41b9b7a07481dc6e3e73fc661e'),
   gardenLightMatOakFloor: p('/img/garden-light/materials/oak-floor.jpg', 'Garden Light — Light oak floor sample', 'dcfa4270a19b6ac132cf902f8636c747'),
   gardenLightMatSheer: p('/img/garden-light/materials/sheer.jpg', 'Garden Light — Sheer linen sample', 'dcfa4270a19b6ac132cf902f8636c747'),
-  charcoalAndBrassMatCharcoal: p('/img/charcoal-and-brass/materials/charcoal.jpg', 'Charcoal & Brass — Charcoal cabinetry sample', 'c4cf4d7caaec3a8db2f11433c2bbf363'),
-  charcoalAndBrassMatMarble: p('/img/charcoal-and-brass/materials/marble.jpg', 'Charcoal & Brass — White marble sample', '2769f1769cf12b9d7bb07b8b453f107a'),
-  charcoalAndBrassMatBlackStone: p('/img/charcoal-and-brass/materials/black-stone.jpg', 'Charcoal & Brass — Black veined stone sample', '2769f1769cf12b9d7bb07b8b453f107a'),
-  charcoalAndBrassMatWarmStone: p('/img/charcoal-and-brass/materials/warm-stone.jpg', 'Charcoal & Brass — Warm grey stone sample', 'b1656f86827efd03f3fb0b179cfca644'),
-  charcoalAndBrassMatBrass: p('/img/charcoal-and-brass/materials/brass.jpg', 'Charcoal & Brass — Brushed brass sample', 'c4cf4d7caaec3a8db2f11433c2bbf363'),
-  modernClassicMatBlack: p('/img/modern-classic/materials/black.jpg', 'Modern Classic — Black shaker sample', '0c9f1241695a21e74bc5fb88840b9b99'),
-  modernClassicMatHerringbone: p('/img/modern-classic/materials/herringbone.jpg', 'Modern Classic — Herringbone tile sample', '0c9f1241695a21e74bc5fb88840b9b99'),
-  modernClassicMatMarble: p('/img/modern-classic/materials/marble.jpg', 'Modern Classic — Marble-look quartz sample', '0c9f1241695a21e74bc5fb88840b9b99'),
-  modernClassicMatCrystal: p('/img/modern-classic/materials/crystal.jpg', 'Modern Classic — Crystal chandelier sample', '6c02c60481d2da025c04d0881476327e'),
-  modernClassicMatOakVanity: p('/img/modern-classic/materials/oak-vanity.jpg', 'Modern Classic — Rift oak sample', 'f289a388275f22ead632013e56073bc3'),
-  modernClassicMatOakFloor: p('/img/modern-classic/materials/oak-floor.jpg', 'Modern Classic — Oak floor sample', 'ae67b0aa31da47596817323ee94b82d2'),
-  sunlitOakMatPaleOak: p('/img/sunlit-oak/materials/pale-oak.jpg', 'Sunlit Oak — Pale oak sample', '0a7f6b8f19f76151aa1c48cbee158a66'),
-  sunlitOakMatTravertine: p('/img/sunlit-oak/materials/travertine.jpg', 'Sunlit Oak — Travertine-toned counter sample', '0a7f6b8f19f76151aa1c48cbee158a66'),
-  sunlitOakMatQuartz: p('/img/sunlit-oak/materials/quartz.jpg', 'Sunlit Oak — Quartz backsplash sample', '0a7f6b8f19f76151aa1c48cbee158a66'),
-  sunlitOakMatWhite: p('/img/sunlit-oak/materials/white.jpg', 'Sunlit Oak — White uppers sample', '85507b87fa7469cbe3f59c4c28614529'),
-  sunlitOakMatOakFloor: p('/img/sunlit-oak/materials/oak-floor.jpg', 'Sunlit Oak — Oak floor sample', '0a7f6b8f19f76151aa1c48cbee158a66'),
-  cleanLinesMatWhiteLacquer: p('/img/clean-lines/materials/white-lacquer.jpg', 'Clean Lines — White lacquer sample', '6a5bde65d630c149814a6838e9520bff'),
-  cleanLinesMatPaleOak: p('/img/clean-lines/materials/pale-oak.jpg', 'Clean Lines — Pale oak sample', '6a5bde65d630c149814a6838e9520bff'),
-  cleanLinesMatOakTall: p('/img/clean-lines/materials/oak-tall.jpg', 'Clean Lines — Oak tall wall sample', 'd00eb113b88aec7207eaf57a85dd12bb'),
-  cleanLinesMatQuartz: p('/img/clean-lines/materials/quartz.jpg', 'Clean Lines — White quartz sample', '6a5bde65d630c149814a6838e9520bff'),
   sunnySideMatYolk: p('/img/sunny-side/materials/yolk.jpg', 'Sunny Side — Yolk yellow sample', 'cc2bca2f37ac4c45c5909d3c6b560393'),
   sunnySideMatOakSlats: p('/img/sunny-side/materials/oak-slats.jpg', 'Sunny Side — Oak slats sample', '326f0a7fb812d144423f6c5f1284088d'),
   sunnySideMatOlive: p('/img/sunny-side/materials/olive.jpg', 'Sunny Side — Olive green sample', 'c7c10d57762bf32bca662b0f687aa0fe'),
@@ -216,10 +191,73 @@ export const photos = {
   quietDrapeMatStripe: p('/img/quiet-drape/materials/stripe.jpg', 'Quiet Drape — Striped sample tables sample', 'bfd9261d644b517dd89ce3eef970953e'),
   quietDrapeMatShades: p('/img/quiet-drape/materials/shades.jpg', 'Quiet Drape — Roman shade samples sample', 'bfd9261d644b517dd89ce3eef970953e'),
   quietDrapeMatConcrete: p('/img/quiet-drape/materials/concrete.jpg', 'Quiet Drape — Polished concrete sample', 'c31cb87bcfca3be32554bf0ec75f6400'),
-  softLightMatWalnut: p('/img/soft-light/materials/walnut.jpg', 'Soft Light — Fluted walnut sample', 'c0da8310beb5c82dc4e6e5453c47a3f2'),
-  softLightMatMarble: p('/img/soft-light/materials/marble.jpg', 'Soft Light — Grey-veined marble sample', '25db0fcae79f7c69205a7009c2af5a1a'),
-  softLightMatOak: p('/img/soft-light/materials/oak.jpg', 'Soft Light — White oak millwork sample', '75a0fbf032009e6852513c6e796bee4e'),
-  softLightMatFlutedPlaster: p('/img/soft-light/materials/fluted-plaster.jpg', 'Soft Light — Fluted plaster sample', '7b79c701d2b9d49e4b672035967d6ea9'),
-  softLightMatOakVanity: p('/img/soft-light/materials/oak-vanity.jpg', 'Soft Light — Oak vanity sample', '7b79c701d2b9d49e4b672035967d6ea9'),
-  softLightMatTerrazzo: p('/img/soft-light/materials/terrazzo.jpg', 'Soft Light — Pale stone floor sample', '7b79c701d2b9d49e4b672035967d6ea9'),
+  // Sage & Sky: Suzy's material samples, in her numbering (Drive, December 2026)
+  sageSkyMatWhiteMarble: sample('/img/sage-and-sky/materials/white-marble.jpg', 'Sage & Sky — White Marble sample'),
+  sageSkyMatWalnutCabinetVeneer: sample('/img/sage-and-sky/materials/walnut-cabinet-veneer.jpg', 'Sage & Sky — Walnut Cabinet Veneer sample'),
+  sageSkyMatBlueGlazedTile: sample('/img/sage-and-sky/materials/blue-glazed-tile.jpg', 'Sage & Sky — Blue Glazed Tile sample'),
+  sageSkyMatSageGreenTile: sample('/img/sage-and-sky/materials/sage-green-tile.jpg', 'Sage & Sky — Sage Green Tile sample'),
+  sageSkyMatGreigeFloorTile: sample('/img/sage-and-sky/materials/greige-floor-tile.jpg', 'Sage & Sky — Greige Floor Tile sample'),
+  sageSkyMatWalnutBrassLightingAndHardware: product('/img/sage-and-sky/materials/walnut-brass-lighting-and-hardware.jpg', 'Sage & Sky — Walnut Brass Lighting and Hardware sample', '#FEFEFE'),
+  sageSkyMatLightOakFlooring: sample('/img/sage-and-sky/materials/light-oak-flooring.jpg', 'Sage & Sky — Light Oak Flooring sample'),
+  // Stone & Water: Suzy's material samples, in her numbering (Drive, December 2026)
+  stoneAndWaterMatBlackGoldIslandSlab: sample('/img/stone-and-water/materials/black-gold-island-slab.jpg', 'Stone & Water — Black Gold Island Slab sample'),
+  stoneAndWaterMatBathroomGoldVeinStone: sample('/img/stone-and-water/materials/bathroom-gold-vein-stone.jpg', 'Stone & Water — Bathroom Gold Vein Stone sample'),
+  stoneAndWaterMatWalnutVeneer: sample('/img/stone-and-water/materials/walnut-veneer.jpg', 'Stone & Water — Walnut Veneer sample'),
+  stoneAndWaterMatBeigeFloorTile: sample('/img/stone-and-water/materials/beige-floor-tile.jpg', 'Stone & Water — Beige Floor Tile sample'),
+  stoneAndWaterMatWoodLookShowerTile: sample('/img/stone-and-water/materials/wood-look-shower-tile.jpg', 'Stone & Water — Wood Look Shower Tile sample'),
+  stoneAndWaterMatBrassRainShower: product('/img/stone-and-water/materials/brass-rain-shower.jpg', 'Stone & Water — Brass Rain Shower sample', '#F9F8F8'),
+  stoneAndWaterMatAlabasterPendant: product('/img/stone-and-water/materials/alabaster-pendant.jpg', 'Stone & Water — Alabaster Pendant sample', '#F8F7F6'),
+  stoneAndWaterMatExteriorMasonry: sample('/img/stone-and-water/materials/exterior-masonry.jpg', 'Stone & Water — Exterior Masonry sample'),
+  stoneAndWaterMatCharcoalRoofTile: sample('/img/stone-and-water/materials/charcoal-roof-tile.jpg', 'Stone & Water — Charcoal Roof Tile sample'),
+  stoneAndWaterMatIvoryStucco: sample('/img/stone-and-water/materials/ivory-stucco.jpg', 'Stone & Water — Ivory Stucco sample'),
+  // Soft Light: Suzy's material samples, in her numbering (Drive, December 2026)
+  softLightMatWalnutCabinetVeneer: sample('/img/soft-light/materials/walnut-cabinet-veneer.jpg', 'Soft Light — Walnut Cabinet Veneer sample'),
+  softLightMatFlutedWalnutIsland: sample('/img/soft-light/materials/fluted-walnut-island.jpg', 'Soft Light — Fluted Walnut Island sample'),
+  softLightMatDarkWalnutFlooring: sample('/img/soft-light/materials/dark-walnut-flooring.jpg', 'Soft Light — Dark Walnut Flooring sample'),
+  softLightMatCreamKitchenStone: sample('/img/soft-light/materials/cream-kitchen-stone.jpg', 'Soft Light — Cream Kitchen Stone sample'),
+  softLightMatGrayVeinedFireplaceAndShowerMarble: sample('/img/soft-light/materials/gray-veined-fireplace-and-shower-marble.jpg', 'Soft Light — Gray Veined Fireplace and Shower Marble sample'),
+  softLightMatLightOakMillwork: sample('/img/soft-light/materials/light-oak-millwork.jpg', 'Soft Light — Light Oak Millwork sample'),
+  softLightMatLightOakFlooring: sample('/img/soft-light/materials/light-oak-flooring.jpg', 'Soft Light — Light Oak Flooring sample'),
+  softLightMatIvoryRibbedWallTile: sample('/img/soft-light/materials/ivory-ribbed-wall-tile.jpg', 'Soft Light — Ivory Ribbed Wall Tile sample'),
+  softLightMatBeigeTerrazzoFloorTile: sample('/img/soft-light/materials/beige-terrazzo-floor-tile.jpg', 'Soft Light — Beige Terrazzo Floor Tile sample'),
+  softLightMatBrassSquareRainShower: product('/img/soft-light/materials/brass-square-rain-shower.jpg', 'Soft Light — Brass Square Rain Shower sample', '#FEFEFE'),
+  softLightMatSculpturalBrassPendant: product('/img/soft-light/materials/sculptural-brass-pendant.jpg', 'Soft Light — Sculptural Brass Pendant sample', '#FEFEFE'),
+  softLightMatIvoryBoucleFabric: sample('/img/soft-light/materials/ivory-boucle-fabric.jpg', 'Soft Light — Ivory Boucle Fabric sample'),
+  // Charcoal & Brass: Suzy's material samples, in her numbering (Drive, December 2026)
+  charcoalAndBrassMatWhiteMarbleKitchenSlab: sample('/img/charcoal-and-brass/materials/white-marble-kitchen-slab.jpg', 'Charcoal & Brass — White Marble Kitchen Slab sample'),
+  charcoalAndBrassMatCharcoalShakerCabinet: sample('/img/charcoal-and-brass/materials/charcoal-shaker-cabinet.jpg', 'Charcoal & Brass — Charcoal Shaker Cabinet sample'),
+  charcoalAndBrassMatWarmWhiteShakerCabinet: sample('/img/charcoal-and-brass/materials/warm-white-shaker-cabinet.jpg', 'Charcoal & Brass — Warm White Shaker Cabinet sample'),
+  charcoalAndBrassMatNaturalOakFlooring: sample('/img/charcoal-and-brass/materials/natural-oak-flooring.jpg', 'Charcoal & Brass — Natural Oak Flooring sample'),
+  charcoalAndBrassMatFineVeinedShowerWallTile: sample('/img/charcoal-and-brass/materials/fine-veined-shower-wall-tile.jpg', 'Charcoal & Brass — Fine Veined Shower Wall Tile sample'),
+  charcoalAndBrassMatBlackWhiteVeinVanityStone: sample('/img/charcoal-and-brass/materials/black-white-vein-vanity-stone.jpg', 'Charcoal & Brass — Black White Vein Vanity Stone sample'),
+  charcoalAndBrassMatGreigeVanityStone: sample('/img/charcoal-and-brass/materials/greige-vanity-stone.jpg', 'Charcoal & Brass — Greige Vanity Stone sample'),
+  charcoalAndBrassMatWarmBeigeVanityStone: sample('/img/charcoal-and-brass/materials/warm-beige-vanity-stone.jpg', 'Charcoal & Brass — Warm Beige Vanity Stone sample'),
+  charcoalAndBrassMatCharcoalFlutedCabinet: sample('/img/charcoal-and-brass/materials/charcoal-fluted-cabinet.jpg', 'Charcoal & Brass — Charcoal Fluted Cabinet sample'),
+  charcoalAndBrassMatOakFlutedCabinet: sample('/img/charcoal-and-brass/materials/oak-fluted-cabinet.jpg', 'Charcoal & Brass — Oak Fluted Cabinet sample'),
+  charcoalAndBrassMatTaupeGrayFloorTile: sample('/img/charcoal-and-brass/materials/taupe-gray-floor-tile.jpg', 'Charcoal & Brass — Taupe Gray Floor Tile sample'),
+  charcoalAndBrassMatBrassGlobeVanityLight: product('/img/charcoal-and-brass/materials/brass-globe-vanity-light.jpg', 'Charcoal & Brass — Brass Globe Vanity Light sample', '#FDFDFD'),
+  // Modern Classic: Suzy's material samples, in her numbering (Drive, December 2026)
+  modernClassicMatWhiteMarbleCountertop: sample('/img/modern-classic/materials/white-marble-countertop.jpg', 'Modern Classic — White Marble Countertop sample'),
+  modernClassicMatCharcoalShakerCabinet: sample('/img/modern-classic/materials/charcoal-shaker-cabinet.jpg', 'Modern Classic — Charcoal Shaker Cabinet sample'),
+  modernClassicMatWarmWhiteCabinet: sample('/img/modern-classic/materials/warm-white-cabinet.jpg', 'Modern Classic — Warm White Cabinet sample'),
+  modernClassicMatWhiteHerringboneTile: sample('/img/modern-classic/materials/white-herringbone-tile.jpg', 'Modern Classic — White Herringbone Tile sample'),
+  modernClassicMatNaturalOakFlooring: sample('/img/modern-classic/materials/natural-oak-flooring.jpg', 'Modern Classic — Natural Oak Flooring sample'),
+  modernClassicMatIvoryWaveWallTile: sample('/img/modern-classic/materials/ivory-wave-wall-tile.jpg', 'Modern Classic — Ivory Wave Wall Tile sample'),
+  modernClassicMatBeigeStoneFloorTile: sample('/img/modern-classic/materials/beige-stone-floor-tile.jpg', 'Modern Classic — Beige Stone Floor Tile sample'),
+  modernClassicMatBrassGlassChandelier: product('/img/modern-classic/materials/brass-glass-chandelier.jpg', 'Modern Classic — Brass Glass Chandelier sample', '#FEFEFE'),
+  modernClassicMatClearGlobePendant: product('/img/modern-classic/materials/clear-globe-pendant.jpg', 'Modern Classic — Clear Globe Pendant sample', '#FEFEFE'),
+  // Sunlit Oak: Suzy's material samples, in her numbering (Drive, December 2026)
+  sunlitOakMatOakCabinetVeneer: sample('/img/sunlit-oak/materials/oak-cabinet-veneer.jpg', 'Sunlit Oak — Oak Cabinet Veneer sample'),
+  sunlitOakMatWarmWhiteCabinetDoor: sample('/img/sunlit-oak/materials/warm-white-cabinet-door.jpg', 'Sunlit Oak — Warm White Cabinet Door sample'),
+  sunlitOakMatIvoryTravertineIsland: sample('/img/sunlit-oak/materials/ivory-travertine-island.jpg', 'Sunlit Oak — Ivory Travertine Island sample'),
+  sunlitOakMatVeinCutBacksplash: sample('/img/sunlit-oak/materials/vein-cut-backsplash.jpg', 'Sunlit Oak — Vein Cut Backsplash sample'),
+  sunlitOakMatOakFlooring: sample('/img/sunlit-oak/materials/oak-flooring.jpg', 'Sunlit Oak — Oak Flooring sample'),
+  sunlitOakMatBrassCabinetHardware: product('/img/sunlit-oak/materials/brass-cabinet-hardware.jpg', 'Sunlit Oak — Brass Cabinet Hardware sample', '#FEFEFE'),
+  // Clean Lines: Suzy's material samples, in her numbering (Drive, December 2026)
+  cleanLinesMatOakCabinetDoor: sample('/img/clean-lines/materials/oak-cabinet-door.jpg', 'Clean Lines — Oak Cabinet Door sample'),
+  cleanLinesMatMatteWarmWhitePanel: sample('/img/clean-lines/materials/matte-warm-white-panel.jpg', 'Clean Lines — Matte Warm White Panel sample'),
+  cleanLinesMatIvorySpeckledCountertop: sample('/img/clean-lines/materials/ivory-speckled-countertop.jpg', 'Clean Lines — Ivory Speckled Countertop sample'),
+  cleanLinesMatOakPlankFlooring: sample('/img/clean-lines/materials/oak-plank-flooring.jpg', 'Clean Lines — Oak Plank Flooring sample'),
+  cleanLinesMatWoodCapPendant: product('/img/clean-lines/materials/wood-cap-pendant.jpg', 'Clean Lines — Wood Cap Pendant sample', '#FEFEFE'),
+  cleanLinesMatBrushedNickelFaucet: product('/img/clean-lines/materials/brushed-nickel-faucet.jpg', 'Clean Lines — Brushed Nickel Faucet sample', '#FEFEFE'),
 } satisfies Record<string, Photo>;

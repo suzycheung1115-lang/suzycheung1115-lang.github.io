@@ -124,9 +124,16 @@ const SLOTS: [number, number, number, number][] = [
   [86, 38, 12, 17],
 ];
 
-/** Numbered samples overlapping beside a concept photo, with a legend. */
+/** Numbered samples overlapping beside a concept photo, with a legend.
+ *  Samples beyond the collage's slots (six with a concept photo) follow in an
+ *  even row of numbered squares under it, on the samples' side of the board,
+ *  so every sample is shown. */
 export function MaterialCollage({ items, concept, flip, ...head }: Head & { items: Material[]; concept?: PhotoData; flip?: boolean }) {
   const pieces = [...(concept ? [{ name: 'Concept', photo: concept }] : []), ...items];
+  const fits = concept ? SLOTS.length : SLOTS.length - 1;
+  const placed = pieces.slice(0, fits);
+  const more = pieces.slice(fits);
+  const no = (i: number) => (concept ? i : i + 1);
   const at = (i: number) => {
     const [x, y, w, h] = SLOTS[concept ? i : i + 1];
     return { left: `${flip ? 100 - x - w : x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` };
@@ -138,13 +145,23 @@ export function MaterialCollage({ items, concept, flip, ...head }: Head & { item
         {head.intro && <p className="t-note">{head.intro}</p>}
       </div>
       <div className={styles.collage}>
-        {pieces.map((m, i) => (
+        {placed.map((m, i) => (
           <figure key={m.name} className={styles.piece} style={at(i)}>
             <Photo photo={m.photo} />
-            <figcaption className={styles.pieceNo}>{concept && i === 0 ? 'Concept' : `${concept ? i : i + 1}.`}</figcaption>
+            <figcaption className={styles.pieceNo}>{concept && i === 0 ? 'Concept' : `${no(i)}.`}</figcaption>
           </figure>
         ))}
       </div>
+      {more.length > 0 && (
+        <div className={styles.more}>
+          {more.map((m, i) => (
+            <figure key={m.name} className={styles.morePiece} style={!flip && i === 0 && more.length < 6 ? { gridColumnStart: 7 - more.length } : undefined}>
+              <Photo photo={m.photo} />
+              <figcaption className={styles.pieceNo}>{`${no(fits + i)}.`}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       <ol className={styles.legend}>
         {items.map((m) => (
           <li key={m.name}>
