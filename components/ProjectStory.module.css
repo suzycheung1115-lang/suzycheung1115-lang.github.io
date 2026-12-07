@@ -59,6 +59,8 @@
   font-weight: 300;
   font-size: clamp(64px, 7vw, 104px);
   line-height: 0.8;
+  /* Old-style 3, 4, 5, 7 and 9 drop below the line: leave them room */
+  padding-bottom: 0.2em;
   color: var(--deep);
 }
 .roomName {
@@ -107,6 +109,21 @@
 .scatterPic > * { position: absolute; inset: 0; }
 .scatterItem figcaption { color: var(--on-surface-mute); }
 
+/* Several rooms on one board (RoomGroup) */
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 48px;
+}
+.groupRoom { display: flex; flex-direction: column; gap: 24px; }
+/* Captions share one baseline row along the foot */
+.groupRoom > .text { margin-top: auto; padding-top: 16px; }
+.groupRoom:nth-child(2) { padding-top: 120px; }
+.groupSmall { width: 58%; }
+.groupRoom:nth-child(odd) .groupSmall { align-self: flex-end; }
+/* Dark boards: the numeral takes the bright tone instead of the dark one */
+:global(.theme-deep) .numeral, :global(.theme-ink) .numeral, :global(.theme-walnut) .numeral { color: var(--accent); }
+
 @media (max-width: 860px) {
   .overlay { padding-bottom: 0; }
   .card { position: static; width: auto; padding: 24px 0 0; box-shadow: none; background: none; }
@@ -122,4 +139,6 @@
   .scatterItem:nth-of-type(1):nth-last-of-type(even) ~ .scatterItem:last-of-type .scatterPic { aspect-ratio: 3 / 2; }
   .overview, .room, .flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .flip .main { order: 0; }
+  .group { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .groupRoom:nth-child(2) { padding-top: 0; }
 }

@@ -174,7 +174,8 @@
   margin: 0; padding: 0 40px 14px; list-style: none;
 }
 .bandIndex li:first-child { margin-right: auto; }
-.bandPhoto { width: 100%; height: clamp(240px, 36vw, 480px); }
+/* The whole photo at its own ratio: never cropped to a strip. */
+.bandPhoto.bandPhoto { width: 100%; height: auto; }
 .bandBody {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -399,7 +400,6 @@
   .band { padding: 60px 0 64px; }
   .bandIndex { padding: 0 20px 12px; gap: 6px 16px; flex-wrap: wrap; }
   .bandIndex li:first-child { flex-basis: 100%; }
-  .bandPhoto { height: 58vw; }
   .bandBody { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 20px 0; }
 
   .split { grid-template-columns: minmax(0, 1fr); min-height: 0; }

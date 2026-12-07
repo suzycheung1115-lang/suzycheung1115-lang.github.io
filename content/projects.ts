@@ -53,10 +53,9 @@ export const projects: Project[] = [
           style: 'dots', variant: 'photo',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sage & Sky' },
           heading: 'Palette',
-          intro: 'Five tones taken from the photographs',
+          intro: 'Four tones taken from the photographs',
           swatches: [
             { name: 'Walnut', hex: '#7E4A2E' },
-            { name: 'Sky Tile', hex: '#6F8FA0' },
             { name: 'Sage', hex: '#9CA781' },
             { name: 'Brass', hex: '#B38F4A' },
             { name: 'Plaster', hex: '#E4DCD3' },
@@ -142,7 +141,7 @@ export const projects: Project[] = [
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Pool & garden', signature: 'Stone & Water' }, label: '01 — Pool & Garden', caption: 'White stucco, black-framed glazing and a dark roofline open onto a long pool terrace and an outdoor kitchen.', layout: 'wide', photos: [ph.stoneAndWaterPoolGarden] },
         { type: 'statement', marks: { topLeft: 'Interior Design', topRight: 'Materials', signature: 'Stone & Water' }, block: 'deep', statement: 'Materials were kept dark and few, so that the view to the pool and garden becomes the brightest thing in the room.', photo: ph.stoneAndWaterPrimaryBath2, feature: ph.stoneAndWaterHero },
-        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Stone & Water' }, label: '02 — Kitchen', caption: 'A waterfall island in black stone with fine gold veining, under a linear pendant, beside a lounge with a long fireplace.', layout: 'overlay', photos: [ph.stoneAndWaterKitchen] },
+        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Stone & Water' }, tone: 'deep', label: '02 — Kitchen', caption: 'A waterfall island in black stone with fine gold veining, under a linear pendant, beside a lounge with a long fireplace.', layout: 'overlay', photos: [ph.stoneAndWaterKitchen] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Primary bath', signature: 'Stone & Water' }, label: '03 — Primary Bath', caption: 'Dark stone walls, warm walnut and brushed brass, with a double walk-in shower and a freestanding tub under a skylight.', layout: 'left', photos: [ph.stoneAndWaterPrimaryBath, ph.stoneAndWaterPrimaryBath2] },
         {
           type: 'palette',
@@ -212,9 +211,15 @@ export const projects: Project[] = [
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Kitchen', signature: 'Quiet Walnut' }, label: '01 — Kitchen', caption: 'A long walnut island under a crystal linear pendant, with full-height walnut storage and glass-front cabinets along the window wall.', layout: 'right', photos: [ph.quietWalnutKitchen] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Range & pantry wall', signature: 'Quiet Walnut' }, label: '02 — Range & Pantry Wall', caption: 'A stainless hood between black-framed glass cabinets; beside it, flush walnut panels conceal the refrigerator and pantry.', layout: 'left', photos: [ph.quietWalnutRangePantryWall, ph.quietWalnutRangePantryWall2] },
         { type: 'cropped', marks: { topLeft: 'Interior Design', topRight: 'Walnut', signature: 'Quiet Walnut' }, word: 'Walnut', photo: ph.quietWalnutPowderRoom, kicker: 'Rooms', facts: [{ label: '01', value: 'Kitchen' }, { label: '02', value: 'Range & Pantry Wall' }, { label: '03', value: 'Wall Ovens' }, { label: '04', value: 'Marble Wall' }], text: 'Full-height walnut panels conceal the pantry and wall ovens.', aside: ['Walnut veneer', 'Veined feature stone', 'Backlit honey onyx'] },
-        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Wall ovens', signature: 'Quiet Walnut' }, label: '03 — Wall Ovens', caption: 'Twin ovens set flush into the walnut wall, framed by the veined marble backsplash.', layout: 'left', photos: [ph.quietWalnutWallOvens, ph.quietWalnutWallOvens2] },
-        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Marble wall', signature: 'Quiet Walnut' }, label: '04 — Marble Wall', caption: 'A single dramatically veined slab rises behind the counter, the one moment of movement in the room.', layout: 'overlay', photos: [ph.quietWalnutMarbleWall] },
-        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Sink wall', signature: 'Quiet Walnut' }, label: '05 — Sink Wall', caption: 'The walnut run continues beneath twin windows, with the marble returning at the corner.', layout: 'left', photos: [ph.quietWalnutSinkWall, ph.quietWalnutSinkWall2] },
+        {
+          type: 'rooms',
+          marks: { topLeft: 'Interior Design', topRight: 'Ovens, marble & sink', signature: 'Quiet Walnut' },
+          rooms: [
+            { label: '03 — Wall Ovens', caption: 'Twin ovens set flush into the walnut wall, framed by the veined marble backsplash.', photos: [ph.quietWalnutWallOvens, ph.quietWalnutWallOvens2] },
+            { label: '04 — Marble Wall', caption: 'A single dramatically veined slab rises behind the counter, the one moment of movement in the room.', photos: [ph.quietWalnutMarbleWall] },
+            { label: '05 — Sink Wall', caption: 'The walnut run continues beneath twin windows, with the marble returning at the corner.', photos: [ph.quietWalnutSinkWall, ph.quietWalnutSinkWall2] },
+          ],
+        },
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Quiet Walnut' }, heading: 'The Baths', sub: 'Powder · Guest · Primary', text: ['A backlit onyx vanity and wall glow amber beneath three brass pendants.', 'A walnut vanity and a backlit oval mirror against large-format gray stone.', 'A frameless glass shower in pale gray stone, a lit mirror and a floating walnut vanity.'], items: [{ label: 'Powder Room', photo: ph.quietWalnutPowderRoom }, { label: 'Powder Room', photo: ph.quietWalnutPowderRoom2 }, { label: 'Guest Bath', photo: ph.quietWalnutGuestBath }, { label: 'Primary Bath', photo: ph.quietWalnutPrimaryBath }, { label: 'Primary Bath', photo: ph.quietWalnutPrimaryBath2 }] },
         {
           type: 'palette',

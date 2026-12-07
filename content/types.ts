@@ -93,7 +93,9 @@ export type Section =
    *  own proportions. 'left'/'right' is the side the main photo sits on;
    *  'wide' runs it across the whole board with the text below;
    *  'overlay' runs it full width with the text on a card over its corner. */
-  | { type: 'room'; marks: BoardMarks; label: string; caption?: string; photos: Photo[]; layout: 'left' | 'right' | 'wide' | 'overlay' }
+  | { type: 'room'; marks: BoardMarks; label: string; caption?: string; photos: Photo[]; layout: 'left' | 'right' | 'wide' | 'overlay'; tone?: ThemeName }
+  /** Several numbered rooms side by side on one board, photos uncropped. */
+  | { type: 'rooms'; marks: BoardMarks; rooms: { label: string; caption?: string; photos: Photo[] }[]; tone?: ThemeName }
   /** Several rooms as photos of different sizes scattered over the board. */
   | { type: 'scatter'; marks: BoardMarks; heading: string; sub?: string; text: string[]; items: { label: string; photo: Photo }[] }
   /* ---- Editorial text-and-image boards (components/Editorial.tsx) ----

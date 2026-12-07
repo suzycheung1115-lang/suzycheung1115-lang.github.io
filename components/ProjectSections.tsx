@@ -4,7 +4,7 @@ import Collage from './Collage';
 import { BandDetails, CroppedTitle, IndexGrid, SplitThumbs, StackedName, StatementBlock, StudioIntro, TitleBehind } from './Editorial';
 import { DetailGrid, MaterialCollage, MaterialList } from './Materials';
 import { PaletteSection } from './Palettes';
-import { Overview, Room, Scatter } from './ProjectStory';
+import { Overview, Room, RoomGroup, Scatter } from './ProjectStory';
 
 /** The project's facts: its overview's, or else built from its city,
  *  year, scope and type. */
@@ -46,7 +46,9 @@ export default function ProjectSections({ project, sections }: { project: Projec
           case 'overview':
             return <Overview key={i} marks={s.marks} lede={s.lede} body={s.body} facts={s.facts} />;
           case 'room':
-            return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} />;
+            return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} tone={s.tone} />;
+          case 'rooms':
+            return <RoomGroup key={i} marks={s.marks} rooms={s.rooms} tone={s.tone} />;
           case 'scatter':
             return <Scatter key={i} marks={s.marks} heading={s.heading} sub={s.sub} text={s.text} items={s.items} />;
           case 'intro':

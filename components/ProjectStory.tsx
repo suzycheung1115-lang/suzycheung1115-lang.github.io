@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { BoardMarks, Photo as PhotoData } from '@/content/types';
+import type { BoardMarks, Photo as PhotoData, ThemeName } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
 import styles from './ProjectStory.module.css';
@@ -47,8 +47,10 @@ export function Room({
   caption,
   photos,
   layout,
+  tone,
 }: {
   marks: BoardMarks;
+  tone?: ThemeName;
   label: string;
   caption?: string;
   photos: PhotoData[];
@@ -73,7 +75,7 @@ export function Room({
 
   if (layout === 'overlay') {
     return (
-      <Board marks={marks}>
+      <Board marks={marks} tone={tone}>
         <div className={styles.overlay}>
           <Photo photo={main} className={styles.natural} />
           <div className={styles.card}>{text}</div>
@@ -84,7 +86,7 @@ export function Room({
 
   if (layout === 'wide') {
     return (
-      <Board marks={marks}>
+      <Board marks={marks} tone={tone}>
         <div className={styles.wide}>
           {photos.map((p) => (
             <Photo key={p.src} photo={p} className={styles.natural} />
@@ -96,7 +98,7 @@ export function Room({
   }
 
   return (
-    <Board marks={marks}>
+    <Board marks={marks} tone={tone}>
       <div className={`${styles.room} ${layout === 'right' ? styles.flip : ''}`}>
         <div className={styles.main}>
           <Photo photo={main} className={styles.natural} />
@@ -107,6 +109,49 @@ export function Room({
           ))}
           {text}
         </div>
+      </div>
+    </Board>
+  );
+}
+
+/** Several rooms on one board, side by side: each a column with its photos
+ *  at their own proportions (never cropped), a numeral and a caption. The
+ *  middle column is wider and set lower, so the row doesn't read as a grid. */
+export function RoomGroup({
+  marks,
+  rooms,
+  tone,
+}: {
+  marks: BoardMarks;
+  rooms: { label: string; caption?: string; photos: PhotoData[] }[];
+  tone?: ThemeName;
+}) {
+  return (
+    <Board marks={marks} tone={tone}>
+      <div className={styles.group} style={{ '--cols': rooms.length } as CSSProperties}>
+        {rooms.map((r) => {
+          const [main, ...more] = r.photos;
+          const numbered = r.label.match(/^(\d+) — (.+)$/);
+          return (
+            <div key={r.label} className={styles.groupRoom}>
+              <Photo photo={main} className={styles.natural} />
+              {more.map((p) => (
+                <Photo key={p.src} photo={p} className={`${styles.natural} ${styles.groupSmall}`} />
+              ))}
+              <div className={styles.text}>
+                {numbered ? (
+                  <>
+                    <span className={styles.numeral}>{numbered[1]}</span>
+                    <span className={styles.roomName}>{numbered[2]}</span>
+                  </>
+                ) : (
+                  <span className="t-label">{r.label}</span>
+                )}
+                {r.caption && <p className="t-body">{r.caption}</p>}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </Board>
   );
