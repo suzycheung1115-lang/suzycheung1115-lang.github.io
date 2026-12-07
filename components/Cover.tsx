@@ -24,25 +24,28 @@ const fit = (text: string, width: number, max: number, perChar = 0.56): CSSPrope
 /** The opening of a project page: its name set large against the hero photo. */
 export default function Cover({ name, photo, variant, meta, year, category, tagline }: Props) {
   if (variant === 'split') {
+    // The whole landscape photo, uncropped, beside a narrow column with the
+    // name set vertically (reading upward); details run along the foot.
     const words = name.split(' ');
-    const longest = words.reduce((a, w) => (w.length > a.length ? w : a), '');
     return (
       <Board variant="flush" reveal={false}>
         <div className={styles.split}>
           <div className={styles.splitText}>
-            <span className="t-label">{category}</span>
-            <h1 className={styles.stack} style={fit(longest, 440, 132, 0.5)}>
-              {words.map((w) => (
-                <span key={w}>{w}</span>
-              ))}
-            </h1>
-            <div className={styles.splitFoot}>
-              <span className={styles.year}>{year}</span>
-              <span className="t-label">{meta}</span>
-              {tagline && <p className={styles.tag}>{tagline}</p>}
+            <div className={styles.splitName} style={{ '--n': name.length } as CSSProperties}>
+              <h1 className={styles.vertical}>
+                {words.map((w, i) => (
+                  <span key={i}>{w}</span>
+                ))}
+              </h1>
             </div>
           </div>
-          <Photo photo={photo} eager className={styles.splitPhoto} />
+          <Photo photo={{ ...photo, position: undefined }} eager className={styles.splitPhoto} />
+          <div className={styles.splitFoot}>
+            <span className="t-label">{category}</span>
+            <span className={styles.year}>{year}</span>
+            <span className="t-label">{meta}</span>
+            {tagline && <p className={styles.tag}>{tagline}</p>}
+          </div>
         </div>
       </Board>
     );

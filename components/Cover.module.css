@@ -43,38 +43,43 @@
   font-size: min(64px, 4.7vw);
 }
 
-/* ---- Stacked name beside a tall photo ---- */
+/* ---- Vertical name beside the whole landscape photo ---- */
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  min-height: min(820px, 90vh);
+  grid-template-columns: clamp(104px, 13%, 176px) minmax(0, 1fr);
 }
-.splitText {
-  display: flex; flex-direction: column; justify-content: space-between;
-  gap: 40px;
-  padding: 48px 40px 40px 56px;
-}
-.stack {
+.splitText { position: relative; }
+/* Sized by the photo's height: a container the size of the column */
+.splitName { position: absolute; inset: 40px 0 40px; container-type: size; display: flex; justify-content: center; }
+.vertical {
   margin: 0;
-  display: flex; flex-direction: column;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg); /* reads upward, like a book spine */
   font-family: var(--font-display);
   font-weight: 300;
-  line-height: 0.9;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--deep);
+  font-size: min(calc(100cqh / (var(--n) * 0.5)), 82cqw);
+  display: flex; gap: 0.25em;
 }
-.stack span:nth-child(even) { padding-left: 0.6em; font-style: italic; }
-.splitFoot { display: flex; flex-direction: column; gap: 12px; }
+.vertical span:nth-child(even) { font-style: italic; }
+.splitPhoto.splitPhoto { width: 100%; height: auto; object-fit: contain; }
+.splitFoot {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 32px;
+  padding: 28px 40px 40px;
+}
 .year {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(44px, 5vw, 72px);
+  font-size: clamp(32px, 3.4vw, 48px);
   line-height: 1;
   color: var(--accent);
 }
-.splitPhoto { height: 100%; min-height: 420px; }
 
 .tag {
-  margin: 16px 0 0;
+  margin: 0;
   max-width: 520px;
   font-family: var(--font-display);
   font-style: italic;
@@ -88,8 +93,7 @@
   .overFoot { left: 20px; right: 20px; bottom: 18px; flex-direction: column; align-items: flex-start; gap: 12px; }
   .behind { padding: 64px 16px 16px; }
   .behindPhoto { width: 100%; height: 56vh; }
-  .split { grid-template-columns: minmax(0, 1fr); }
-  .splitText { padding: 56px 20px 32px; }
-  .stack { font-size: 17vw !important; }
-  .splitPhoto { height: 62vh; }
+  .split { grid-template-columns: 64px minmax(0, 1fr); }
+  .splitName { inset: 16px 0; }
+  .splitFoot { padding: 20px 20px 32px; gap: 8px 20px; }
 }
