@@ -1,37 +1,22 @@
 import Collage from '@/components/Collage';
-import HeroImage from '@/components/HeroImage';
-import { SampleRow } from '@/components/Materials';
+import Spread from '@/components/Spread';
 import WorksGrid from '@/components/WorksGrid';
-import { about, commercial, samples, studio } from '@/content/home';
-import { photos } from '@/content/photos';
+import { about, spreads as s } from '@/content/home';
 import { projects } from '@/content/projects';
-import { site } from '@/content/site';
-import styles from './page.module.css';
 
 export default function Home() {
   return (
     <>
-      <HeroImage
-        photo={photos.gardenLightHero}
-        top={<span className={`t-label text-light ${styles.kicker}`}>Interior Design Studio</span>}
-        center={
-          <>
-            <h1 className={styles.wordmark}>{site.name}</h1>
-            <p className={styles.tagline}>{site.tagline}</p>
-          </>
-        }
-        bottomLeft={site.region}
-        bottomRight={site.practice}
-      />
-      <Collage marks={{ topLeft: 'Studio', topRight: 'Interior Design', signature: 'Yan' }} {...studio} />
+      <Spread spread={s.cover} />
+      <Spread spread={s.statement} />
+      <Spread spread={s.sunnySide} />
+      <Spread spread={s.warmShadow} />
       <WorksGrid projects={projects} year="2026" />
-      <Collage marks={{ topLeft: 'Commercial', topRight: 'Restaurant · Office', signature: 'Sunny Side' }} {...commercial} />
-      <SampleRow
-        marks={{ topLeft: 'Interior Design', topRight: 'Material Library', signature: 'Yan' }}
-        heading="Material Board"
-        intro="Surfaces sampled from recent work"
-        items={samples}
-      />
+      <Spread spread={s.stoneAndWater} />
+      <Spread spread={s.cocoaLounge} />
+      <Spread spread={s.quietWalnut} />
+      <Spread spread={s.gardenLight} />
+      <Spread spread={s.materials} />
       <Collage id="about" marks={{ topLeft: 'About', topRight: 'Education', signature: 'Yan' }} {...about} />
     </>
   );

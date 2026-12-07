@@ -1,44 +1,5 @@
 import { photos as ph } from './photos';
-import type { CollageItem, Material } from './types';
-
-export const studio: { height: number; items: CollageItem[] } = {
-  height: 760,
-  items: [
-    { kind: 'photo', photo: ph.walnut, x: 112, y: 112, w: 200, h: 200 },
-    { kind: 'photo', photo: ph.charcoalBrassKitchen, x: 204, y: 176, w: 250, h: 250 },
-    {
-      kind: 'text',
-      x: 112, y: 488, w: 400,
-      heading: 'Material and Light',
-      body: [
-        'Homes and spaces across the Bay Area, shaped by daylight, honest materials and careful proportion.',
-        'From kitchen and bath remodels to new additions, restaurants and offices, each project is carried from the first sketch through drawings and permits to the finished room.',
-      ],
-    },
-    { kind: 'photo', photo: ph.gardenLightLiving, x: 600, y: 0, w: 300, h: 230 },
-    { kind: 'photo', photo: ph.modernClassicDining, x: 920, y: 120, w: 230, h: 310 },
-    { kind: 'photo', photo: { ...ph.sageSkyKitchen, alt: 'Sage and Sky kitchen' }, x: 640, y: 300, w: 330, h: 250 },
-    { kind: 'photo', photo: ph.skyTile, x: 1010, y: 470, w: 140, h: 140 },
-    { kind: 'photo', photo: ph.quartzite, x: 800, y: 610, w: 150, h: 150 },
-  ],
-};
-
-export const commercial: { height: number; items: CollageItem[] } = {
-  height: 720,
-  items: [
-    { kind: 'photo', photo: ph.sunnySide, x: 112, y: 88, w: 720, h: 520, overlay: 'SUNNY SIDE' },
-    { kind: 'photo', photo: ph.warmShadow, x: 700, y: 400, w: 360, h: 220, framed: true },
-    {
-      kind: 'text',
-      x: 900, y: 120, w: 280,
-      heading: 'Form and Function',
-      body: [
-        'A breakfast spot in Santa Barbara built around a yolk-yellow arch and an egg-shaped light, and an office in Santa Clara organised around a dark timber core.',
-      ],
-      size: 'small',
-    },
-  ],
-};
+import type { CollageItem, Spread } from './types';
 
 export const about: { height: number; items: CollageItem[] } = {
   height: 680,
@@ -62,11 +23,112 @@ export const about: { height: number; items: CollageItem[] } = {
   ],
 };
 
-export const samples: Material[] = [
-  { name: 'Walnut', photo: ph.walnut },
-  { name: 'Sky Tile', photo: ph.skyTile },
-  { name: 'Sage Tile', photo: ph.sageTile },
-  { name: 'Brass', photo: ph.brass },
-  { name: 'Quartzite', photo: ph.quartzite },
-  { name: 'White Oak', photo: ph.whiteOak },
-];
+/** The home page, top to bottom: magazine-style spreads around the works index. */
+export const spreads: Record<string, Spread> = {
+  cover: {
+    kind: 'cover',
+    photo: ph.stoneAndWaterHero,
+    title: 'YAN',
+    kicker: 'Interior Design Studio',
+    line: 'Spaces, considered. Residential and commercial interiors in the San Francisco Bay Area.',
+    insets: [ph.quietWalnutPowderRoom, ph.sunnySideRestroom],
+  },
+  statement: {
+    kind: 'statement',
+    lines: [
+      { text: 'Homes and spaces shaped by' },
+      { text: 'daylight,', style: 'italic' },
+      { text: 'honest materials' },
+      { text: 'and careful proportion.', style: 'italic' },
+      { text: 'From first sketch to the finished room', style: 'caps' },
+      { text: 'Kitchen and bath remodels, new additions, restaurants, shops and offices, each carried through drawings and permits to the last detail.', style: 'small' },
+    ],
+    photos: [ph.sageSkyPendant, ph.softGlowHero, ph.cocoaLoungeHero, ph.softLightPrimaryBath],
+  },
+  sunnySide: {
+    kind: 'split',
+    href: '/works/sunny-side/',
+    name: 'Sunny Side',
+    meta: 'Santa Barbara · Restaurant',
+    text: 'A breakfast spot built around a yolk-yellow arch, an egg-shaped ceiling light and a patterned tile floor.',
+    color: '#F4BB09',
+    photo: ph.sunnySideDiningRoom,
+    inset: ph.sunnySideEntry,
+    side: 'left',
+  },
+  warmShadow: {
+    kind: 'backdrop',
+    href: '/works/warm-shadow/',
+    name: 'Warm Shadow',
+    meta: 'Santa Clara · Office',
+    text: 'An office organized around a dark timber core, with backlit shelving and a black stone island.',
+    photo: ph.warmShadowWorkArea,
+    insets: [ph.warmShadowMaterialLibrary, ph.warmShadowConsultation],
+  },
+  stoneAndWater: {
+    kind: 'vertical',
+    href: '/works/stone-and-water/',
+    name: 'Stone & Water',
+    meta: 'Los Altos · Addition',
+    text: 'Black stone with gold veining, dark walnut and a wall of folding glass that opens the kitchen to the pool.',
+    photos: [ph.stoneAndWaterPrimaryBath2, ph.stoneAndWaterPoolGarden],
+    colors: ['#514A41', '#82523B', '#69563E', '#9E7E5E', '#BDAB9E'],
+  },
+  cocoaLounge: {
+    kind: 'split',
+    href: '/works/cocoa-lounge/',
+    name: 'Cocoa Lounge',
+    meta: 'Tenant Improvement',
+    text: 'A chocolate shop with a lounge at its heart: curved bouclé seating, a coffered wood ceiling and backlit shelves.',
+    color: '#442E1D',
+    photo: ph.cocoaLoungeHero,
+    inset: ph.cocoaLoungeMatCoffered,
+    side: 'right',
+  },
+  quietWalnut: {
+    kind: 'backdrop',
+    href: '/works/quiet-walnut/',
+    name: 'Quiet Walnut',
+    meta: 'Hillsborough · Remodel',
+    text: 'A home built from one material, with a glowing onyx powder room and a dramatic veined stone wall.',
+    photo: ph.quietWalnutMarbleWall,
+    insets: [ph.quietWalnutPowderRoom2, ph.quietWalnutKitchen],
+  },
+  gardenLight: {
+    kind: 'split',
+    href: '/works/garden-light/',
+    name: 'Garden Light',
+    meta: 'San Jose · Addition & Remodel',
+    text: 'Pale oak, soft bouclé and brass globe lights under new skylights, open to the garden.',
+    color: '#C89E78',
+    photo: ph.gardenLightKitchen,
+    inset: ph.gardenLightPrimaryBedroom2,
+    side: 'left',
+  },
+  materials: {
+    kind: 'mosaic',
+    heading: 'Material Library',
+    text: 'Surfaces sampled from the finished rooms',
+    items: [
+      { name: 'Honey onyx', photo: ph.quietWalnutMatOnyx },
+      { name: 'Black stone', photo: ph.stoneAndWaterMatNeroStone },
+      { name: 'Yolk tile', photo: ph.sunnySideMatDotTile },
+      { name: 'Brass', photo: ph.charcoalAndBrassMatBrass },
+      { name: 'Timber', photo: ph.cocoaLoungeMatCoffered },
+      { name: 'Bouclé', photo: ph.gardenLightMatBoucle },
+      { name: 'Marble', photo: ph.softLightMatMarble },
+      { name: 'Feature stone', photo: ph.quietWalnutMatVeinedStone },
+      { name: 'Terrazzo', photo: ph.softGlowMatTerrazzo },
+      { name: 'Dark timber', photo: ph.warmShadowMatDarkTimber },
+      { name: 'Dot floor', photo: ph.sunnySideMatFloor },
+      { name: 'Fabric', photo: ph.quietDrapeMatLibrary },
+    ],
+    colors: [
+      { name: 'Honey onyx', hex: '#F0CDA5' },
+      { name: 'Black stone', hex: '#514A41' },
+      { name: 'Yolk tile', hex: '#DDCFC4' },
+      { name: 'Brass', hex: '#E7B066' },
+      { name: 'Timber', hex: '#D1A379' },
+    ],
+  },
+};

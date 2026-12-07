@@ -19,7 +19,7 @@ npm run photos     # resize originals from photos-src/ into public/img/
 | --- | --- |
 | `content/` | All words and data. Most edits happen here. |
 | `content/projects.ts` | Every project. The first one is the featured card in Selected Works. A project with a `page` gets its own page at `/works/<slug>/`. |
-| `content/home.ts` | Home page boards: studio collage, commercial, about, material samples. |
+| `content/home.ts` | Home page: the magazine-style spreads (cover, statement, colour-block splits, photo backdrops, vertical name, material mosaic) and the about board. `components/Spread.tsx` draws them. |
 | `content/photos.ts` | Every photo, with its alt text. |
 | `content/site.ts` | Name, navigation, social links, footer. |
 | `components/` | Reusable building blocks (below). |

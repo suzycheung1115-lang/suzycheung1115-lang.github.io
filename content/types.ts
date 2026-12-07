@@ -84,3 +84,19 @@ export type Project = {
     sections: Section[];
   };
 };
+
+/** One spread on the home page. Each links to its project when `href` is
+ *  set. `color` is a hex from that project's palette. */
+export type Spread =
+  /** Full-bleed photo, a giant wordmark and small prints laid on top. */
+  | { kind: 'cover'; photo: Photo; title: string; kicker: string; line: string; insets: Photo[] }
+  /** Lines of mixed-size type with a few small photos around them. */
+  | { kind: 'statement'; lines: { text: string; style?: 'italic' | 'caps' | 'small' }[]; photos: Photo[] }
+  /** A block of colour beside a full-height photo, a print over the seam. */
+  | { kind: 'split'; href: string; name: string; meta: string; text: string; color: string; photo: Photo; inset: Photo; side: 'left' | 'right' }
+  /** A photo as the whole background, a giant title across it, prints on top. */
+  | { kind: 'backdrop'; href: string; name: string; meta: string; text: string; photo: Photo; insets: Photo[] }
+  /** The name set vertically beside overlapping photos and colour dots. */
+  | { kind: 'vertical'; href: string; name: string; meta: string; text: string; photos: Photo[]; colors: string[] }
+  /** Material samples in a mosaic with colour blocks between them. */
+  | { kind: 'mosaic'; heading: string; text: string; items: Material[]; colors: { name: string; hex: string }[] };
