@@ -78,7 +78,31 @@ export function PaletteOverlay({ swatches, photo, variant = 'left', ...head }: P
 
 /** A centred row of circles on a ground of one of the project's own
  *  colours, hex and name beneath each. */
-export function PaletteDots({ swatches, ground, ...head }: PaletteProps & { variant?: 'row'; ground?: number }) {
+export function PaletteDots({ swatches, ground, photo, variant = 'row', ...head }: PaletteProps & { variant?: 'row' | 'photo'; ground?: number }) {
+  if (variant === 'photo' && photo)
+    return (
+      <Board marks={head.marks} id={head.id} variant="flush">
+        <Head heading={head.heading} intro={head.intro} />
+        <div className={styles.dotPhoto}>
+          <Photo photo={photo} className={styles.dotPhotoImg} />
+          <ul className={styles.dotsOver} aria-hidden="true">
+            {swatches.map((s) => (
+              <li key={s.hex} className={styles.dotSmall} style={{ background: s.hex }} />
+            ))}
+          </ul>
+        </div>
+        <ul className={styles.dotLegend}>
+          {swatches.map((s, i) => (
+            <li key={s.hex}>
+              <span className={styles.dotTiny} style={{ background: s.hex }} aria-hidden="true" />
+              <span className={styles.legendNo}>{no(i)}</span>
+              <span className="t-label">{s.name}</span>
+              <span className={styles.hexInline}>{s.hex}</span>
+            </li>
+          ))}
+        </ul>
+      </Board>
+    );
   const g = ground ?? swatches.reduce((d, s, i) => (luminance(s.hex) < luminance(swatches[d].hex) ? i : d), 0);
   const base = swatches[g];
   const dots = swatches.filter((_, i) => i !== g);
@@ -162,21 +186,9 @@ export function PaletteStrips({ swatches, materials = [], text, variant = 'flat'
 
 /* ---------------------------------------------------------------- tags -- */
 
-/* Scattered tags over the photo, upright: [left %, top %]. Suzy wants
-   nothing tilted (December 2026), so the scatter comes from position only:
-   three columns a clear step apart, the middle one dropped. */
-const TAGS: [number, number][] = [
-  [48, 6],
-  [62, 14],
-  [76, 6],
-  [55, 52],
-  [69, 60],
-  [83, 52],
-];
-
-function Tag({ swatch, i, style }: { swatch: Swatch; i: number; style?: CSSProperties }) {
+function Tag({ swatch, i }: { swatch: Swatch; i: number }) {
   return (
-    <li className={`theme-paper ${styles.tag}`} style={style}>
+    <li className={`theme-paper ${styles.tag}`}>
       <span className={styles.hole} aria-hidden="true" />
       <span className={styles.tagNo}>No. {no(i)}</span>
       <span className={styles.tagChip} style={{ background: swatch.hex }} />
@@ -186,24 +198,8 @@ function Tag({ swatch, i, style }: { swatch: Swatch; i: number; style?: CSSPrope
   );
 }
 
-/** Paint-chip hang tags with a punched hole: a row on the ground, or
- *  scattered upright over the photo. */
-export function PaletteTags({ swatches, photo, variant = 'grid', ...head }: PaletteProps & { variant?: 'grid' | 'scatter' }) {
-  if (variant === 'scatter' && photo)
-    return (
-      <Board marks={head.marks} id={head.id} variant="flush">
-        <Head heading={head.heading} intro={head.intro} />
-        <div className={styles.tagScatter}>
-          <Photo photo={photo} className={styles.tagPhoto} />
-          <ul className={styles.tagsOver}>
-            {swatches.slice(0, TAGS.length).map((s, i) => (
-              <Tag key={s.hex} swatch={s} i={i} style={vars({ left: `${TAGS[i][0]}%`, top: `${TAGS[i][1]}%`})} />
-            ))}
-          </ul>
-        </div>
-        <p className={`t-note ${styles.caption}`}>{photo.alt}</p>
-      </Board>
-    );
+/** Paint-chip hang tags with a punched hole, in a row on the ground. */
+export function PaletteTags({ swatches, ...head }: PaletteProps & { variant?: 'grid' }) {
   return (
     <Board marks={head.marks} id={head.id} tone="ground">
       <BoardIntro heading={head.heading} intro={head.intro} />
@@ -321,7 +317,7 @@ export function PaletteSection({ display, ...p }: PaletteProps & { display: Pale
     case 'overlay':
       return <PaletteOverlay {...p} variant={display.variant} />;
     case 'dots':
-      return <PaletteDots {...p} ground={display.ground} />;
+      return <PaletteDots {...p} variant={display.variant} ground={display.ground} />;
     case 'strips':
       return <PaletteStrips {...p} variant={display.variant} text={display.text ?? p.text} />;
     case 'tags':

@@ -79,7 +79,7 @@ A project's `palette` section can be drawn in nine ways, all of them straight (n
 | `strips` (`flat`) | Tall strips side by side, a concept paragraph (`text`, else the lede) and a legend | Palettes with a story to tell | Sunny Side (yolk, olive and oak as a breakfast plate) |
 | `strips` (`material`) | Material crops alternating with flat colours | Projects whose character is texture (fabric, stone) | Quiet Drape |
 | `tags` (`grid`) | Paint-chip hang tags with a punched hole, number, colour square, name and hex, on the ground | Soft, pastel or plaster palettes | Soft Glow |
-| `tags` (`scatter`) | The tags scattered upright over the photo, at staggered heights | Colourful tile or paint selections | Sage & Sky |
+| `dots` (`photo`) | A small row of circles over the project photo, numbered legend beneath | Photo-led pages that want the colour light | Sage & Sky |
 | `proportion` | One bar, each colour as wide as its share (`share`, else most-used first) | Minimal palettes of few colours | Clean Lines |
 | `index` | A numbered list: large numerals in the project's deep tone, a colour bar, name, hex, note | Classic, high-contrast palettes | Modern Classic |
 | `column` (`flip`) | A column of colour blocks sized by share beside a tall photo; `flip` puts the photo on the right | Portrait photos; tonal ranges (oaks, creams) | Stone & Water; Sunlit Oak (flip, beside the portrait galley photo) |

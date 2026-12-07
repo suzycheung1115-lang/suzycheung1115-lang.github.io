@@ -50,7 +50,7 @@ export const projects: Project[] = [
         { type: 'band', marks: { signature: 'Sage & Sky' }, index: ['Sage & Sky', 'Kitchen', 'Primary Bath', 'Second Bath'], photo: ph.sageSkyKitchen, headline: ['Warm wood,', 'sky & garden light'], text: 'Warm wood cabinetry, a sky-blue tile backsplash and a plaster hood in the kitchen, and a primary bath in sage-green tile, pale stone and brushed brass.' },
         {
           type: 'palette',
-          style: 'tags', variant: 'scatter',
+          style: 'dots', variant: 'photo',
           marks: { topLeft: 'Colour', topRight: 'Drawn from the rooms', signature: 'Sage & Sky' },
           heading: 'Palette',
           intro: 'Five tones taken from the photographs',

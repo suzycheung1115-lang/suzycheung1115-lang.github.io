@@ -56,14 +56,14 @@ export type PaletteDisplay =
   | { style: 'overlay'; variant?: 'left' | 'right' | 'centre' | 'cascade' }
   /** A centred row of circles on a ground of one of the swatches
    *  (`ground` is its index, default the darkest). */
-  | { style: 'dots'; variant?: 'row'; ground?: number }
+  | { style: 'dots'; variant?: 'row' | 'photo'; ground?: number }
   /** Tall strips side by side above a concept paragraph (`text`, else the
    *  page's opening lede): 'flat' colours, or 'material' crops alternating
    *  with the colours. */
   | { style: 'strips'; variant?: 'flat' | 'material'; text?: string }
   /** Paint-chip hang tags with a punched hole: a 'grid' on paper, or
    *  'scatter'ed (upright, at staggered heights) over the photo. */
-  | { style: 'tags'; variant?: 'grid' | 'scatter' }
+  | { style: 'tags'; variant?: 'grid' }
   /** One bar, each colour as wide as its share, with a legend beneath. */
   | { style: 'proportion' }
   /** A numbered index: large numerals, a colour bar, name, hex and note. */

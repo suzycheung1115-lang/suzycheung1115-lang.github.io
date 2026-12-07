@@ -1,7 +1,7 @@
 /* Palette displays (components/Palettes.tsx). Words on a colour read the
    --on-surface variables that surfaceVars() sets on each block. */
 
-ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
+ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .dotsOver, .dotLegend,
 .bar, .propLegend, .index, .colBlocks {
   list-style: none; margin: 0; padding: 0;
 }
@@ -30,32 +30,33 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
 .ov { position: relative; height: clamp(560px, 62vw, 800px); }
 .ovPhoto { position: absolute; inset: 0; }
 .ovCards {
-  position: absolute; top: 9%; bottom: 9%; left: 7%; width: 40%;
-  display: flex; flex-direction: column; gap: 14px;
+  position: absolute; top: 9%; left: 7%; width: 27%;
+  display: flex; flex-direction: column; gap: 10px;
 }
 .ov_right .ovCards { left: auto; right: 7%; }
-.ov_centre .ovCards { left: 30%; width: 40%; }
+.ov_centre .ovCards { left: 36.5%; width: 27%; }
 .ovCard {
-  flex: 1; min-height: 0;
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
-  padding: 0 28px 20px;
+  height: 52px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 0 18px;
   color: var(--on-surface);
   box-shadow: 0 18px 40px rgba(30, 22, 14, 0.18);
 }
 .ovName {
   font-family: var(--font-display); font-weight: 500;
-  font-size: clamp(17px, 1.9vw, 26px); line-height: 1.1;
-  letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: clamp(13px, 1.1vw, 16px); line-height: 1.1;
+  letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
 }
-.ovHex { font-family: var(--font-display); font-style: italic; font-size: 20px; white-space: nowrap; color: var(--on-surface); }
+.ovHex { font-family: var(--font-display); font-style: italic; font-size: 15px; white-space: nowrap; color: var(--on-surface); }
 
 /* Cascade: each card steps down and across */
 .ov_cascade .ovCards { inset: 0; width: auto; display: block; }
 .ov_cascade .ovCard {
   position: absolute;
-  width: 36%; height: 16%;
-  left: calc(6% + var(--i) * 11%);
-  top: calc(7% + var(--i) * 16%);
+  width: 27%; height: 7%;
+  left: calc(6% + var(--i) * 8%);
+  top: calc(8% + var(--i) * 9%);
 }
 
 /* ---- Dots ---- */
@@ -120,10 +121,14 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
   gap: 28px; max-width: 960px; margin: 0 auto;
 }
 
-.tagScatter { position: relative; height: clamp(560px, 58vw, 760px); }
-.tagPhoto { position: absolute; inset: 0; }
-.tagsOver { position: absolute; inset: 0; }
-.tagsOver .tag { position: absolute; width: 12%; }
+/* Dots over the photo: one small row of circles, legend beneath */
+.dotPhoto { position: relative; height: clamp(520px, 56vw, 740px); }
+.dotPhotoImg { position: absolute; inset: 0; }
+.dotsOver { position: absolute; left: 6%; bottom: 7%; display: flex; gap: 14px; }
+.dotSmall { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 6px 16px rgba(30, 22, 14, 0.22); }
+.dotLegend { display: flex; flex-wrap: wrap; gap: 14px 36px; padding: 24px 56px 56px; }
+.dotLegend li { display: flex; align-items: center; gap: 10px; }
+.dotTiny { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 
 /* ---- Proportion bar ---- */
 .propHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
@@ -178,12 +183,12 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
   .caption { padding: 16px 20px 48px; }
 
   .ov { height: auto; aspect-ratio: 4 / 5; }
-  .ovCards, .ov_right .ovCards, .ov_centre .ovCards { left: 7%; right: 7%; width: auto; top: 6%; bottom: 6%; gap: 10px; }
-  .ovCard { padding: 0 16px 12px; }
-  .ovName { font-size: 15px; letter-spacing: 0.1em; }
-  .ovHex { font-size: 16px; }
+  .ovCards, .ov_right .ovCards, .ov_centre .ovCards { left: 7%; right: auto; width: 62%; top: 6%; gap: 8px; }
+  .ovCard { height: 40px; padding: 0 12px; }
+  .ovName { font-size: 12px; letter-spacing: 0.1em; }
+  .ovHex { font-size: 13px; }
   .ov_cascade .ovCards { inset: 0; }
-  .ov_cascade .ovCard { width: 76%; height: 15%; left: calc(4% + var(--i) * 4%); top: calc(5% + var(--i) * 18%); }
+  .ov_cascade .ovCard { width: 62%; height: 40px; left: calc(4% + var(--i) * 6%); top: calc(5% + var(--i) * 11%); }
 
   .dotRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .ground { margin-top: 40px; }
@@ -197,14 +202,10 @@ ul.ovCards, .dotRow, .strips, .stripsLegend, .tagGrid, .tagsOver,
 
   .tagGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
   .tag { padding: 30px 10px 12px; }
-  .tagScatter { height: auto; }
-  .tagPhoto { position: relative; aspect-ratio: 4 / 3; }
-  .tagsOver {
-    position: relative; inset: auto;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px;
-    margin-top: -56px; padding: 0 16px;
-  }
-  .tagsOver .tag { position: relative; left: auto !important; top: auto !important; width: auto; }
+  .dotPhoto { height: auto; aspect-ratio: 4 / 3; }
+  .dotsOver { gap: 10px; }
+  .dotSmall { width: 32px; height: 32px; }
+  .dotLegend { padding: 18px 20px 44px; gap: 10px 24px; }
 
   .blade { padding: 12px 0 48px; }
   .bladeText { font-size: 10px; letter-spacing: 0.12em; }
