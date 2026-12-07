@@ -34,6 +34,7 @@ npm run photos     # resize originals from photos-src/ into public/img/
 - `WorksGrid`: the featured card plus thumbnails.
 - `SampleRow`, `MaterialList`, `Palette`, `DetailGrid`: material and detail boards.
 - `ProjectSections`: draws a project's `sections` list in order.
+- `ProjectStory`: the overview, room and story boards used on most project pages.
 - `Photo`: an image, or a labelled placeholder if the file isn't there yet.
 - `SiteHeader`, `SiteFooter`, `ProjectNav`.
 
@@ -41,7 +42,7 @@ npm run photos     # resize originals from photos-src/ into public/img/
 
 1. Put its photos in `photos-src/<slug>/` and run `npm run photos`.
 2. Add the photos to `content/photos.ts`.
-3. In `content/projects.ts`, give the project a `page` with a `tagline`, a `hero` and `sections`. Copy Sage & Sky as a starting point.
+3. In `content/projects.ts`, give the project a `page` with a `hero` and `sections`. Most pages use three section types: `overview` (opening sentence, description, facts), `room` (a numbered label, a caption and one or two photos, `left`, `right` or `wide`) and `story` (one large sentence). Copy Charcoal & Brass as a starting point. Sage & Sky shows the collage, palette, material and detail boards.
 
 ## Notes for this Windows PC
 

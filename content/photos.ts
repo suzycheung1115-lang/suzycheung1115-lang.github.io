@@ -4,7 +4,9 @@ import type { Photo } from './types';
  * Every photo the site uses, in one place. Put a file at `src` (under
  * public/) and it appears; until then the site shows a labelled placeholder.
  * `npm run photos` resizes originals from photos-src/ into these paths.
- * `canvas` is the matching picture on the design canvas.
+ * `canvas` is the matching picture's id on a design canvas: the first block
+ * comes from "作品集 · 高奢排版方向", the project pages from
+ * "个人作品集网站 · AI优化图片版".
  */
 const p = (src: string, alt: string, canvas: string, position?: string): Photo => ({
   src,
@@ -55,4 +57,94 @@ export const photos = {
   whiteOak: p('/img/materials/white-oak.jpg', 'White oak sample', 'aa7b6717325478fd026a05193117a8bb'),
   plaster: p('/img/materials/plaster.jpg', 'Lime plaster sample', '39b02fbd3f1040032ddd389bfbd1be5e'),
   porcelain: p('/img/materials/porcelain.jpg', 'Porcelain floor sample', '6233ae75647e536fc29df946083e03bc'),
+
+  // stone-and-water
+  stoneAndWaterHero: p('/img/stone-and-water/hero.jpg', 'Stone & Water — A dark, quiet kitchen that opens completely to the water', '6e97d8694d3c7dacc3252cd9a906027a', '60% 50%'),
+  stoneAndWaterPoolGarden: p('/img/stone-and-water/pool-garden.jpg', 'Stone & Water — pool & garden', '859781f42dfc00636f8c1440bd026ec2'),
+  stoneAndWaterKitchen: p('/img/stone-and-water/kitchen.jpg', 'Stone & Water — kitchen', '5654f5f1d70bf9bb4040e2ff9ded2a85'),
+  stoneAndWaterPrimaryBath: p('/img/stone-and-water/primary-bath.jpg', 'Stone & Water — primary bath', '7601f5d9e2875ee2133a8e2f7bb0350b'),
+  stoneAndWaterPrimaryBath2: p('/img/stone-and-water/primary-bath-2.jpg', 'Stone & Water — primary bath', 'b7abbc10416ebad333616ba39a5221ba'),
+  stoneAndWaterFloorPlan: p('/img/stone-and-water/floor-plan.jpg', 'Stone & Water — floor plan', 'e4dc410ea6845798118adac146693cc2'),
+  stoneAndWaterRearElevation: p('/img/stone-and-water/rear-elevation.jpg', 'Stone & Water — rear elevation', 'ab212879acef0fc3a735c53da886024b'),
+
+  // quiet-walnut
+  quietWalnutHero: p('/img/quiet-walnut/hero.jpg', 'Quiet Walnut — A home built from one material, so each room reads as a single quiet volume', '383fbb12c049ff745a32372943cc687e', '50% 55%'),
+  quietWalnutKitchen: p('/img/quiet-walnut/kitchen.jpg', 'Quiet Walnut — kitchen', '3f709f86771446833ac3d7ac6a4c143f'),
+  quietWalnutRangePantryWall: p('/img/quiet-walnut/range-pantry-wall.jpg', 'Quiet Walnut — range & pantry wall', '9f5baed5ac94b79df929fbf9e7f71065'),
+  quietWalnutRangePantryWall2: p('/img/quiet-walnut/range-pantry-wall-2.jpg', 'Quiet Walnut — range & pantry wall', 'b25d0cbf9d34358ce82bb7f80a9380a7'),
+  quietWalnutWallOvens: p('/img/quiet-walnut/wall-ovens.jpg', 'Quiet Walnut — wall ovens', '57291e41b7648ec9bdbbc4ddd3e844b4'),
+  quietWalnutWallOvens2: p('/img/quiet-walnut/wall-ovens-2.jpg', 'Quiet Walnut — wall ovens', 'f99b0458b30205cc52af3c9d10b34d2c'),
+  quietWalnutMarbleWall: p('/img/quiet-walnut/marble-wall.jpg', 'Quiet Walnut — marble wall', '7e382a50ad92cb293ff4cc2f700c50f2'),
+  quietWalnutSinkWall: p('/img/quiet-walnut/sink-wall.jpg', 'Quiet Walnut — sink wall', '722f93d6467a6bfdc22440b344f0ab8f'),
+  quietWalnutSinkWall2: p('/img/quiet-walnut/sink-wall-2.jpg', 'Quiet Walnut — sink wall', '7b5f2edf9010d96e96f21c816243468d'),
+  quietWalnutPowderRoom: p('/img/quiet-walnut/powder-room.jpg', 'Quiet Walnut — powder room', '04c75c33b55973d23242bd6a2bdadb1e'),
+  quietWalnutPowderRoom2: p('/img/quiet-walnut/powder-room-2.jpg', 'Quiet Walnut — powder room', '1c775c7816a96802fc128e91e612bc02'),
+  quietWalnutGuestBath: p('/img/quiet-walnut/guest-bath.jpg', 'Quiet Walnut — guest bath', '88f384c6649918ee61f68a2aac58eb06'),
+  quietWalnutPrimaryBath: p('/img/quiet-walnut/primary-bath.jpg', 'Quiet Walnut — primary bath', '919ee4c3053cb1eeded63cb93962e23c'),
+  quietWalnutPrimaryBath2: p('/img/quiet-walnut/primary-bath-2.jpg', 'Quiet Walnut — primary bath', 'c531aadf4a690727d1014c104fa832b6'),
+  quietWalnutFloorPlan: p('/img/quiet-walnut/floor-plan.jpg', 'Quiet Walnut — floor plan', 'c897680fec96f83a13be7ed4ed63e911'),
+
+  // garden-light
+  gardenLightLivingRoom: p('/img/garden-light/living-room.jpg', 'Garden Light — living room', '1aac2aa4942b5c4e635457945d43297a'),
+  gardenLightLivingRoom2: p('/img/garden-light/living-room-2.jpg', 'Garden Light — living room', 'fc77d7671d0721f29d696d734cfd486c'),
+  gardenLightKitchen: p('/img/garden-light/kitchen.jpg', 'Garden Light — kitchen', 'c85e9f41b9b7a07481dc6e3e73fc661e'),
+  gardenLightKitchen2: p('/img/garden-light/kitchen-2.jpg', 'Garden Light — kitchen', '99f676fc795df911917ca22f2ef19a16'),
+  gardenLightPrimaryBedroom: p('/img/garden-light/primary-bedroom.jpg', 'Garden Light — primary bedroom', 'dcfa4270a19b6ac132cf902f8636c747'),
+  gardenLightPrimaryBedroom2: p('/img/garden-light/primary-bedroom-2.jpg', 'Garden Light — primary bedroom', '4325e7b1e8f9db66794074a4337e3bee'),
+
+  // charcoal-and-brass
+  charcoalAndBrassKitchen: p('/img/charcoal-and-brass/kitchen.jpg', 'Charcoal & Brass — kitchen', 'c4cf4d7caaec3a8db2f11433c2bbf363'),
+  charcoalAndBrassLivingRoom: p('/img/charcoal-and-brass/living-room.jpg', 'Charcoal & Brass — living room', '64c5be60a1b094271878eda3c0cf8ea4'),
+  charcoalAndBrassStudy: p('/img/charcoal-and-brass/study.jpg', 'Charcoal & Brass — study', 'afb872a3aa03be9375980324c5bf3c21'),
+  charcoalAndBrassPrimaryBath: p('/img/charcoal-and-brass/primary-bath.jpg', 'Charcoal & Brass — primary bath', '2769f1769cf12b9d7bb07b8b453f107a'),
+  charcoalAndBrassGuestBath: p('/img/charcoal-and-brass/guest-bath.jpg', 'Charcoal & Brass — guest bath', 'b1656f86827efd03f3fb0b179cfca644'),
+  charcoalAndBrassHallBath: p('/img/charcoal-and-brass/hall-bath.jpg', 'Charcoal & Brass — hall bath', 'd9d7fb4db6cf8377434e4c285757273b'),
+
+  // modern-classic
+  modernClassicKitchenDining: p('/img/modern-classic/kitchen-dining.jpg', 'Modern Classic — kitchen & dining', '0c9f1241695a21e74bc5fb88840b9b99'),
+  modernClassicKitchenDining2: p('/img/modern-classic/kitchen-dining-2.jpg', 'Modern Classic — kitchen & dining', '6c02c60481d2da025c04d0881476327e'),
+  modernClassicLivingRoom: p('/img/modern-classic/living-room.jpg', 'Modern Classic — living room', '631efbfcba190c89923d74834be9c9f7'),
+  modernClassicBathrooms: p('/img/modern-classic/bathrooms.jpg', 'Modern Classic — bathrooms', '709fb9ff04282d048187a22d9937917e'),
+  modernClassicBathrooms2: p('/img/modern-classic/bathrooms-2.jpg', 'Modern Classic — bathrooms', 'f289a388275f22ead632013e56073bc3'),
+  modernClassicGameRoom: p('/img/modern-classic/game-room.jpg', 'Modern Classic — game room', 'f40559ae1124639ba268daa8718255bf'),
+  modernClassicGameRoom2: p('/img/modern-classic/game-room-2.jpg', 'Modern Classic — game room', 'c64370771f8e7a0df90ae12900fc1c8b'),
+
+  // sunlit-oak
+  sunlitOakHero: p('/img/sunlit-oak/hero.jpg', 'Sunlit Oak — Pale oak and quartz, in a kitchen opened to the morning sun', '85507b87fa7469cbe3f59c4c28614529', '50% 60%'),
+  sunlitOakGalley: p('/img/sunlit-oak/galley.jpg', 'Sunlit Oak — galley', '0a7f6b8f19f76151aa1c48cbee158a66'),
+
+  // clean-lines
+  cleanLinesHero: p('/img/clean-lines/hero.jpg', 'Clean Lines — A simple kitchen, drawn with as few lines as possible', 'd00eb113b88aec7207eaf57a85dd12bb', '50% 55%'),
+  cleanLinesCookingWall: p('/img/clean-lines/cooking-wall.jpg', 'Clean Lines — cooking wall', '6a5bde65d630c149814a6838e9520bff'),
+
+  // sunny-side
+  sunnySideDiningRoom: p('/img/sunny-side/dining-room.jpg', 'Sunny Side — dining room', '326f0a7fb812d144423f6c5f1284088d'),
+  sunnySideEntry: p('/img/sunny-side/entry.jpg', 'Sunny Side — entry', '5939d25f6181516777a8a0e074c9b108'),
+  sunnySideRestroom: p('/img/sunny-side/restroom.jpg', 'Sunny Side — restroom', 'c7c10d57762bf32bca662b0f687aa0fe'),
+
+  // warm-shadow
+  warmShadowWorkArea: p('/img/warm-shadow/work-area.jpg', 'Warm Shadow — work area', '071a8ea5db9fecd1598f6c9264bb73d3'),
+  warmShadowMaterialLibrary: p('/img/warm-shadow/material-library.jpg', 'Warm Shadow — material library', '2334433246ad72a1aaeb7ea678a2e732'),
+  warmShadowConsultation: p('/img/warm-shadow/consultation.jpg', 'Warm Shadow — consultation', '93f98cf3f11ed3df76f7bdd27a047dcf'),
+
+  // soft-glow
+  softGlowHero: p('/img/soft-glow/hero.jpg', 'Soft Glow — Plaster, pale wood and soft light for a calm arrival', '3dd3f9c4881ed86f956c52420bc28dc1', '50% 60%'),
+
+  // cocoa-lounge
+  cocoaLoungeHero: p('/img/cocoa-lounge/hero.jpg', 'Cocoa Lounge — A chocolate shop that invites you to stay', '722f9e4be6ccfd08a27cb1a89f7e6438', '50% 72%'),
+
+  // quiet-drape
+  quietDrapeHero: p('/img/quiet-drape/hero.jpg', 'Quiet Drape — Fabric, shown the way it lives at home', 'c31cb87bcfca3be32554bf0ec75f6400', '50% 55%'),
+  quietDrapeConsultation: p('/img/quiet-drape/consultation.jpg', 'Quiet Drape — consultation', '2351a1f2e92f25e8f6887fa78ffe9636'),
+  quietDrapeEventSpace: p('/img/quiet-drape/event-space.jpg', 'Quiet Drape — event space', 'e34cc37f9d8a1ea1b745628c27e06d02'),
+  quietDrapeSampleArea: p('/img/quiet-drape/sample-area.jpg', 'Quiet Drape — sample area', 'bfd9261d644b517dd89ce3eef970953e'),
+  quietDrapeStorefront: p('/img/quiet-drape/storefront.jpg', 'Quiet Drape — storefront', 'fda3ec834bea5a0a32b49fc8e254ee94'),
+
+  // soft-light
+  softLightKitchen: p('/img/soft-light/kitchen.jpg', 'Soft Light — kitchen', 'c0da8310beb5c82dc4e6e5453c47a3f2'),
+  softLightLivingRoom: p('/img/soft-light/living-room.jpg', 'Soft Light — living room', '583557b33044de48f18550f900f2c69f'),
+  softLightGallery: p('/img/soft-light/gallery.jpg', 'Soft Light — gallery', '85599c37098b3e9787d5fa588f8f9e05'),
+  softLightPrimaryBath: p('/img/soft-light/primary-bath.jpg', 'Soft Light — primary bath', '25db0fcae79f7c69205a7009c2af5a1a'),
+  softLightBedroom: p('/img/soft-light/bedroom.jpg', 'Soft Light — bedroom', 'bf184e8dae37cd5fc4795923456d2db3'),
+  softLightBedroom2: p('/img/soft-light/bedroom-2.jpg', 'Soft Light — bedroom', '75a0fbf032009e6852513c6e796bee4e'),
 } satisfies Record<string, Photo>;
