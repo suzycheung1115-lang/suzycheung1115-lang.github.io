@@ -147,7 +147,7 @@ export type Project = {
     /** How the opening reads: 'over' sets a giant name inside the photo,
      *  'behind' prints it across the paper with the photo over its foot,
      *  'split' stacks it beside a tall photo. */
-    cover?: 'over' | 'behind' | 'split';
+    cover?: 'over' | 'behind' | 'split' | 'tall';
     /** Dark and bright tones for coloured boards. Taken from the palette
      *  section when left out. */
     tones?: { deep?: string; accent?: string };

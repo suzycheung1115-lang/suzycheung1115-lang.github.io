@@ -67,9 +67,9 @@ function usedBy<T extends Section['type']>(type: T, pred: (s: Of<T>) => boolean 
   return [...new Set(sections.filter(({ s }) => s.type === type && pred(s as Of<T>)).map(({ project }) => project.name))];
 }
 
-const coverOf = (v: 'over' | 'behind' | 'split') => withPages.find((p) => p.page!.cover === v);
+const coverOf = (v: 'over' | 'behind' | 'split' | 'tall') => withPages.find((p) => p.page!.cover === v);
 
-function coverDemo(p: Project | undefined, v: 'over' | 'behind' | 'split'): Variant[] {
+function coverDemo(p: Project | undefined, v: 'over' | 'behind' | 'split' | 'tall'): Variant[] {
   if (!p) return [];
   return [
     {
@@ -331,9 +331,9 @@ const groups: Group[] = [
         name: 'Cover',
         file: 'components/Cover.tsx',
         about: "A project page's opening, its name set large against the hero photo. Chosen with page.cover.",
-        props: ['name', 'photo', "variant: 'over' | 'behind' | 'split'", 'meta', 'year', 'category', 'tagline?'],
+        props: ['name', 'photo', "variant: 'over' | 'behind' | 'split' | 'tall'", 'meta', 'year', 'category', 'tagline?'],
         usedIn: (['over', 'behind', 'split'] as const).map((v) => `${v}: ${withPages.filter((p) => p.page!.cover === v).map((p) => p.name).join(', ') || 'not used yet'}`),
-        variants: [...coverDemo(coverOf('over'), 'over'), ...coverDemo(coverOf('behind'), 'behind'), ...coverDemo(coverOf('split'), 'split')],
+        variants: [...coverDemo(coverOf('over'), 'over'), ...coverDemo(coverOf('behind'), 'behind'), ...coverDemo(coverOf('split'), 'split'), ...coverDemo(coverOf('tall'), 'tall')],
       },
       {
         id: 'hero-image',

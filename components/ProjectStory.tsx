@@ -128,16 +128,18 @@ export function RoomGroup({
 }) {
   return (
     <Board marks={marks} tone={tone}>
-      <div className={styles.group} style={{ '--cols': rooms.length } as CSSProperties}>
+      <div className={`${styles.group} ${rooms.length === 2 ? styles.groupPair : ''}`}>
         {rooms.map((r) => {
           const [main, ...more] = r.photos;
           const numbered = r.label.match(/^(\d+) — (.+)$/);
           return (
             <div key={r.label} className={styles.groupRoom}>
-              <Photo photo={main} className={styles.natural} />
-              {more.map((p) => (
-                <Photo key={p.src} photo={p} className={`${styles.natural} ${styles.groupSmall}`} />
-              ))}
+              <div className={styles.groupPics}>
+                <Photo photo={main} className={styles.natural} />
+                {more.map((p) => (
+                  <Photo key={p.src} photo={p} className={`${styles.natural} ${styles.groupSmall}`} />
+                ))}
+              </div>
               <div className={styles.text}>
                 {numbered ? (
                   <>

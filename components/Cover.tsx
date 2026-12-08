@@ -7,7 +7,7 @@ import styles from './Cover.module.css';
 type Props = {
   name: string;
   photo: PhotoData;
-  variant: 'over' | 'behind' | 'split';
+  variant: 'over' | 'behind' | 'split' | 'tall';
   meta: string;
   year: string;
   category: string;
@@ -23,13 +23,15 @@ const fit = (text: string, width: number, max: number, perChar = 0.56): CSSPrope
 
 /** The opening of a project page: its name set large against the hero photo. */
 export default function Cover({ name, photo, variant, meta, year, category, tagline }: Props) {
-  if (variant === 'split') {
-    // The whole landscape photo, uncropped, beside a narrow column with the
-    // name set vertically (reading upward); details run along the foot.
+  if (variant === 'split' || variant === 'tall') {
+    // The whole photo, uncropped, beside a narrow column with the name set
+    // vertically (reading upward). 'split' is for landscape photos, with the
+    // details along the foot; 'tall' is for portrait photos, held to the
+    // window's height, with the details in a column on the right.
     const words = name.split(' ');
     return (
       <Board variant="flush" reveal={false}>
-        <div className={styles.split}>
+        <div className={`${styles.split} ${variant === 'tall' ? styles.tall : ''}`}>
           <div className={styles.splitText}>
             <div className={styles.splitName} style={{ '--n': name.length } as CSSProperties}>
               <h1 className={styles.vertical}>

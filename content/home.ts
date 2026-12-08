@@ -118,7 +118,7 @@ export const spreads: Record<string, Spread> = {
       { name: 'Bouclé', photo: ph.gardenLightMatIvoryBoucleFabric },
       { name: 'Marble', photo: ph.softLightMatGrayVeinedFireplaceAndShowerMarble },
       { name: 'Feature stone', photo: ph.quietWalnutMatBrownWhiteBrecciaStone },
-      { name: 'Terrazzo', photo: ph.softGlowMatTerrazzo },
+      { name: 'Travertine', photo: ph.softGlowMatTravertine },
       { name: 'Dark timber', photo: ph.warmShadowMatDarkWalnutVeneer },
       { name: 'Dot floor', photo: ph.sunnySideMatGreenWhiteHexMosaic },
       { name: 'Fabric', photo: ph.quietDrapeMatLibrary },

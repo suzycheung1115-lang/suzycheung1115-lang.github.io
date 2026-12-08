@@ -130,7 +130,18 @@ export const photos = {
   warmShadowConsultation: p('/img/warm-shadow/consultation.jpg', 'Warm Shadow — consultation', '93f98cf3f11ed3df76f7bdd27a047dcf'),
 
   // soft-glow
-  softGlowHero: p('/img/soft-glow/hero.jpg', 'Soft Glow — Plaster, pale wood and soft light for a calm arrival', '3dd3f9c4881ed86f956c52420bc28dc1', '50% 60%'),
+  softGlowHero: { src: '/img/soft-glow/hero.jpg', alt: 'Soft Glow — a white marble reception desk under a crystal ring chandelier' },
+  softGlowReception: { src: '/img/soft-glow/reception.jpg', alt: 'Soft Glow — reception and lounge, with oak shelves and a travertine table' },
+  softGlowLounge: { src: '/img/soft-glow/lounge.jpg', alt: 'Soft Glow — a curved bouclé sofa by the street window' },
+  softGlowStorefront: { src: '/img/soft-glow/storefront.jpg', alt: 'Soft Glow — the green brick storefront with gold lettering' },
+  // Soft Glow material board: no design-selection samples, so flat CC0
+  // textures matched to the photos (ambientCG Marble005, Travertine009,
+  // WoodFloor062, Fabric019; Poly Haven laminate_floor_02).
+  softGlowMatWhiteMarble: sample('/img/soft-glow/materials/white-marble.jpg', 'Soft Glow — white marble with grey veining'),
+  softGlowMatTravertine: sample('/img/soft-glow/materials/travertine.jpg', 'Soft Glow — vein-cut travertine'),
+  softGlowMatIvoryBoucle: sample('/img/soft-glow/materials/ivory-boucle.jpg', 'Soft Glow — ivory bouclé'),
+  softGlowMatGreigeWoodFloor: sample('/img/soft-glow/materials/greige-wood-floor.jpg', 'Soft Glow — greige wood-look plank floor'),
+  softGlowMatWarmOak: sample('/img/soft-glow/materials/warm-oak.jpg', 'Soft Glow — warm oak'),
 
   // cocoa-lounge
   cocoaLoungeHero: p('/img/cocoa-lounge/hero.jpg', 'Cocoa Lounge — A chocolate shop that invites you to stay', '722f9e4be6ccfd08a27cb1a89f7e6438', '50% 72%'),
@@ -151,11 +162,6 @@ export const photos = {
   softLightBedroom2: p('/img/soft-light/bedroom-2.jpg', 'Soft Light — bedroom', '75a0fbf032009e6852513c6e796bee4e'),
 
   // Material samples cropped from each project's own photos (npm run photos).
-  softGlowMatPlaster: p('/img/soft-glow/materials/plaster.jpg', 'Soft Glow — Lime plaster sample', '3dd3f9c4881ed86f956c52420bc28dc1'),
-  softGlowMatTerrazzo: p('/img/soft-glow/materials/terrazzo.jpg', 'Soft Glow — Terrazzo sample', '3dd3f9c4881ed86f956c52420bc28dc1'),
-  softGlowMatFluted: p('/img/soft-glow/materials/fluted.jpg', 'Soft Glow — Fluted plaster sample', '3dd3f9c4881ed86f956c52420bc28dc1'),
-  softGlowMatPaleWood: p('/img/soft-glow/materials/pale-wood.jpg', 'Soft Glow — Pale wood sample', '3dd3f9c4881ed86f956c52420bc28dc1'),
-  softGlowMatLinen: p('/img/soft-glow/materials/linen.jpg', 'Soft Glow — Linen upholstery sample', '3dd3f9c4881ed86f956c52420bc28dc1'),
   cocoaLoungeMatCoffered: p('/img/cocoa-lounge/materials/coffered.jpg', 'Cocoa Lounge — Coffered wood ceiling sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
   cocoaLoungeMatBoucle: p('/img/cocoa-lounge/materials/boucle.jpg', 'Cocoa Lounge — Bouclé sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
   cocoaLoungeMatHerringbone: p('/img/cocoa-lounge/materials/herringbone.jpg', 'Cocoa Lounge — Herringbone oak sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),

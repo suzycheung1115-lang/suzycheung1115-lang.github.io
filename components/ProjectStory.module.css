@@ -115,10 +115,12 @@
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
   gap: 48px;
 }
-.groupRoom { display: flex; flex-direction: column; gap: 24px; }
-/* Captions share one baseline row along the foot */
-.groupRoom > .text { margin-top: auto; padding-top: 16px; }
-.groupRoom:nth-child(2) { padding-top: 120px; }
+.groupPair { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
+/* Each room spans two shared rows (photos, then text), so the numerals
+   and captions start on one line whatever the photos' heights. */
+.groupRoom { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 40px; }
+.groupPics { display: flex; flex-direction: column; gap: 24px; }
+.groupRoom:nth-child(2) .groupPics { padding-top: 120px; }
 .groupSmall { width: 58%; }
 .groupRoom:nth-child(odd) .groupSmall { align-self: flex-end; }
 /* Dark boards: the numeral takes the bright tone instead of the dark one */
@@ -140,5 +142,6 @@
   .overview, .room, .flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .flip .main { order: 0; }
   .group { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .groupRoom:nth-child(2) { padding-top: 0; }
+  .groupRoom { grid-row: auto; grid-template-rows: none; row-gap: 24px; }
+  .groupRoom:nth-child(2) .groupPics { padding-top: 0; }
 }
