@@ -47,7 +47,15 @@ export const projects: Project[] = [
             { kind: 'photo', photo: ph.sageSkyMatBlueGlazedTile, x: 760, y: 610, w: 150, h: 150 },
           ],
         },
-        { type: 'band', marks: { signature: 'Sage & Sky' }, index: ['Sage & Sky', 'Kitchen', 'Primary Bath', 'Second Bath'], photo: ph.sageSkyKitchen, headline: ['Warm wood,', 'sky & garden light'], text: 'Warm wood cabinetry, a sky-blue tile backsplash and a plaster hood in the kitchen, and a primary bath in sage-green tile, pale stone and brushed brass.' },
+        { type: 'band', marks: { signature: 'Sage & Sky' }, index: ['Sage & Sky', 'Kitchen', 'Primary Bath', 'Second Bath', 'Guest Bath', 'Ensuite Bath'], photo: ph.sageSkyKitchen, headline: ['Warm wood,', 'sky & garden light'], text: 'Warm wood cabinetry, a sky-blue tile backsplash and a plaster hood in the kitchen, and a primary bath in sage-green tile, pale stone and brushed brass.' },
+        {
+          type: 'rooms',
+          marks: { topLeft: 'Interior Design', topRight: 'Baths', signature: 'Sage & Sky' },
+          rooms: [
+            { label: '01 — Ensuite Bath', caption: 'A freestanding tub under a window, a column of patterned tile in the shower and two vessel basins on a fluted vanity.', photos: [ph.sageSkyEnsuiteBath] },
+            { label: '02 — Guest Bath', caption: 'Navy glazed tile in long stacked rows, a lit stone niche and a walnut vanity.', photos: [ph.sageSkyGuestBath] },
+          ],
+        },
         {
           type: 'palette',
           style: 'dots', variant: 'photo',
@@ -740,7 +748,7 @@ export const projects: Project[] = [
           type: 'overview',
           marks: { topLeft: 'Commercial', topRight: 'Tenant Improvement · 2026', signature: 'Soft Glow' },
           lede: 'White marble, travertine and bouclé, lit by a crystal ring chandelier.',
-          body: ['A med spa fitted into a street-front shop. A waterfall reception desk in white marble faces the door under a two-tier crystal chandelier; beside it, a curved bouclé sofa and a travertine drum table make a quiet lounge by the window, with oak shelves for books and prints. Outside, the brick front is painted deep green, with the name in gold above the awning.'],
+          body: ['A med spa fitted into a street-front shop. A waterfall reception desk in white marble faces the door under a two-tier crystal chandelier; beside it, a curved bouclé sofa and a travertine drum table make a quiet lounge by the window, with lit oak shelves for books and prints. Behind, three white treatment rooms keep to taupe upholstery, grey oak-grain cabinets and black track lights. Outside, the brick front is painted deep green, with the name in gold above the awning.'],
           facts: [
             { label: 'Location', value: 'San Mateo, California' },
             { label: 'Year', value: '2026' },
@@ -748,13 +756,15 @@ export const projects: Project[] = [
             { label: 'Type', value: 'Commercial' },
           ],
         },
+        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Storefront', signature: 'Soft Glow' }, label: '01 — Storefront', caption: 'Green-painted brick, a black steel awning and the name in gold, with a planter of flowers under the window.', layout: 'right', photos: [ph.softGlowStorefront] },
         { type: 'behind', marks: { topLeft: 'Interior Design', topRight: 'Reception', signature: 'Soft Glow' }, photo: ph.softGlowReception, kicker: 'Reception', text: 'A white marble waterfall desk, oak shelves and a travertine drum table, under a crystal ring chandelier and black track lights.' },
         {
           type: 'rooms',
-          marks: { topLeft: 'Interior Design', topRight: 'Lounge & storefront', signature: 'Soft Glow' },
+          marks: { topLeft: 'Interior Design', topRight: 'Reception & lounge', signature: 'Soft Glow' },
           rooms: [
-            { label: '01 — Lounge', caption: 'A curved bouclé sofa with an ember cushion, by the window onto the street.', photos: [ph.softGlowLounge] },
-            { label: '02 — Storefront', caption: 'Green-painted brick, a black steel awning and the name in gold, with a planter of flowers under the window.', photos: [ph.softGlowStorefront] },
+            { label: '02 — Reception', caption: 'The marble desk catching afternoon light, with orchids behind the counter.', photos: [ph.softGlowReception2] },
+            { label: '03 — Lounge', caption: 'A curved bouclé sofa with an ember cushion, by the window onto the street.', photos: [ph.softGlowLounge, ph.softGlowLoungeSun] },
+            { label: '04 — Display Wall', caption: 'Lit floating shelves for prints, books and the skincare line.', photos: [ph.softGlowShelves] },
           ],
         },
         {
@@ -772,6 +782,16 @@ export const projects: Project[] = [
             { name: 'Storefront green', hex: '#2E4136' },
           ],
           photo: ph.softGlowLounge,
+        },
+        {
+          type: 'rooms',
+          tone: 'deep',
+          marks: { topLeft: 'Interior Design', topRight: 'Treatment rooms', signature: 'Soft Glow' },
+          rooms: [
+            { label: '05 — Treatment Room', caption: 'A taupe treatment chair and grey oak-grain cabinets under a white stone counter.', photos: [ph.softGlowTreatmentRoom] },
+            { label: '06 — Facial Room', caption: 'A cushioned bed under black track lights, with the equipment kept to the walls.', photos: [ph.softGlowFacialRoom] },
+            { label: '07 — Laser Suite', caption: 'A soft armchair and a travertine side table beside the treatment chair.', photos: [ph.softGlowLaserSuite] },
+          ],
         },
         {
           type: 'materials',

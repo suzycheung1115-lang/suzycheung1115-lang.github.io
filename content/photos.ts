@@ -55,6 +55,8 @@ export const photos = {
   sageSkyBrassTile: p('/img/sage-and-sky/brass-tile.jpg', 'Brass against glazed tile', 'abc6486cf0c90a64c50cf497ad418bba'),
   sageSkyMirror: p('/img/sage-and-sky/mirror.jpg', 'Arched mirror, glass sconces', '59a8005bec021e9f2efd35e110b6d870'),
   sageSkyTub: p('/img/sage-and-sky/tub.jpg', 'Tub, towel and walnut stool', 'e901444a7ac34d20eef73907d00e5c4b'),
+  sageSkyGuestBath: { src: '/img/sage-and-sky/guest-bath.jpg', alt: 'Sage and Sky — guest bath with a navy glazed-tile shower and walnut vanity' },
+  sageSkyEnsuiteBath: { src: '/img/sage-and-sky/ensuite-bath.jpg', alt: 'Sage and Sky — white bath with a patterned tile column, tub and double vanity' },
 
   // Material samples
   plaster: p('/img/materials/plaster.jpg', 'Lime plaster sample', '39b02fbd3f1040032ddd389bfbd1be5e'),
@@ -134,6 +136,12 @@ export const photos = {
   softGlowReception: { src: '/img/soft-glow/reception.jpg', alt: 'Soft Glow — reception and lounge, with oak shelves and a travertine table' },
   softGlowLounge: { src: '/img/soft-glow/lounge.jpg', alt: 'Soft Glow — a curved bouclé sofa by the street window' },
   softGlowStorefront: { src: '/img/soft-glow/storefront.jpg', alt: 'Soft Glow — the green brick storefront with gold lettering' },
+  softGlowReception2: { src: '/img/soft-glow/reception-2.jpg', alt: 'Soft Glow — the marble desk with orchids under the chandelier' },
+  softGlowLoungeSun: { src: '/img/soft-glow/lounge-sun.jpg', alt: 'Soft Glow — afternoon sun on the bouclé sofa' },
+  softGlowShelves: { src: '/img/soft-glow/shelves.jpg', alt: 'Soft Glow — lit floating shelves with prints, books and skincare' },
+  softGlowTreatmentRoom: { src: '/img/soft-glow/treatment-room.jpg', alt: 'Soft Glow — treatment chair and grey oak-grain cabinetry' },
+  softGlowFacialRoom: { src: '/img/soft-glow/facial-room.jpg', alt: 'Soft Glow — facial room with a treatment bed and track lights' },
+  softGlowLaserSuite: { src: '/img/soft-glow/laser-suite.jpg', alt: 'Soft Glow — laser suite with a travertine side table and armchair' },
   // Soft Glow material board: no design-selection samples, so flat CC0
   // textures matched to the photos (ambientCG Marble005, Travertine009,
   // WoodFloor062, Fabric019; Poly Haven laminate_floor_02).
