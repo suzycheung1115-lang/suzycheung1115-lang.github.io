@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { BoardMarks, Photo as PhotoData, ThemeName } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
+import { imageRatio, stackFlex } from './imageRatio';
 import styles from './ProjectStory.module.css';
 
 /** Opening board of a project page: lede and description beside the facts. */
@@ -117,6 +118,8 @@ export function Room({
 /** Several rooms on one board, side by side: each a column with its photos
  *  at their own proportions (never cropped), a numeral and a caption. The
  *  middle column is wider and set lower, so the row doesn't read as a grid. */
+const GROUP_GAP = 24;
+
 export function RoomGroup({
   marks,
   rooms,
@@ -126,18 +129,19 @@ export function RoomGroup({
   rooms: { label: string; caption?: string; photos: PhotoData[] }[];
   tone?: ThemeName;
 }) {
+  // Columns sized by their photos' proportions: every column of photos ends
+  // at the same height, so the numerals and captions start on one line.
+  const flex = stackFlex(rooms.map((r) => r.photos.map((p) => p.src)), GROUP_GAP);
   return (
     <Board marks={marks} tone={tone}>
-      <div className={`${styles.group} ${rooms.length === 2 ? styles.groupPair : ''}`}>
-        {rooms.map((r) => {
-          const [main, ...more] = r.photos;
+      <div className={styles.group}>
+        {rooms.map((r, i) => {
           const numbered = r.label.match(/^(\d+) — (.+)$/);
           return (
-            <div key={r.label} className={styles.groupRoom}>
+            <div key={r.label} className={styles.groupRoom} style={{ flex: flex[i] }}>
               <div className={styles.groupPics}>
-                <Photo photo={main} className={styles.natural} />
-                {more.map((p) => (
-                  <Photo key={p.src} photo={p} className={`${styles.natural} ${styles.groupSmall}`} />
+                {r.photos.map((p) => (
+                  <Photo key={p.src} photo={p} className={styles.natural} />
                 ))}
               </div>
               <div className={styles.text}>
@@ -159,21 +163,7 @@ export function RoomGroup({
   );
 }
 
-/* Scatter layouts on a 12-column grid, one per number of photos, as
-   [column, column span, row, row span]. The heading and the text have
-   their own cells, so a photo can never cover them, and the last row of
-   photos closes the board, so there is no empty band at the foot. Rows
-   grow if the text needs more room. */
-type Cell = [number, number, number, number];
-const SCATTER: Record<number, { head: Cell; text: Cell; photos: Cell[] }> = {
-  1: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[6, 7, 1, 6]] },
-  2: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[6, 7, 1, 5], [2, 4, 6, 4]] },
-  3: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[6, 7, 1, 5], [2, 4, 6, 5], [7, 6, 7, 4]] },
-  4: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[7, 6, 1, 4], [1, 4, 6, 4], [5, 5, 5, 5], [10, 3, 6, 4]] },
-  5: { head: [1, 5, 1, 2], text: [1, 4, 3, 3], photos: [[7, 3, 1, 3], [10, 3, 1, 5], [5, 4, 4, 4], [1, 4, 7, 4], [6, 7, 8, 3]] },
-};
 const MAX = 5;
-const place = ([c, cs, r, rs]: Cell) => ({ '--c': c, '--cs': cs, '--r': r, '--rs': rs }) as CSSProperties;
 
 /** Several rooms at different sizes on a clear grid, with a heading and a note. */
 export function Scatter({
@@ -189,30 +179,35 @@ export function Scatter({
   text: string[];
   items: { label: string; photo: PhotoData }[];
 }) {
-  const shown = items.slice(0, MAX);
-  const layout = SCATTER[Math.max(1, shown.length)];
+  // First photo large beside the heading; the rest in one row below, all at
+  // one height (each box grows by its photo's width÷height), never cropped.
+  const [first, ...rest] = items.slice(0, MAX);
+  const fig = (it: { label: string; photo: PhotoData }) => (
+    <figure key={it.photo.src} className={styles.scatterItem} style={{ flexGrow: imageRatio(it.photo.src) }}>
+      <Photo photo={it.photo} className={styles.natural} />
+      <figcaption className="t-label">{it.label}</figcaption>
+    </figure>
+  );
   return (
     <Board marks={marks}>
       <div className={styles.scatter}>
-        <div className={styles.scatterHead} style={place(layout.head)}>
-          <h2 className={styles.scatterTitle}>{heading}</h2>
-          {sub && <span className="t-label">{sub}</span>}
-        </div>
-        <div className={styles.scatterText} style={place(layout.text)}>
-          {text.map((t) => (
-            <p key={t} className="t-body">
-              {t}
-            </p>
-          ))}
-        </div>
-        {shown.map((it, i) => (
-          <figure key={it.photo.src} className={styles.scatterItem} style={place(layout.photos[i])}>
-            <div className={styles.scatterPic}>
-              <Photo photo={it.photo} />
+        <div className={styles.scatterTop}>
+          <div className={styles.scatterLead}>
+            <div className={styles.scatterHead}>
+              <h2 className={styles.scatterTitle}>{heading}</h2>
+              {sub && <span className="t-label">{sub}</span>}
             </div>
-            <figcaption className="t-label">{it.label}</figcaption>
-          </figure>
-        ))}
+            <div className={styles.scatterText}>
+              {text.map((t) => (
+                <p key={t} className="t-body">
+                  {t}
+                </p>
+              ))}
+            </div>
+          </div>
+          {first && <div className={styles.scatterFirst}>{fig(first)}</div>}
+        </div>
+        {rest.length > 0 && <div className={styles.scatterRow}>{rest.map(fig)}</div>}
       </div>
     </Board>
   );

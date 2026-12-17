@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { BoardMarks, Fact, Photo as PhotoData, ThemeName } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
+import { imageRatio } from './imageRatio';
 import boardStyles from './Board.module.css';
 import styles from './Editorial.module.css';
 
@@ -93,7 +94,9 @@ export function StudioIntro({ marks, tone = 'paper', name, text, photos, meta, i
         <div className={styles.introField}>
           <div className={styles.introPhotos}>
             {photos.slice(0, 2).map((p) => (
-              <Photo key={p.src} photo={p} className={styles.introPhoto} />
+              <div key={p.src} className={styles.introBox} style={{ flexGrow: imageRatio(p.src) }}>
+                <Photo photo={p} className={styles.introPhoto} />
+              </div>
             ))}
           </div>
         </div>
@@ -351,9 +354,15 @@ export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, 
         </div>
       </div>
       {thumbs.length > 0 && (
-        <div className={`${styles.gallery} ${flip ? styles.galleryFlip : ''}`}>
-          {thumbs.slice(0, 5).map((t, i) => (
-            <Photo key={t.src} photo={t} className={`${styles.gPhoto} ${styles[`g${i}`]}`} />
+        <div className={styles.gallery}>
+          {rowsOf(thumbs.slice(0, 5)).map((row) => (
+            <div key={row[0].src} className={styles.gRow}>
+              {row.map((t) => (
+                <div key={t.src} className={styles.gBox} style={{ flexGrow: imageRatio(t.src) }}>
+                  <Photo photo={t} className={styles.gPhoto} />
+                </div>
+              ))}
+            </div>
           ))}
         </div>
       )}
@@ -525,4 +534,12 @@ export function StackedName({ marks, tone = 'paper', lines, year, inset, photo, 
       </div>
     </Board>
   );
+}
+
+/** Up to three photos a row; four or five split into two rows (2+2, 3+2).
+ *  Each row stands at one height, every photo whole. */
+function rowsOf<T>(items: T[]): T[][] {
+  if (items.length <= 3) return [items];
+  const first = Math.ceil(items.length / 2);
+  return [items.slice(0, first), items.slice(first)];
 }

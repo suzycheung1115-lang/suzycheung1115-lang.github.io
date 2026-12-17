@@ -23,7 +23,9 @@ export default function Board({ marks, id, variant = 'padded', reveal = true, to
       {marks?.topLeft && <span className={`t-label ${styles.topLeft}`}>{marks.topLeft}</span>}
       {marks?.topRight && <span className={`t-label ${styles.topRight}`}>{marks.topRight}</span>}
       {marks?.signature && <span className={`t-note ${styles.signature}`}>{marks.signature}</span>}
-      {children}
+      <div className={styles.fit} data-fit>
+        {children}
+      </div>
     </section>
   );
 }

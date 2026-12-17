@@ -38,12 +38,16 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   gap: 56px;
-  align-items: end;
+  align-items: stretch;
 }
+.room .main { align-self: start; }
 .flip { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
 .flip .main { order: 2; }
 
 .side { display: flex; flex-direction: column; gap: 32px; }
+/* A side photo starts level with the main photo; the text sits at its foot. */
+.room .side { justify-content: space-between; }
+.room .side > .text { margin-top: auto; }
 
 .text { display: flex; flex-direction: column; gap: 10px; }
 
@@ -85,13 +89,9 @@
 /* Scatter: a 12-column grid. Each cell is placed with --c/--cs (column,
    span) and --r/--rs (row, span) from ProjectStory.tsx. Photos fill their
    cells without adding height, so only the text can stretch a row. */
-.scatter {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: minmax(clamp(44px, 5.2vw, 72px), auto);
-  gap: 24px;
-}
-.scatterHead, .scatterText, .scatterItem { grid-column: var(--c) / span var(--cs); grid-row: var(--r) / span var(--rs); }
+.scatter { display: flex; flex-direction: column; gap: 48px; }
+.scatterTop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: end; }
+.scatterLead { display: flex; flex-direction: column; gap: 28px; }
 .scatterHead { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .scatterTitle {
   margin: 0;
@@ -103,45 +103,32 @@
   color: var(--on-surface);
   overflow-wrap: break-word;
 }
-.scatterText { display: flex; flex-direction: column; gap: 12px; }
-.scatterItem { margin: 0; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-.scatterPic { position: relative; flex: 1 1 0; min-height: 0; }
-.scatterPic > * { position: absolute; inset: 0; }
+.scatterText { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+.scatterFirst { display: flex; }
+.scatterFirst .scatterItem { flex: 1 1 0; }
+/* One row, one height: each figure grows by its photo's ratio (inline style). */
+.scatterRow { display: flex; gap: 24px; align-items: flex-start; }
+.scatterRow .scatterItem { flex-basis: 0; min-width: 0; }
+.scatterItem { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .scatterItem figcaption { color: var(--on-surface-mute); }
 
 /* Several rooms on one board (RoomGroup) */
-.group {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
-  gap: 48px;
-}
-.groupPair { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
-/* Each room spans two shared rows (photos, then text), so the numerals
-   and captions start on one line whatever the photos' heights. */
-.groupRoom { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 40px; }
+.group { display: flex; gap: 48px; align-items: flex-start; }
+.groupRoom { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+/* gap must match GROUP_GAP in ProjectStory.tsx */
 .groupPics { display: flex; flex-direction: column; gap: 24px; }
-.groupRoom:nth-child(2) .groupPics { padding-top: 120px; }
-.groupSmall { width: 58%; }
-.groupRoom:nth-child(odd) .groupSmall { align-self: flex-end; }
+.groupPics .natural { display: block; width: 100%; }
 /* Dark boards: the numeral takes the bright tone instead of the dark one */
 :global(.theme-deep) .numeral, :global(.theme-ink) .numeral, :global(.theme-walnut) .numeral { color: var(--accent); }
 
 @media (max-width: 860px) {
   .overlay { padding-bottom: 0; }
   .card { position: static; width: auto; padding: 24px 0 0; box-shadow: none; background: none; }
-  .scatter { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 24px 12px; }
-  .scatterHead, .scatterText, .scatterItem { grid-row: auto; }
-  .scatterHead, .scatterText { grid-column: 1 / -1; }
-  .scatterItem { grid-column: auto; }
-  .scatterPic { flex: none; aspect-ratio: 4 / 5; }
-  .scatterItem:nth-of-type(1) { grid-column: 1 / -1; }
-  .scatterItem:nth-of-type(1) .scatterPic { aspect-ratio: 3 / 2; }
-  /* An even count leaves no gap: the last photo spans when the rest pair up */
-  .scatterItem:nth-of-type(1):nth-last-of-type(even) ~ .scatterItem:last-of-type { grid-column: 1 / -1; }
-  .scatterItem:nth-of-type(1):nth-last-of-type(even) ~ .scatterItem:last-of-type .scatterPic { aspect-ratio: 3 / 2; }
+  .scatter { gap: 32px; }
+  .scatterTop { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .scatterRow { gap: 10px; }
   .overview, .room, .flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .flip .main { order: 0; }
-  .group { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .groupRoom { grid-row: auto; grid-template-rows: none; row-gap: 24px; }
-  .groupRoom:nth-child(2) .groupPics { padding-top: 0; }
+  .group { flex-direction: column; gap: 56px; }
+  .group .groupRoom { flex: none !important; width: 100%; gap: 24px; }
 }

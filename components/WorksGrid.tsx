@@ -18,11 +18,12 @@ export default function WorksGrid({ projects, year }: Props) {
   const [featured, ...rest] = residential;
   const [c1, c2, ...cRest] = commercial;
 
+  // Two boards, so each fits one page: residential, then commercial.
   return (
-    <Board id="work" marks={{ topLeft: 'Selected Works', topRight: year, signature: 'Yan' }}>
-      <BoardIntro heading="Selected Works" intro={`${count} projects, ${[...kinds].join(' and ')}`} />
+    <>
       {residential.length > 0 && (
-        <section className={styles.group}>
+        <Board id="work" marks={{ topLeft: 'Selected Works', topRight: year, signature: 'Yan' }}>
+          <BoardIntro heading="Selected Works" intro={`${count} projects, ${[...kinds].join(' and ')}`} />
           <h3 className={`t-label ${styles.groupLabel}`}>Residential</h3>
           <div className={styles.split}>
             {featured && <FeaturedCard project={featured} />}
@@ -32,10 +33,10 @@ export default function WorksGrid({ projects, year }: Props) {
               ))}
             </div>
           </div>
-        </section>
+        </Board>
       )}
       {commercial.length > 0 && (
-        <section className={styles.group}>
+        <Board marks={{ topLeft: 'Selected Works', topRight: year, signature: 'Yan' }}>
           <h3 className={`t-label ${styles.groupLabel}`}>Commercial</h3>
           <div className={styles.pair}>
             {c1 && <FeaturedCard project={c1} />}
@@ -48,9 +49,9 @@ export default function WorksGrid({ projects, year }: Props) {
               ))}
             </div>
           )}
-        </section>
+        </Board>
       )}
-    </Board>
+    </>
   );
 }
 

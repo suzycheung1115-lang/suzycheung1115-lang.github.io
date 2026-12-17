@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, EB_Garamond } from 'next/font/google';
+import BoardFit from '@/components/BoardFit';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { site } from '@/content/site';
 import './globals.css';
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main className="boards">{children}</main>
         <SiteFooter />
+        <BoardFit />
       </body>
     </html>
   );

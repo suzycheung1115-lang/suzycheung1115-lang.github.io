@@ -10,6 +10,19 @@
 .padded { padding: 104px var(--board-pad-x) 96px; }
 .flush { overflow: hidden; }
 
+/* Every board one size on wide screens: landscape letter, 11 × 8.5.
+   BoardFit scales the content down when it is taller than the page. */
+.fit { width: 100%; flex: none; transform-origin: center center; }
+@media (min-width: 861px) {
+  .board {
+    aspect-ratio: 11 / 8.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+}
+
 .topLeft, .topRight, .signature { position: absolute; z-index: 2; }
 .topLeft { left: 40px; top: 32px; }
 .topRight { right: 40px; top: 32px; }
