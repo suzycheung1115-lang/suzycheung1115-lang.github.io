@@ -1,7 +1,7 @@
-import Collage from '@/components/Collage';
+import About from '@/components/About';
 import Spread from '@/components/Spread';
 import WorksGrid from '@/components/WorksGrid';
-import { about, spreads as s } from '@/content/home';
+import { aboutYan, spreads as s } from '@/content/home';
 import { projects } from '@/content/projects';
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
       <Spread spread={s.quietWalnut} />
       <Spread spread={s.gardenLight} />
       <Spread spread={s.materials} />
-      <Collage id="about" marks={{ topLeft: 'About', topRight: 'Education', signature: 'Yan' }} {...about} />
+      <About id="about" {...aboutYan} />
     </>
   );
 }

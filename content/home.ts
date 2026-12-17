@@ -120,3 +120,15 @@ export const spreads: Record<string, Spread> = {
     ],
   },
 };
+
+/** The About board on the home page: one photo, the bio and education. */
+export const aboutYan = {
+  name: 'Yan',
+  lede: 'Spaces shaped by daylight, honest materials and careful proportion.',
+  body: 'Yan is a designer based in the San Francisco Bay Area, working across residential and commercial projects, from kitchen and bath remodels and home additions to restaurants, shops and offices, and carrying each one from first sketch to the finished space.',
+  photo: ph.softLightGallery,
+  facts: [
+    { label: 'Master of Architecture', value: 'University of Pennsylvania' },
+    { label: 'Bachelor of Architecture', value: 'Tianjin University' },
+  ],
+};
