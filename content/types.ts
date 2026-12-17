@@ -160,7 +160,7 @@ export type Project = {
  *  palette. */
 export type Spread =
   /** Full-bleed photo, a giant wordmark and small prints laid on top. */
-  | { kind: 'cover'; photo: Photo; title: string; kicker: string; line: string; insets: Photo[] }
+  | { kind: 'cover'; photo: Photo; title: string; kicker: string; line: string; insets?: Photo[] }
   /** Lines of mixed-size type with a few small photos around them. */
   | { kind: 'statement'; lines: { text: string; style?: 'italic' | 'caps' | 'small' }[]; photos: Photo[] }
   /** A block of colour beside a full-height photo, a print over the seam. */

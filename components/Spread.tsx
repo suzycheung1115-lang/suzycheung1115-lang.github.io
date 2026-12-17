@@ -21,6 +21,23 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
 
   switch (s.kind) {
     case 'cover':
+      // One photo only: shown whole at its own shape, never cropped.
+      if (!s.insets?.length) {
+        body = (
+          <div className={styles.coverWhole}>
+            <div className={`theme-photo ${styles.coverWholePhoto}`}>
+              <Photo photo={s.photo} eager className={styles.coverWholeImg} />
+              <div className={styles.coverShade} aria-hidden="true" />
+              <span className={`t-label ${styles.coverKicker}`}>{s.kicker}</span>
+              <div className={styles.coverFoot}>
+                <h1 className={styles.coverTitle}>{s.title}</h1>
+              </div>
+            </div>
+            <p className={`${styles.coverLine} ${styles.coverWholeLine}`}>{s.line}</p>
+          </div>
+        );
+        break;
+      }
       body = (
         <div className={styles.coverGrid}>
           <div className={`theme-photo ${styles.cover}`}>
@@ -41,22 +58,33 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
       );
       break;
 
-    case 'statement':
+    case 'statement': {
+      // First photo large beside the text; the rest in one strip below,
+      // all at one height. Every photo is shown whole.
+      const [feature, ...strip] = s.photos;
       body = (
         <div className={styles.statement}>
-          <p className={styles.statementText}>
-            {s.lines.map((l) => (
-              <span key={l.text} className={styles[l.style ?? 'plain']}>
-                {l.text}{' '}
-              </span>
-            ))}
-          </p>
-          {s.photos.map((p, i) => (
-            <Photo key={p.src} photo={p} className={`${styles.statementPhoto} ${styles[`sp${i}`]}`} />
-          ))}
+          <div className={styles.statementTop}>
+            <p className={styles.statementText}>
+              {s.lines.map((l) => (
+                <span key={l.text} className={styles[l.style ?? 'plain']}>
+                  {l.text}{' '}
+                </span>
+              ))}
+            </p>
+            {feature && <Photo photo={feature} className={styles.statementPhoto} />}
+          </div>
+          {strip.length > 0 && (
+            <div className={styles.statementStrip}>
+              {strip.map((p) => (
+                <Photo key={p.src} photo={p} className={styles.statementPhoto} />
+              ))}
+            </div>
+          )}
         </div>
       );
       break;
+    }
 
     case 'split': {
       body = (

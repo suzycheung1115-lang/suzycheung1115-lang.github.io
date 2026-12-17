@@ -757,16 +757,15 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Storefront', signature: 'Soft Glow' }, label: '01 — Storefront', caption: 'Green-painted brick, a black steel awning and the name in gold, with a planter of flowers under the window.', layout: 'right', photos: [ph.softGlowStorefront] },
-        { type: 'behind', marks: { topLeft: 'Interior Design', topRight: 'Reception', signature: 'Soft Glow' }, photo: ph.softGlowReception, kicker: 'Reception', text: 'A white marble waterfall desk, oak shelves and a travertine drum table, under a crystal ring chandelier and black track lights.' },
-        {
+        { type: 'behind', marks: { topLeft: 'Interior Design', topRight: 'Reception', signature: 'Soft Glow' }, photo: ph.softGlowReception, kicker: 'Reception', text: 'A white marble waterfall desk, oak shelves and a travertine drum table, under a crystal ring chandelier and black track lights.' },        {
           type: 'rooms',
-          marks: { topLeft: 'Interior Design', topRight: 'Reception & lounge', signature: 'Soft Glow' },
+          marks: { topLeft: 'Interior Design', topRight: 'Reception & display', signature: 'Soft Glow' },
           rooms: [
             { label: '02 — Reception', caption: 'The marble desk catching afternoon light, with orchids behind the counter.', photos: [ph.softGlowReception2] },
-            { label: '03 — Lounge', caption: 'A curved bouclé sofa with an ember cushion, by the window onto the street.', photos: [ph.softGlowLounge, ph.softGlowLoungeSun] },
-            { label: '04 — Display Wall', caption: 'Lit floating shelves for prints, books and the skincare line.', photos: [ph.softGlowShelves] },
+            { label: '03 — Display Wall', caption: 'Lit floating shelves for prints, books and the skincare line.', photos: [ph.softGlowShelves] },
           ],
         },
+        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Lounge', signature: 'Soft Glow' }, label: '04 — Lounge', caption: 'A curved bouclé sofa with an ember cushion, by the window onto the street.', layout: 'left', photos: [ph.softGlowLounge, ph.softGlowLoungeSun] },
         {
           type: 'palette',
           style: 'tags', variant: 'grid',

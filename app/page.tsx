@@ -13,7 +13,6 @@ export default function Home() {
       <Spread spread={s.warmShadow} />
       <WorksGrid projects={projects} year="2026" />
       <Spread spread={s.stoneAndWater} />
-      <Spread spread={s.cocoaLounge} />
       <Spread spread={s.quietWalnut} />
       <Spread spread={s.gardenLight} />
       <Spread spread={s.materials} />
