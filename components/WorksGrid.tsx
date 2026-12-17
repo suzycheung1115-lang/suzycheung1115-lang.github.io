@@ -7,23 +7,49 @@ import styles from './WorksGrid.module.css';
 
 type Props = { projects: Project[]; year?: string };
 
-/** Selected Works: a large card for the first project, thumbnails for the rest. */
+/** Selected Works, residential then commercial, each group on its own rows.
+ *  Residential: a large card for the first project, thumbnails beside it.
+ *  Commercial: large cards for the first two, the rest in a row below. */
 export default function WorksGrid({ projects, year }: Props) {
-  const [featured, ...rest] = projects;
   const kinds = new Set(projects.map((p) => p.category.toLowerCase()));
   const count = numberWord(projects.length);
+  const residential = projects.filter((p) => p.category !== 'Commercial');
+  const commercial = projects.filter((p) => p.category === 'Commercial');
+  const [featured, ...rest] = residential;
+  const [c1, c2, ...cRest] = commercial;
 
   return (
     <Board id="work" marks={{ topLeft: 'Selected Works', topRight: year, signature: 'Yan' }}>
       <BoardIntro heading="Selected Works" intro={`${count} projects, ${[...kinds].join(' and ')}`} />
-      <div className={styles.split}>
-        {featured && <FeaturedCard project={featured} />}
-        <div className={styles.thumbs}>
-          {rest.map((p) => (
-            <Thumb key={p.slug} project={p} />
-          ))}
-        </div>
-      </div>
+      {residential.length > 0 && (
+        <section className={styles.group}>
+          <h3 className={`t-label ${styles.groupLabel}`}>Residential</h3>
+          <div className={styles.split}>
+            {featured && <FeaturedCard project={featured} />}
+            <div className={styles.thumbs}>
+              {rest.map((p) => (
+                <Thumb key={p.slug} project={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {commercial.length > 0 && (
+        <section className={styles.group}>
+          <h3 className={`t-label ${styles.groupLabel}`}>Commercial</h3>
+          <div className={styles.pair}>
+            {c1 && <FeaturedCard project={c1} />}
+            {c2 && <FeaturedCard project={c2} />}
+          </div>
+          {cRest.length > 0 && (
+            <div className={styles.row}>
+              {cRest.map((p) => (
+                <Thumb key={p.slug} project={p} wide />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </Board>
   );
 }
@@ -50,11 +76,11 @@ function FeaturedCard({ project }: { project: Project }) {
   );
 }
 
-function Thumb({ project }: { project: Project }) {
+function Thumb({ project, wide }: { project: Project; wide?: boolean }) {
   const href = projectHref(project);
   const figure = (
     <figure className={styles.thumb}>
-      <Photo photo={project.cover} className={styles.square} />
+      <Photo photo={project.cover} className={wide ? styles.landscape : styles.square} />
       <figcaption>
         <span className="t-label">{project.name}</span>
         <span className={`t-note ${styles.sub}`}>

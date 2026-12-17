@@ -1,3 +1,10 @@
+.group + .group { margin-top: 88px; }
+.groupLabel { display: block; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); letter-spacing: 0.3em; font-weight: 400; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.pair .card { height: 520px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+.landscape { aspect-ratio: 4 / 3; height: auto; }
+
 .split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -54,4 +61,8 @@
   .card { height: 440px; }
   .cardMeta { right: 24px; bottom: 48px; }
   .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair .card { height: 440px; }
+  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .group + .group { margin-top: 56px; }
 }
