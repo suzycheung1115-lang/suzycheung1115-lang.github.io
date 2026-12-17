@@ -7,10 +7,14 @@
 
 .split {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
+/* The large card takes the thumbnails' height, so both sides end level. */
+.split .card { height: auto; min-height: 360px; }
+.split .card img { position: absolute; inset: 0; }
+.split .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 .card {
   position: relative;
@@ -58,6 +62,8 @@
 
 @media (max-width: 860px) {
   .split { grid-template-columns: minmax(0, 1fr); }
+  .split .card { height: 440px; }
+  .split .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { height: 440px; }
   .cardMeta { right: 24px; bottom: 48px; }
   .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

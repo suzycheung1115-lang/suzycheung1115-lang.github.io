@@ -80,11 +80,13 @@
   text-align: center;
   white-space: nowrap;
 }
-.backdropRow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: 28px; align-items: start; padding: 28px 28px 40px; }
-.backdropFoot { display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 0 12px; }
+.backdropRow { display: flex; gap: 28px; align-items: flex-start; padding: 28px 28px 40px; }
+.backdropFoot { flex: 0 0 30%; display: flex; flex-direction: column; gap: 16px; padding: 12px 24px 0 12px; }
 .backdropText { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(20px, 2vw, 28px); line-height: 1.3; color: var(--on-surface); }
-.backdropRow .backdropPhoto:nth-of-type(1) { height: clamp(240px, 26vw, 360px); }
-.backdropRow .backdropPhoto:nth-of-type(2) { height: clamp(180px, 18vw, 250px); }
+/* Both photos share one height and keep their own shape: never cropped. */
+/* Each box grows by its photo's width÷height, so all photos stand at one height, whole. */
+.backdropPhotoBox { flex-basis: 0; min-width: 0; }
+.backdropRow .backdropPhoto.backdropPhoto { display: block; width: 100%; height: auto; }
 
 /* ---- Vertical name ---- */
 .vertical { position: relative; display: grid; grid-template-columns: 120px minmax(0, 6fr) minmax(0, 4fr); gap: 40px; align-items: stretch; min-height: 680px; }
@@ -148,10 +150,8 @@
   .backdropMeta { left: 20px; top: 24px; }
   .backdropName { top: 14%; font-size: 15vw; white-space: normal; }
   .backdrop { height: 64vh; }
-  .backdropRow { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; padding: 16px 12px 32px; }
-  .backdropFoot { grid-column: 1 / -1; padding: 8px 8px 4px; }
-  .backdropRow .backdropPhoto:nth-of-type(1) { height: 240px; }
-  .backdropRow .backdropPhoto:nth-of-type(2) { height: 160px; }
+  .backdropRow { flex-wrap: wrap; gap: 12px; padding: 16px 12px 32px; }
+  .backdropFoot { flex: 1 0 100%; min-width: 0; padding: 8px 8px 4px; }
   .vertical { grid-template-columns: minmax(0, 1fr); gap: 20px; min-height: 0; }
   .verticalName { writing-mode: horizontal-tb; transform: none; font-size: 15vw; white-space: normal; }
   .vertical .vMain { height: 60vh; min-height: 0; }

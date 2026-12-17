@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Spread as SpreadData } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
+import { imageRatio } from './imageRatio';
 import styles from './Spread.module.css';
 
 /** Link to the project, in the text colour of the theme around it. */
@@ -123,7 +124,9 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
               <More href={s.href} />
             </div>
             {s.insets.map((p) => (
-              <Photo key={p.src} photo={p} className={styles.backdropPhoto} />
+              <div key={p.src} className={styles.backdropPhotoBox} style={{ flexGrow: imageRatio(p.src) }}>
+                <Photo photo={p} className={styles.backdropPhoto} />
+              </div>
             ))}
           </div>
         </>
