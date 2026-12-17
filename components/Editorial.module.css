@@ -20,47 +20,37 @@
 /* ============================================ 1. StudioIntro ==== */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   grid-template-areas:
     'index index'
-    'field field'
-    'copy .'
+    'copy field'
     'foot foot';
+  column-gap: 56px;
   padding: 80px 40px 72px;
 }
 .introIndex {
   grid-area: index;
   display: flex; flex-wrap: wrap; gap: 8px 32px;
-  margin: 0 0 16px; padding: 0 0 12px; list-style: none;
+  margin: 0 0 40px; padding: 0 0 12px; list-style: none;
   border-bottom: 1px solid var(--rule);
 }
 .introIndex li:first-child { margin-right: auto; }
-.introField {
-  grid-area: field;
-  position: relative;
-  height: clamp(300px, 30vw, 400px);
-  background: color-mix(in srgb, var(--on-surface) 6%, var(--surface));
-}
-.introPhotos {
-  position: absolute; top: 0; right: 0;
-  display: flex; gap: 12px;
-  height: 78%;
-}
-.introPhoto { width: auto; aspect-ratio: 4 / 5; height: 100%; }
-.introPhotos > :first-child { margin-top: 12%; height: 88%; }
+/* Photos at their own shape, side by side, the second set lower. */
+.introField { grid-area: field; }
+.introPhotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.introPhotos .introPhoto.introPhoto { display: block; width: 100%; height: auto; }
+.introPhotos > :nth-child(2) { margin-top: 72px; }
 .introCopy {
   grid-area: copy;
-  display: flex; flex-direction: column; gap: 14px;
-  max-width: 460px;
-  padding-top: 36px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;
+  max-width: 420px;
+  padding-bottom: 4px;
 }
 .introNote {
-  position: absolute; left: 28px; bottom: 24px;
-  max-width: 44%;
-  margin: 0;
+  margin: 0 0 12px;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(24px, 2.4vw, 34px);
+  font-size: clamp(26px, 2.6vw, 38px);
   line-height: 1.2;
   color: var(--on-surface);
 }
@@ -371,14 +361,16 @@
   .intro {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'index' 'field' 'copy' 'foot';
+    column-gap: 0;
     padding: 64px 20px 24px;
   }
   .introIndex { gap: 6px 18px; }
   .introIndex li:first-child { flex-basis: 100%; }
-  .introField { height: auto; padding-bottom: 18px; }
-  .introPhotos { position: static; justify-content: flex-end; height: 56vw; gap: 8px; }
-  .introNote { position: static; max-width: none; padding: 16px 16px 0; font-size: 24px; }
-  .introCopy { padding-top: 24px; }
+  .introIndex { margin-bottom: 24px; }
+  .introPhotos { gap: 10px; }
+  .introPhotos > :nth-child(2) { margin-top: 32px; }
+  .introNote { font-size: 26px; margin-bottom: 4px; }
+  .introCopy { padding-top: 28px; max-width: none; }
   .introFoot { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 40px; }
   .introName { white-space: normal; font-size: var(--phone) !important; }
   .introMeta { text-align: left; padding: 0; }

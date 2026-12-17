@@ -91,7 +91,6 @@ export function StudioIntro({ marks, tone = 'paper', name, text, photos, meta, i
           </ul>
         )}
         <div className={styles.introField}>
-          {note && <p className={styles.introNote}>{note}</p>}
           <div className={styles.introPhotos}>
             {photos.slice(0, 2).map((p) => (
               <Photo key={p.src} photo={p} className={styles.introPhoto} />
@@ -99,6 +98,7 @@ export function StudioIntro({ marks, tone = 'paper', name, text, photos, meta, i
           </div>
         </div>
         <div className={styles.introCopy}>
+          {note && <p className={styles.introNote}>{note}</p>}
           {paras(text).map((t) => (
             <p key={t} className="t-body">
               {t}
