@@ -34,10 +34,12 @@
 .caps { display: block; margin-top: 28px; font-size: 0.5em; letter-spacing: 0.3em; text-transform: uppercase; }
 .small { display: block; max-width: 500px; margin: 28px auto 0; font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--on-surface-soft); }
 .statementPhoto { position: absolute; }
-.statement .sp0 { left: -72px; top: -56px; width: 210px; height: 270px; }
-.statement .sp1 { right: -72px; top: 40px; width: 220px; height: 165px; }
-.statement .sp2 { left: 6%; bottom: -40px; width: 220px; height: 160px; }
-.statement .sp3 { right: 4%; bottom: -60px; width: 220px; height: 280px; }
+/* Each photo keeps its own shape: width only, height follows the photo. */
+.statement .statementPhoto.statementPhoto { height: auto; }
+.statement .sp0 { left: -72px; top: -56px; width: 210px; }
+.statement .sp1 { right: -72px; top: 40px; width: 240px; }
+.statement .sp2 { left: 4%; bottom: -40px; width: 250px; }
+.statement .sp3 { right: 2%; bottom: -60px; width: 270px; }
 
 /* ---- Split: colour panel holding a small photo, beside a big photo ---- */
 .split { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: min(780px, 90vh); }
@@ -132,7 +134,7 @@
   .coverLine { flex: 1 0 100%; max-width: none; padding: 4px 4px 0; text-align: left; font-size: 19px; }
   .statement { min-height: 0; }
   .statementText { padding: 24px 0; }
-  .statement .statementPhoto { position: static; display: inline-block; width: 48%; height: 160px; margin: 4px 1%; }
+  .statement .statementPhoto.statementPhoto { position: static; display: inline-block; vertical-align: top; width: 48%; height: auto; margin: 4px 1%; }
   .split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .splitFlip .panel { order: 0; }
   .panel { padding: 40px 20px; min-height: 380px; }

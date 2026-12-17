@@ -43,7 +43,7 @@ export const spreads: Record<string, Spread> = {
       { text: 'From first sketch to the finished room', style: 'caps' },
       { text: 'Kitchen and bath remodels, new additions, restaurants, shops and offices, each carried through drawings and permits to the last detail.', style: 'small' },
     ],
-    photos: [ph.sageSkyPendant, ph.softGlowHero, ph.cocoaLoungeHero, ph.softLightPrimaryBath],
+    photos: [ph.sageSkyShower, ph.sageSkyPrimaryBath, ph.sageSkyHero, ph.sageSkyEnsuiteBath],
   },
   sunnySide: {
     kind: 'split',
