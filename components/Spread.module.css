@@ -30,7 +30,7 @@
 .coverWhole { display: flex; flex-direction: column; }
 .coverWholePhoto { position: relative; }
 .coverWholeImg.coverWholeImg { display: block; width: 100%; height: auto; }
-.coverWholeLine.coverWholeLine { align-self: flex-end; max-width: 420px; padding: 24px 36px 8px; }
+.coverWholeLine.coverWholeLine { align-self: flex-end; max-width: none; white-space: nowrap; padding: 24px 36px 8px; }
 
 /* ---- Statement: mixed-size type with small photos ---- */
 .statement { display: flex; flex-direction: column; gap: 72px; }
@@ -133,7 +133,7 @@
   .coverSide .coverSidePhoto:nth-child(1) { flex: 3 1 0; width: auto; height: 220px; }
   .coverSide .coverSidePhoto:nth-child(2) { flex: 2 1 0; width: auto; height: 150px; }
   .coverTitle { font-size: 27vw; }
-  .coverWholeLine.coverWholeLine { align-self: stretch; padding: 16px 16px 4px; }
+  .coverWholeLine.coverWholeLine { align-self: stretch; white-space: normal; padding: 16px 16px 4px; }
   .coverFoot { left: 16px; right: 16px; }
   .coverSide { flex-wrap: wrap; }
   .coverLine { flex: 1 0 100%; max-width: none; padding: 4px 4px 0; text-align: left; font-size: 19px; }
