@@ -214,6 +214,17 @@
 .gRow { display: flex; gap: 24px; align-items: flex-start; }
 .gBox { flex-basis: 0; min-width: 0; }
 .gallery .gPhoto.gPhoto { display: block; width: 100%; height: auto; }
+/* Staggered: two large photos on alternate sides, the small ones beside
+   them, dropped to the large one's foot in the first row and hung from its
+   top line in the second. Every photo whole. */
+.stagger { display: flex; flex-direction: column; gap: 32px; }
+.sRow { display: flex; justify-content: space-between; gap: 32px; }
+.sRowLow { align-items: flex-end; }
+.sRowHigh { align-items: flex-start; }
+.stagger .gPhoto.gPhoto { display: block; width: 100%; height: auto; }
+.stagger .sBig.sBig { width: 58%; flex: none; }
+.sSmalls { display: flex; gap: 20px; flex: none; }
+.sColumn { flex-direction: column; }
 
 /* ============================================ 6. TitleBehind ==== */
 .behind { padding: 84px 40px 56px; }
@@ -365,6 +376,9 @@
   .split { gap: 28px; }
   .splitHead, .splitFlip .splitHead { flex-direction: column; align-items: flex-start; text-align: left; gap: 20px; }
   .gallery { gap: 12px; }
+  .stagger { gap: 12px; }
+  .sRow, .sRowHigh { flex-direction: column; gap: 12px; }
+  .stagger .sBig.sBig, .sSmalls { width: 100% !important; gap: 12px; }
   .gRow { gap: 12px; }
 
   .behind { padding: 64px 20px 56px; font-size: var(--phone) !important; }

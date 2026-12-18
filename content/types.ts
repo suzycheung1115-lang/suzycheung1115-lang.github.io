@@ -113,7 +113,7 @@ export type Section =
   /** A wide photo band, a two-line headline and a ruled details table. */
   | (EditorialBase & { type: 'band'; photo: Photo; headline: string[]; facts?: Fact[]; text?: string; kicker?: string; index?: string[] })
   /** A tall photo beside a two-line title, a small photo and a caption, then the extra photos (`thumbs`) set apart below at varied sizes. */
-  | (EditorialBase & { type: 'split'; photo: Photo; thumbs?: Photo[]; title: string[]; inset?: Photo; text: string; kicker?: string; flip?: boolean })
+  | (EditorialBase & { type: 'split'; photo: Photo; thumbs?: Photo[]; title: string[]; inset?: Photo; text: string; kicker?: string; flip?: boolean; big?: Photo[] })
   /** A giant word behind a centred photo, with text and a list either side. */
   | (EditorialBase & { type: 'behind'; word?: string; photo: Photo; text: string; list?: string[]; kicker?: string; listLabel?: string })
   /** A small photo and facts, a statement with a list, and a colour block holding a photo. */

@@ -322,14 +322,21 @@ export type SplitThumbsProps = Base & {
   kicker?: string;
   /** Put the tall photo on the right (the photos below mirror it). */
   flip?: boolean;
+  /** Two photos (from inset or thumbs) to show large on the second board,
+   *  staggered on alternate sides, with the others small beside them. */
+  big?: PhotoData[];
 };
 
 /** Two letter boards. The first: the two-line serif title and a short
  *  caption over the main photo, whole and full width. The second: the small
  *  photo and the extra photos, in rows of whole photos, each row at one
  *  height (Suzy, December 2026: no cropped panoramas, no crowded boards). */
-export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, inset, text, kicker, flip }: SplitThumbsProps) {
+export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, inset, text, kicker, flip, big = [] }: SplitThumbsProps) {
   const rest = [...(inset ? [inset] : []), ...thumbs].slice(0, 6);
+  const bigSrc = new Set(big.map((b) => b.src));
+  const large = rest.filter((p) => bigSrc.has(p.src));
+  const small = rest.filter((p) => !bigSrc.has(p.src));
+  const staggered = large.length === 2;
   return (
     <>
       <Board marks={marks} tone={tone}>
@@ -352,6 +359,26 @@ export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, 
       </Board>
       {rest.length > 0 && (
         <Board marks={{ topLeft: marks?.topLeft, topRight: marks?.topRight, signature: marks?.signature }} tone={tone}>
+          {staggered ? (
+            <div className={styles.stagger}>
+              <div className={`${styles.sRow} ${styles.sRowLow}`}>
+                <Photo photo={large[0]} className={`${styles.gPhoto} ${styles.sBig}`} />
+                <div className={styles.sSmalls} style={{ width: '30%' }}>
+                  {small.slice(0, 1).map((t) => (
+                    <Photo key={t.src} photo={t} className={styles.gPhoto} />
+                  ))}
+                </div>
+              </div>
+              <div className={`${styles.sRow} ${styles.sRowHigh}`}>
+                <div className={`${styles.sSmalls} ${styles.sColumn}`} style={{ width: '28%' }}>
+                  {small.slice(1).map((t) => (
+                    <Photo key={t.src} photo={t} className={styles.gPhoto} />
+                  ))}
+                </div>
+                <Photo photo={large[1]} className={`${styles.gPhoto} ${styles.sBig}`} />
+              </div>
+            </div>
+          ) : (
           <div className={styles.gallery}>
             {rowsOf(rest).map((row) => (
               <div key={row[0].src} className={styles.gRow}>
@@ -363,6 +390,7 @@ export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, 
               </div>
             ))}
           </div>
+          )}
         </Board>
       )}
     </>
