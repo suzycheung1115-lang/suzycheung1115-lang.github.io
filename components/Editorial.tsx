@@ -324,49 +324,48 @@ export type SplitThumbsProps = Base & {
   flip?: boolean;
 };
 
-/** Half and half: a tall photo, and a two-line serif title, one small photo
- *  and a short caption. The extra photos follow below as a loose,
- *  asymmetric gallery on a 12-column grid: a tall one, a small one dropped
- *  to the tall one's foot, a wide one on the top line, and so on. Nothing
- *  sits on another photo, nothing has a border, nothing is tilted (Suzy,
- *  December 2026). */
+/** Two letter boards. The first: the two-line serif title and a short
+ *  caption over the main photo, whole and full width. The second: the small
+ *  photo and the extra photos, in rows of whole photos, each row at one
+ *  height (Suzy, December 2026: no cropped panoramas, no crowded boards). */
 export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, inset, text, kicker, flip }: SplitThumbsProps) {
+  const rest = [...(inset ? [inset] : []), ...thumbs].slice(0, 6);
   return (
-    <Board variant="flush" tone={tone}>
-      <div className={`${styles.split} ${flip ? styles.splitFlip : ''}`}>
-        <div className={styles.splitMain}>
+    <>
+      <Board marks={marks} tone={tone}>
+        <div className={`${styles.split} ${flip ? styles.splitFlip : ''}`}>
+          <div className={styles.splitHead}>
+            <h2 className={`${styles.splitTitle} ${display(tone)}`}>
+              {title.map((l, i) => (
+                <span key={l} className={i % 2 ? styles.italic : undefined}>
+                  {l}
+                </span>
+              ))}
+            </h2>
+            <div className={styles.splitNote}>
+              {kicker && <span className={`t-label ${styles.splitKicker}`}>{kicker}</span>}
+              <p className={`t-body ${styles.splitCaption}`}>{text}</p>
+            </div>
+          </div>
           <Photo photo={photo} className={styles.splitPhoto} />
         </div>
-        <div className={styles.splitText}>
-          <Corners marks={marks} />
-          <h2 className={`${styles.splitTitle} ${display(tone)}`}>
-            {title.map((l, i) => (
-              <span key={l} className={i % 2 ? styles.italic : undefined}>
-                {l}
-              </span>
+      </Board>
+      {rest.length > 0 && (
+        <Board marks={{ topLeft: marks?.topLeft, topRight: marks?.topRight, signature: marks?.signature }} tone={tone}>
+          <div className={styles.gallery}>
+            {rowsOf(rest).map((row) => (
+              <div key={row[0].src} className={styles.gRow}>
+                {row.map((t) => (
+                  <div key={t.src} className={styles.gBox} style={{ flexGrow: imageRatio(t.src) }}>
+                    <Photo photo={t} className={styles.gPhoto} />
+                  </div>
+                ))}
+              </div>
             ))}
-          </h2>
-          <div className={styles.splitInsetRow}>
-            {kicker && <span className={`t-label ${styles.upright}`}>{kicker}</span>}
-            {inset && <Photo photo={inset} className={styles.splitInset} />}
           </div>
-          <p className={`t-body ${styles.splitCaption}`}>{text}</p>
-        </div>
-      </div>
-      {thumbs.length > 0 && (
-        <div className={styles.gallery}>
-          {rowsOf(thumbs.slice(0, 5)).map((row) => (
-            <div key={row[0].src} className={styles.gRow}>
-              {row.map((t) => (
-                <div key={t.src} className={styles.gBox} style={{ flexGrow: imageRatio(t.src) }}>
-                  <Photo photo={t} className={styles.gPhoto} />
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
+        </Board>
       )}
-    </Board>
+    </>
   );
 }
 

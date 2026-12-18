@@ -193,21 +193,9 @@
 .bandText { margin-top: 24px; }
 
 /* ============================================ 5. SplitThumbs ==== */
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: min(860px, 92vh);
-}
-.splitFlip .splitMain { order: 2; }
-.splitMain { position: relative; min-height: 520px; }
-.splitPhoto { position: absolute; inset: 0; width: 100%; height: 100%; }
-.splitText {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center;
-  gap: 48px;
-  padding: 88px 48px 80px;
-  text-align: center;
-}
+.split { display: flex; flex-direction: column; gap: 40px; }
+.splitHead { display: flex; align-items: flex-end; justify-content: space-between; gap: 56px; }
+.splitFlip .splitHead { flex-direction: row-reverse; text-align: right; }
 .splitTitle {
   margin: 0;
   display: flex; flex-direction: column;
@@ -216,13 +204,12 @@
   font-size: clamp(40px, 4.4vw, 66px);
   line-height: 1.02;
 }
-.splitInsetRow { display: flex; align-items: flex-end; gap: 14px; margin-top: auto; }
-.upright { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.3em; color: var(--on-surface-mute); }
-.splitInset { width: clamp(160px, 15vw, 220px); aspect-ratio: 4 / 5; }
-.splitCaption { max-width: 300px; }
+.splitNote { display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
+.splitKicker { letter-spacing: 0.3em; color: var(--on-surface-mute); }
+.splitCaption { margin: 0; }
+.split .splitPhoto.splitPhoto { display: block; width: 100%; height: auto; }
 
-/* The extra photos, below the split: rows of whole photos, each row at one height. */
-.gallery { display: flex; flex-direction: column; gap: 24px; padding: 104px 40px 112px; }
+.gallery { display: flex; flex-direction: column; gap: 24px; }
 /* One height per row: each box grows by its photo's width÷height. */
 .gRow { display: flex; gap: 24px; align-items: flex-start; }
 .gBox { flex-basis: 0; min-width: 0; }
@@ -375,11 +362,9 @@
   .bandIndex li:first-child { flex-basis: 100%; }
   .bandBody { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 28px 20px 0; }
 
-  .split { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .splitFlip .splitMain { order: 0; }
-  .splitMain { min-height: 0; height: 118vw; }
-  .splitText { padding: 64px 20px 64px; gap: 28px; }
-  .gallery { gap: 12px; padding: 8px 20px 64px; }
+  .split { gap: 28px; }
+  .splitHead, .splitFlip .splitHead { flex-direction: column; align-items: flex-start; text-align: left; gap: 20px; }
+  .gallery { gap: 12px; }
   .gRow { gap: 12px; }
 
   .behind { padding: 64px 20px 56px; font-size: var(--phone) !important; }
