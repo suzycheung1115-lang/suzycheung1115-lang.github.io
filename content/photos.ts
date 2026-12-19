@@ -57,6 +57,11 @@ export const photos = {
   sageSkyTub: p('/img/sage-and-sky/tub.jpg', 'Tub, towel and walnut stool', 'e901444a7ac34d20eef73907d00e5c4b'),
   sageSkyGuestBath: { src: '/img/sage-and-sky/guest-bath.jpg', alt: 'Sage and Sky — guest bath with a navy glazed-tile shower and walnut vanity' },
   sageSkyEnsuiteBath: { src: '/img/sage-and-sky/ensuite-bath.jpg', alt: 'Sage and Sky — white bath with a patterned tile column, tub and double vanity' },
+  stoneAndWaterTravertineBath: { src: '/img/stone-and-water/travertine-bath.jpg', alt: 'Stone & Water — travertine bath with a fluted stone wall, oval tub and oak vanity' },
+  stoneAndWaterTravertineBath2: { src: '/img/stone-and-water/travertine-bath-2.jpg', alt: 'Stone & Water — travertine tub and walk-in shower beside a tall window' },
+  gardenLightPrimaryBath: { src: '/img/garden-light/primary-bath.jpg', alt: 'Garden Light — primary bath with a freestanding tub and fluted oak double vanity' },
+  gardenLightHallBath: { src: '/img/garden-light/hall-bath.jpg', alt: 'Garden Light — bath under a skylight with a herringbone oak vanity' },
+  gardenLightGuestBath: { src: '/img/garden-light/guest-bath.jpg', alt: 'Garden Light — guest bath with a framed glass shower and oak niche shelves' },
 
   // Material samples
   plaster: p('/img/materials/plaster.jpg', 'Lime plaster sample', '39b02fbd3f1040032ddd389bfbd1be5e'),
