@@ -176,10 +176,10 @@
   },
   {
     "project": "cocoa-lounge",
-    "face": "/img/cocoa-lounge/materials/coffered.jpg",
+    "face": "#442E1D",
     "back": "/img/cocoa-lounge/hero.jpg",
-    "note": "Coffered ceiling",
-    "tone": "#CC9D72"
+    "note": "Cocoa",
+    "tone": "#442E1D"
   },
   {
     "project": "quiet-drape",
