@@ -63,7 +63,7 @@ export const spreads: Record<string, Spread> = {
     meta: 'Santa Clara · Office',
     text: 'An office organized around a dark timber core, with backlit shelving and a black stone island.',
     photo: ph.warmShadowWorkArea,
-    insets: [ph.warmShadowMaterialLibrary, ph.warmShadowConsultation],
+    insets: [ph.warmShadowMaterialLibrary, ph.warmShadow],
   },
   stoneAndWater: {
     kind: 'vertical',
