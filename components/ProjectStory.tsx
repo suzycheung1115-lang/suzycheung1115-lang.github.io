@@ -11,12 +11,43 @@ export function Overview({
   lede,
   body,
   facts,
+  plan,
 }: {
   marks: BoardMarks;
   lede: string;
   body: string[];
   facts: { label: string; value: string }[];
+  /** The floor plan, set whole beside the facts and text. */
+  plan?: PhotoData;
 }) {
+  if (plan) {
+    return (
+      <Board marks={marks}>
+        <div className={styles.overviewPlan}>
+          <div className={styles.overviewText}>
+            <div className={styles.copy}>
+              <p className={styles.lede}>{lede}</p>
+              {body.map((b) => (
+                <p key={b} className="t-body">{b}</p>
+              ))}
+            </div>
+            <dl className={styles.facts}>
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="t-label">{f.label}</dt>
+                  <dd className="t-note">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className={styles.plan}>
+            <Photo photo={plan} className={styles.natural} />
+            <figcaption className="t-label">Floor plan</figcaption>
+          </figure>
+        </div>
+      </Board>
+    );
+  }
   return (
     <Board marks={marks}>
       <div className={styles.overview}>

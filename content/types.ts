@@ -88,7 +88,7 @@ export type Section =
   | { type: 'materials'; marks: BoardMarks; heading: string; intro: string; items: Material[]; style?: 'list' | 'collage'; concept?: Photo; flip?: boolean }
   | { type: 'details'; marks: BoardMarks; heading: string; intro: string; feature: Photo; items: Detail[] }
   /** Opening board: a short lede, the description and the project facts. */
-  | { type: 'overview'; marks: BoardMarks; lede: string; body: string[]; facts: { label: string; value: string }[] }
+  | { type: 'overview'; marks: BoardMarks; lede: string; body: string[]; facts: { label: string; value: string }[]; plan?: Photo }
   /** One room: a numbered label, a caption and one or two photos at their
    *  own proportions. 'left'/'right' is the side the main photo sits on;
    *  'wide' runs it across the whole board with the text below;
