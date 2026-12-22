@@ -93,33 +93,20 @@ export const spreads: Record<string, Spread> = {
     inset: ph.gardenLightPrimaryBedroom2,
     side: 'left',
   },
-  smartPrefab: {
-    kind: 'backdrop',
-    href: '/works/smart-prefab/',
-    name: 'Smart Prefab',
-    meta: 'Design Study · Prefab Housing',
-    text: 'Prefabricated black timber cabins for an artists’ community rebuilding after a hurricane.',
-    photo: ph.smartPrefabMistyValley,
-    insets: [ph.smartPrefabDuneCabin, ph.smartPrefabForestCabins],
-  },
-  pathways: {
-    kind: 'backdrop',
-    href: '/works/pathways-of-tranquility/',
-    name: 'Pathways of Tranquility',
-    meta: 'Design Study · Guangzhou',
-    text: 'Lingnan courtyards translated into roaming paths. First place, 2024 national design exhibition.',
-    photo: ph.pathwaysModel,
-    insets: [ph.pathwaysStreet],
-  },
+
+
   sharedResidence: {
-    kind: 'backdrop',
+    kind: 'split',
     href: '/works/shared-residence/',
     name: 'Shared Residence',
     meta: 'Design Study · Tianjin',
     text: 'Continuous corridors, red steel stairs and terraces that turn circulation into shared living space.',
+    theme: 'ink',
     photo: ph.sharedResidenceExterior,
-    insets: [ph.sharedResidenceStairHall],
+    inset: ph.sharedResidenceStairHall,
+    side: 'right',
   },
+
   boxedBeam: {
     kind: 'vertical',
     href: '/works/boxed-beam-extension/',

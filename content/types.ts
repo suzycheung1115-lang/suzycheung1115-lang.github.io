@@ -138,6 +138,8 @@ export type Project = {
   /** 'Design Studies' are concept designs, listed apart from built work. */
   category: 'Residential' | 'Commercial' | 'Design Studies';
   year: string;
+  /** false keeps the project off the works index (its page still exists). */
+  listed?: boolean;
   /** Square thumbnail and card image */
   cover: Photo;
   /** One sentence for listings */
@@ -149,8 +151,9 @@ export type Project = {
     hero: Photo;
     /** How the opening reads: 'over' sets a giant name inside the photo,
      *  'behind' prints it across the paper with the photo over its foot,
-     *  'split' stacks it beside a tall photo. */
-    cover?: 'over' | 'behind' | 'split' | 'tall';
+     *  'split' stacks it beside a tall photo, 'none' opens on the first section
+     *  (the Design Studies, whose portfolio sheets carry their own titles). */
+    cover?: 'over' | 'behind' | 'split' | 'tall' | 'none';
     /** Dark and bright tones for coloured boards. Taken from the palette
      *  section when left out. */
     tones?: { deep?: string; accent?: string };

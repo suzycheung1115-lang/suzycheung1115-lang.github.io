@@ -39,7 +39,9 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <div className={styles.page} style={toneVars(project) as CSSProperties}>
-      {page.cover ? (
+      {page.cover === 'none' ? (
+        <h1 className={styles.hiddenName}>{project.name}</h1>
+      ) : page.cover ? (
         <Cover
           name={project.name}
           photo={page.hero}

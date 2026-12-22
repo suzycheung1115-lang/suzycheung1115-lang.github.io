@@ -17,8 +17,6 @@ export default function Home() {
       <Spread spread={s.gardenLight} />
       <Spread spread={s.materials} />
       <WorksGrid projects={projects.filter((p) => p.category === 'Design Studies')} />
-      <Spread spread={s.smartPrefab} />
-      <Spread spread={s.pathways} />
       <Spread spread={s.sharedResidence} />
       <Spread spread={s.boxedBeam} />
       <About id="about" {...aboutYan} />

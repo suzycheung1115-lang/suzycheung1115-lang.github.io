@@ -12,7 +12,7 @@ type Props = { projects: Project[]; year?: string };
  *  Commercial: large cards for the first two, the rest in a row below. */
 export default function WorksGrid({ projects, year }: Props) {
   const built = projects.filter((p) => p.category !== 'Design Studies');
-  const studies = projects.filter((p) => p.category === 'Design Studies');
+  const studies = projects.filter((p) => p.category === 'Design Studies' && p.listed !== false);
   const kinds = new Set(built.map((p) => p.category.toLowerCase()));
   const count = numberWord(built.length);
   const residential = projects.filter((p) => p.category === 'Residential');

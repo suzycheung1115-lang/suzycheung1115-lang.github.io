@@ -1003,28 +1003,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'smart-prefab',
-    name: 'Smart Prefab',
-    city: '',
-    scope: 'Concept Design · Prefab Housing',
-    category: 'Design Studies',
-    year: '2025',
-    cover: ph.smartPrefabMistyValley,
-    summary: 'Prefabricated smart homes to rebuild an artists’ community after a hurricane, from wall panel to unit to village.',
-    page: {
-      hero: ph.smartPrefabMistyValley,
-      cover: 'split',
-      sections: [
-        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab03 },
-        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab04 },
-        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab05 },
-        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab06 },
-        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab08 },
-        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab09 },
-      ],
-    },
-  },
-  {
     slug: 'shared-residence',
     name: 'Shared Residence',
     city: 'Tianjin',
@@ -1035,17 +1013,41 @@ export const projects: Project[] = [
     summary: 'Student apartments where continuous corridors, stairs and terraces turn circulation into shared living space.',
     page: {
       hero: ph.sharedResidenceExterior,
-      cover: 'split',
+      cover: 'none',
       sections: [
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence10 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence11 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence12 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence13 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence14 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence15 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Shared Residence', signature: 'Yan' }, photo: ph.sharedResidence16 },
       ],
     },
+  },  {
+    slug: 'smart-prefab',
+    name: 'Smart Prefab',
+    city: '',
+    scope: 'Concept Design · Prefab Housing',
+    category: 'Design Studies',
+    year: '2025',
+    cover: ph.smartPrefabMistyValley,
+    summary: 'Prefabricated smart homes to rebuild an artists’ community after a hurricane, from wall panel to unit to village.',
+    page: {
+      hero: ph.smartPrefabMistyValley,
+      cover: 'none',
+      sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab03 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab04 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab05 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab06 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab07 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab08 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab09 },
+      ],
+    },
   },
+
   {
     slug: 'bamboo-hub',
     name: 'Bamboo Hub',
@@ -1057,7 +1059,7 @@ export const projects: Project[] = [
     summary: 'A bamboo hub for a seaside village’s seaweed trade, from shell farming to drying and packing. Merit Prize, 58th Central Glass International Architectural Design Competition.',
     page: {
       hero: ph.bambooHubHarbour,
-      cover: 'split',
+      cover: 'none',
       sections: [
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Bamboo Hub', signature: 'Yan' }, photo: ph.bambooHub17 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Bamboo Hub', signature: 'Yan' }, photo: ph.bambooHub18 },
@@ -1065,6 +1067,7 @@ export const projects: Project[] = [
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Bamboo Hub', signature: 'Yan' }, photo: ph.bambooHub20 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Bamboo Hub', signature: 'Yan' }, photo: ph.bambooHub21 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Bamboo Hub', signature: 'Yan' }, photo: ph.bambooHub22 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Bamboo Hub', signature: 'Yan' }, photo: ph.bambooHub23 },
       ],
     },
   },
@@ -1075,12 +1078,13 @@ export const projects: Project[] = [
     scope: 'Concept Design · Adaptive Reuse',
     category: 'Design Studies',
     year: '2023',
-    cover: ph.weatherCasted24,
+    cover: ph.weatherCastedSectionModel,
     summary: 'A concrete building in Happy Valley reworked through its weaknesses, with rain-collecting concrete umbrellas and open floors that bring weather and people inside.',
     page: {
-      hero: ph.weatherCasted24,
-      cover: 'split',
+      hero: ph.weatherCastedSectionModel,
+      cover: 'none',
       sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Weather-Casted MSB', signature: 'Yan' }, photo: ph.weatherCasted24 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Weather-Casted MSB', signature: 'Yan' }, photo: ph.weatherCasted25 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Weather-Casted MSB', signature: 'Yan' }, photo: ph.weatherCasted26 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Weather-Casted MSB', signature: 'Yan' }, photo: ph.weatherCasted27 },
@@ -1096,12 +1100,13 @@ export const projects: Project[] = [
     scope: 'Concept Design · Hotel',
     category: 'Design Studies',
     year: '2025',
-    cover: ph.brickscape32,
+    cover: ph.brickscapeBrickRoom,
     summary: 'A community hotel wrapped in custom-crafted brick, where the wall becomes a framework for light, air and life.',
     page: {
-      hero: ph.brickscape30,
-      cover: 'split',
+      hero: ph.brickscapeBrickRoom,
+      cover: 'none',
       sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Brickscape in Bloom', signature: 'Yan' }, photo: ph.brickscape30 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Brickscape in Bloom', signature: 'Yan' }, photo: ph.brickscape31 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Brickscape in Bloom', signature: 'Yan' }, photo: ph.brickscape32 },
       ],
@@ -1114,12 +1119,13 @@ export const projects: Project[] = [
     scope: 'Concept Design · Archive',
     category: 'Design Studies',
     year: '2024',
-    cover: ph.machinaMatrix33,
+    cover: ph.machinaMatrixModel,
     summary: 'An autonomous archive at 80 Maiden Lane, its vertical spaces shaped for the robots that store and move documents. Designed with Haoyang Zhang.',
     page: {
-      hero: ph.machinaMatrix33,
-      cover: 'split',
+      hero: ph.machinaMatrixModel,
+      cover: 'none',
       sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Machina Matrix', signature: 'Yan' }, photo: ph.machinaMatrix33 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Machina Matrix', signature: 'Yan' }, photo: ph.machinaMatrix34 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Machina Matrix', signature: 'Yan' }, photo: ph.machinaMatrix35 },
       ],
@@ -1136,7 +1142,7 @@ export const projects: Project[] = [
     summary: 'A transit-oriented block that steps up from four transport corners to apartments, a hotel and rooftop parks. Designed with Jia Yulin; Bronze Medal, 8th Bauhaus Award.',
     page: {
       hero: ph.slopeSkylineAerial,
-      cover: 'tall',
+      cover: 'none',
       sections: [
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Slope-Skyline TOD', signature: 'Yan' }, photo: ph.slopeSkyline36 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Slope-Skyline TOD', signature: 'Yan' }, photo: ph.slopeSkyline37 },
@@ -1150,11 +1156,11 @@ export const projects: Project[] = [
     scope: 'Concept Design · Campus',
     category: 'Design Studies',
     year: '2024',
-    cover: ph.pathways41,
+    cover: ph.pathwaysModel,
     summary: 'Traditional Lingnan courtyards translated into a campus of roaming paths, designed with Zhejia Li and Junxuan Li. First place, 2024 national design exhibition.',
     page: {
-      hero: ph.pathwaysStreet,
-      cover: 'split',
+      hero: ph.pathwaysModel,
+      cover: 'none',
       sections: [
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Pathways of Tranquility', signature: 'Yan' }, photo: ph.pathways38 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Pathways of Tranquility', signature: 'Yan' }, photo: ph.pathways39 },
@@ -1174,7 +1180,7 @@ export const projects: Project[] = [
     summary: 'Prefabricated folded-steel box beams that extend a residential facade with structure, depth and light. Designed with Sinchuen Cheng.',
     page: {
       hero: ph.boxedBeamModel,
-      cover: 'tall',
+      cover: 'none',
       sections: [
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Boxed Beam Extension', signature: 'Yan' }, photo: ph.boxedBeam42 },
         { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Boxed Beam Extension', signature: 'Yan' }, photo: ph.boxedBeam43 },
@@ -1188,13 +1194,15 @@ export const projects: Project[] = [
     city: '',
     scope: 'Models & Studies',
     category: 'Design Studies',
+    listed: false,
     year: '2021–2025',
     cover: ph.otherStudies45,
     summary: 'Models and studies from other projects: shells, nests, scaffolds and folded envelopes.',
     page: {
       hero: ph.otherStudies45,
-      cover: 'split',
+      cover: 'none',
       sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Other Studies', signature: 'Yan' }, photo: ph.otherStudies45 },
       ],
     },
   },

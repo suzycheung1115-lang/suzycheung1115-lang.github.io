@@ -17,3 +17,6 @@
 
 /* Carries the project's tones to every board; lays out like the main column */
 .page { display: contents; }
+
+/* Pages that open on a portfolio sheet: the name stays for screen readers */
+.hiddenName { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
