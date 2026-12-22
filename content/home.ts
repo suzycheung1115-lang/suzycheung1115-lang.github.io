@@ -8,7 +8,7 @@ export const about: { height: number; items: CollageItem[] } = {
       kind: 'panel',
       x: 112, y: 96, w: 420, h: 500,
       heading: 'Yan',
-      body: 'Yan is an architectural designer and design lead in the San Francisco Bay Area, with more than 40 residential and commercial projects across California: ground-up homes, additions and remodels, and tenant improvements for restaurants, shops, salons and showrooms. Each project runs from the first sketch and 3D studies through Revit permit and construction sets, city approval and site visits to the finished interior.',
+      body: 'Architectural designer in the San Francisco Bay Area. 3+ years on residential and commercial projects, leading the full process: SD, DD, CD and CA.',
     },
     { kind: 'photo', photo: ph.softLight, x: 600, y: 72, w: 400, h: 400 },
     {
@@ -123,7 +123,7 @@ export const spreads: Record<string, Spread> = {
 export const aboutYan = {
   name: 'Yan',
   lede: 'Spaces shaped by daylight, honest materials and careful proportion.',
-  body: 'Yan is an architectural designer and design lead in the San Francisco Bay Area, with more than 40 residential and commercial projects across California: ground-up homes, additions and remodels, and tenant improvements for restaurants, shops, salons and showrooms. Each project runs from the first sketch and 3D studies through Revit permit and construction sets, city approval and site visits to the finished interior.',
+  body: 'Architectural designer in the San Francisco Bay Area. 3+ years on residential and commercial projects, leading the full process: SD, DD, CD and CA.',
   photo: ph.softLightGallery,
   facts: [
     { label: 'M.S. in Design, Advanced Architectural Design', value: 'University of Pennsylvania' },
