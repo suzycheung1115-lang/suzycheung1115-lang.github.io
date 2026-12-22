@@ -13,6 +13,7 @@ import {
   projectsWithPages,
 } from "@/content/projects";
 import styles from "./page.module.css";
+import { OpeningOverview } from "@/components/ProjectStory";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -36,16 +37,29 @@ export default async function ProjectPage({ params }: Params) {
   const project = getProject((await params).slug);
   if (!project?.page) notFound();
   const { page } = project;
+  // 'overview' covers fold the first overview section into the opening board
+  const opening = page.cover === 'overview' ? page.sections.find((s) => s.type === 'overview') : undefined;
+  const sections = opening ? page.sections.filter((s) => s !== opening) : page.sections;
 
   return (
     <div className={styles.page} style={toneVars(project) as CSSProperties}>
-      {page.cover === 'none' ? (
+      {page.cover === 'overview' && opening ? (
+        <OpeningOverview
+          name={project.name}
+          label={`${project.category} · ${projectMeta(project)} · ${project.year}`}
+          hero={page.hero}
+          lede={opening.lede}
+          body={opening.body}
+          facts={opening.facts}
+          plan={opening.plan}
+        />
+      ) : page.cover === 'none' ? (
         <h1 className={styles.hiddenName}>{project.name}</h1>
       ) : page.cover ? (
         <Cover
           name={project.name}
           photo={page.hero}
-          variant={page.cover}
+          variant={page.cover as "over" | "behind" | "split" | "tall"}
           meta={projectMeta(project)}
           year={project.year}
           category={project.category}
@@ -66,7 +80,7 @@ export default async function ProjectPage({ params }: Params) {
           bottomRight="Interior Design"
         />
       )}
-      <ProjectSections project={project} sections={page.sections} />
+      <ProjectSections project={project} sections={sections} />
       <ProjectNav next={nextProject(project.slug)} />
     </div>
   );

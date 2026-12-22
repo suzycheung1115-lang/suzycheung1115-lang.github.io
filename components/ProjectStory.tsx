@@ -132,7 +132,7 @@ export function Room({
       <Board marks={marks} tone={tone}>
         <div className={styles.overlay}>
           <Photo photo={main} className={styles.natural} />
-          <div className={styles.card}>{text}</div>
+          <div className={`theme-paper ${styles.card}`}>{text}</div>
         </div>
       </Board>
     );
@@ -302,6 +302,57 @@ export function Sheet({ marks, photo }: { marks?: BoardMarks; photo: PhotoData }
     <Board marks={marks}>
       <div className={styles.sheet}>
         <Photo photo={photo} className={styles.sheetImage} />
+      </div>
+    </Board>
+  );
+}
+
+/** Opening board that is also the overview: name, words and facts in a
+ *  column, the hero photo and the floor plan beside them at one height. */
+export function OpeningOverview({
+  name,
+  label,
+  hero,
+  lede,
+  body,
+  facts,
+  plan,
+}: {
+  name: string;
+  label: string;
+  hero: PhotoData;
+  lede: string;
+  body: string[];
+  facts: { label: string; value: string }[];
+  plan?: PhotoData;
+}) {
+  const figures = plan ? [hero, plan] : [hero];
+  return (
+    <Board marks={{ topLeft: label, signature: name }} reveal={false}>
+      <div className={styles.openingBoard}>
+        <div className={styles.openingColumn}>
+          <h1 className={styles.openingName}>{name}</h1>
+          <p className={styles.lede}>{lede}</p>
+          {body.map((b) => (
+            <p key={b} className="t-body">{b}</p>
+          ))}
+          <dl className={styles.facts}>
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="t-label">{f.label}</dt>
+                <dd className="t-note">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className={styles.openingFigures}>
+          {figures.map((p, i) => (
+            <figure key={p.src} className={styles.openingFigure} style={{ flexGrow: imageRatio(p.src) * 100 }}>
+              <Photo photo={{ ...p, position: undefined }} eager className={styles.natural} />
+              {i === 1 && <figcaption className="t-label">Floor plan</figcaption>}
+            </figure>
+          ))}
+        </div>
       </div>
     </Board>
   );

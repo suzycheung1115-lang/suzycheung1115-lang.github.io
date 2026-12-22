@@ -1,0 +1,16 @@
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+.group { display: flex; flex-direction: column; gap: 18px; }
+.heading { margin: 0; letter-spacing: 0.4em; }
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.item { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.year { font-family: var(--font-display); font-weight: 300; font-size: 24px; line-height: 1.1; color: var(--accent); }
+.text { display: flex; flex-direction: column; gap: 6px; }
+.title { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.25; color: var(--on-surface); }
+.detail { margin: 0; color: var(--on-surface-soft); }
+.links { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.link { font-family: var(--font-body); font-style: italic; font-size: 14px; color: var(--on-surface); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.link:hover { border-bottom-color: currentColor; }
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}

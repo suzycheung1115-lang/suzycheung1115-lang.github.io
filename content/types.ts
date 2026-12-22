@@ -152,8 +152,10 @@ export type Project = {
     /** How the opening reads: 'over' sets a giant name inside the photo,
      *  'behind' prints it across the paper with the photo over its foot,
      *  'split' stacks it beside a tall photo, 'none' opens on the first section
-     *  (the Design Studies, whose portfolio sheets carry their own titles). */
-    cover?: 'over' | 'behind' | 'split' | 'tall' | 'none';
+     *  (the Design Studies, whose portfolio sheets carry their own titles),
+     *  'overview' puts the name, the overview section and the hero photo on
+     *  one opening board. */
+    cover?: 'over' | 'behind' | 'split' | 'tall' | 'none' | 'overview';
     /** Dark and bright tones for coloured boards. Taken from the palette
      *  section when left out. */
     tones?: { deep?: string; accent?: string };

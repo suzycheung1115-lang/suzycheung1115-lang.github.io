@@ -173,3 +173,18 @@
 /* ---- Sheet: a portfolio page shown whole ---- */
 .sheet { display: flex; justify-content: center; align-items: center; height: 100%; }
 .sheetImage { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+
+/* ---- Opening overview: name, words and facts beside the photo and plan ---- */
+.openingBoard { display: flex; gap: 56px; align-items: center; height: 100%; }
+.openingColumn { flex: 0 0 300px; display: flex; flex-direction: column; gap: 18px; }
+.openingColumn .facts { margin-top: 14px; }
+.openingName { margin: 0 0 6px; font-family: var(--font-display); font-weight: 300; font-size: 52px; line-height: 1; color: var(--deep); }
+.openingFigures { flex: 1 1 0; min-width: 0; display: flex; gap: 24px; align-items: flex-start; }
+.openingFigure { margin: 0; flex-basis: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.openingFigure .natural { display: block; width: 100%; height: auto; }
+.openingFigure figcaption { color: var(--on-surface-mute); }
+@media (max-width: 860px) {
+  .openingBoard { flex-direction: column; align-items: stretch; gap: 32px; }
+  .openingColumn { flex: none; }
+  .openingFigures { flex-direction: column; }
+}
