@@ -187,8 +187,8 @@ export const recognition: { heading: string; items: { year: string; title: strin
       },
       {
         year: '2022',
-        title: 'Public Toilet Design',
-        detail: 'Co-author. Poster presented at the 53rd EDRA Annual Conference, Greenville, SC',
+        title: 'Environmental psychology in the design of public facilities',
+        detail: 'Co-author. Poster presented at the 53rd EDRA Annual Conference, Health in All Design, Greenville, SC',
       },
     ],
   },
