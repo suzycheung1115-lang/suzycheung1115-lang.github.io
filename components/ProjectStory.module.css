@@ -56,6 +56,10 @@
 
 .wide { display: flex; flex-direction: column; gap: 28px; }
 .wide .text { max-width: 560px; }
+.wideRow { display: flex; gap: 32px; align-items: flex-start; width: 100%; margin: 0 auto; }
+.wideBox { flex-basis: 0; min-width: 0; }
+.wideBox .natural { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .wideRow { flex-direction: column; max-width: none !important; gap: 12px; } .wideBox { width: 100%; } }
 
 /* Room numeral and name */
 .numeral {

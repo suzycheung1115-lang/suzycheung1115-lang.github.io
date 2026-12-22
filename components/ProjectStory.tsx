@@ -89,9 +89,15 @@ export function Room({
     return (
       <Board marks={marks} tone={tone}>
         <div className={styles.wide}>
-          {photos.map((p) => (
-            <Photo key={p.src} photo={p} className={styles.natural} />
-          ))}
+          {/* Drawings side by side at one height, each whole; the row is no
+              wider than it needs to be to keep it at most 700px tall. */}
+          <div className={styles.wideRow} style={{ maxWidth: `calc(${photos.reduce((t, p) => t + imageRatio(p.src), 0).toFixed(3)} * 700px + ${(photos.length - 1) * 32}px)` }}>
+            {photos.map((p) => (
+              <div key={p.src} className={styles.wideBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
+                <Photo photo={p} className={styles.natural} />
+              </div>
+            ))}
+          </div>
           {text}
         </div>
       </Board>
@@ -183,7 +189,7 @@ export function Scatter({
   // one height (each box grows by its photo's width÷height), never cropped.
   const [first, ...rest] = items.slice(0, MAX);
   const fig = (it: { label: string; photo: PhotoData }) => (
-    <figure key={it.photo.src} className={styles.scatterItem} style={{ flexGrow: imageRatio(it.photo.src) }}>
+    <figure key={it.photo.src} className={styles.scatterItem} style={{ flexGrow: imageRatio(it.photo.src) * 100 }}>
       <Photo photo={it.photo} className={styles.natural} />
       <figcaption className="t-label">{it.label}</figcaption>
     </figure>

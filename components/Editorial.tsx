@@ -94,7 +94,7 @@ export function StudioIntro({ marks, tone = 'paper', name, text, photos, meta, i
         <div className={styles.introField}>
           <div className={styles.introPhotos}>
             {photos.slice(0, 2).map((p) => (
-              <div key={p.src} className={styles.introBox} style={{ flexGrow: imageRatio(p.src) }}>
+              <div key={p.src} className={styles.introBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
                 <Photo photo={p} className={styles.introPhoto} />
               </div>
             ))}
@@ -383,7 +383,7 @@ export function SplitThumbs({ marks, tone = 'paper', photo, thumbs = [], title, 
             {rowsOf(rest).map((row) => (
               <div key={row[0].src} className={styles.gRow}>
                 {row.map((t) => (
-                  <div key={t.src} className={styles.gBox} style={{ flexGrow: imageRatio(t.src) }}>
+                  <div key={t.src} className={styles.gBox} style={{ flexGrow: imageRatio(t.src) * 100 }}>
                     <Photo photo={t} className={styles.gPhoto} />
                   </div>
                 ))}

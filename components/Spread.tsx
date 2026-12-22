@@ -78,7 +78,7 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
           {strip.length > 0 && (
             <div className={styles.statementStrip}>
               {strip.map((p) => (
-                <div key={p.src} className={styles.statementBox} style={{ flexGrow: imageRatio(p.src) }}>
+                <div key={p.src} className={styles.statementBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
                   <Photo photo={p} className={styles.statementPhoto} />
                 </div>
               ))}
@@ -126,7 +126,7 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
               <More href={s.href} />
             </div>
             {s.insets.map((p) => (
-              <div key={p.src} className={styles.backdropPhotoBox} style={{ flexGrow: imageRatio(p.src) }}>
+              <div key={p.src} className={styles.backdropPhotoBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
                 <Photo photo={p} className={styles.backdropPhoto} />
               </div>
             ))}
