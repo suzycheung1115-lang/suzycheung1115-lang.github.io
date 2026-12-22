@@ -4,8 +4,8 @@
 :root {
   /* Role tokens: the palette. Read them through a theme's --surface and
      --on-surface* rather than directly, so text follows the surface. */
-  --ground: #e9e5df;      /* page background */
-  --paper: #f5f3ef;       /* board panels */
+  --ground: #ffffff;      /* page background */
+  --paper: #ffffff;       /* board panels */
   --ink: #2e2a26;         /* headings, labels */
   --ink-soft: #4a433c;    /* body copy */
   --ink-mute: #5a524a;    /* captions */

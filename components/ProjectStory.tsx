@@ -123,12 +123,12 @@ export function Room({
     const stacked = photos.length > 1 && photos.every((p) => imageRatio(p.src) > 1.8);
     return (
       <Board marks={marks} tone={tone}>
-        <div className={styles.wide}>
+        <div className={`${styles.wide} ${stacked ? styles.wideSide : ''}`}>
           {/* Drawings whole, at one height side by side; wide ones (plan and
               elevation) stacked instead. Either way the block is kept to
               about 720px tall. */}
           {stacked ? (
-            <div className={`${styles.wideRow} ${styles.wideStack}`} style={{ maxWidth: `${Math.round(720 / photos.reduce((t, p) => t + 1 / imageRatio(p.src), 0))}px` }}>
+            <div className={`${styles.wideRow} ${styles.wideStack}`} style={{ maxWidth: `${Math.round((880 - (photos.length - 1) * 28) / photos.reduce((t, p) => t + 1 / imageRatio(p.src), 0))}px` }}>
               {photos.map((p) => (
                 <Photo key={p.src} photo={p} className={styles.natural} />
               ))}

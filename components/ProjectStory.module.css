@@ -67,7 +67,10 @@
 .wide .text { max-width: 560px; }
 .wideRow { display: flex; gap: 32px; align-items: flex-start; width: 100%; margin: 0 auto; }
 .wideBox { flex-basis: 0; min-width: 0; }
-.wideStack { flex-direction: column; gap: 40px; }
+.wideStack { flex-direction: column; gap: 28px; }
+/* Stacked wide pictures, with the words beside them at the foot. */
+.wideSide { flex-direction: row; align-items: flex-end; gap: 56px; }
+.wideSide > .text { flex: 0 0 260px; }
 .wideStack .natural { display: block; width: 100%; height: auto; }
 .wideBox .natural { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .wideRow { flex-direction: column; max-width: none !important; gap: 12px; } .wideBox { width: 100%; } }
@@ -143,6 +146,8 @@
   .scatterTop { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .scatterRow { gap: 10px; }
   .overviewPlan { flex-direction: column; gap: 32px; }
+  .wideSide { flex-direction: column; align-items: stretch; }
+  .wideSide > .text { flex: none; }
   .overview, .room, .flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .flip .main { order: 0; }
   .group { flex-direction: column; gap: 56px; }
