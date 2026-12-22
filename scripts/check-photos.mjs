@@ -47,6 +47,14 @@ function refsOf(slug) {
   return refs;
 }
 
+/** Renders taken from a portfolio sheet (public/img/<slug>/renders/) may be
+ *  shown on the home page instead: their project page shows the whole sheet. */
+function onHome(rel) {
+  if (!rel.includes('/renders/')) return false;
+  const home = path.join(root, 'out', 'index.html');
+  return fs.existsSync(home) && fs.readFileSync(home, 'utf8').replace(/&amp;/g, '&').includes(rel);
+}
+
 const missing = [];
 const noPage = new Set();
 let total = 0;
@@ -57,7 +65,7 @@ for (const file of walk(imgDir)) {
   total++;
   const refs = refsOf(slug);
   if (!refs) noPage.add(slug), missing.push({ rel, slug });
-  else if (!refs.has(rel)) missing.push({ rel, slug });
+  else if (!refs.has(rel) && !onHome(rel)) missing.push({ rel, slug });
 }
 
 if (missing.length) {

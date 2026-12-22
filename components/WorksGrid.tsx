@@ -55,11 +55,14 @@ export default function WorksGrid({ projects, year }: Props) {
       )}
       {studies.length > 0 && (
         <Board id="studies" marks={{ topLeft: 'Design Studies', topRight: 'Concept Design', signature: 'Yan' }}>
-          <BoardIntro heading="Design Studies" intro="Concept designs in architecture: housing, hospitality and campus" />
-          <div className={styles.row}>
-            {studies.map((p) => (
-              <Thumb key={p.slug} project={p} wide />
-            ))}
+          <BoardIntro heading="Design Studies" intro="Concept designs in architecture, from housing and hotels to campus and structure" />
+          <div className={styles.split}>
+            <FeaturedCard project={studies[0]} />
+            <div className={styles.thumbs}>
+              {studies.slice(1).map((p) => (
+                <Thumb key={p.slug} project={p} />
+              ))}
+            </div>
           </div>
         </Board>
       )}
