@@ -69,7 +69,7 @@
 
 /* Phones: the title first, then square tiles in six columns */
 @media (max-width: 860px) {
-  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-template-rows: none; aspect-ratio: auto; width: 100%; }
+  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto; aspect-ratio: auto; width: 100%; }
   .block { grid-column: 1 / -1 !important; grid-row: auto !important; padding: 28px 20px; }
   .tile { aspect-ratio: 1; grid-column: auto !important; grid-row: auto !important; }
 }
