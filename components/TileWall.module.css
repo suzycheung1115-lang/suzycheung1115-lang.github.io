@@ -1,0 +1,65 @@
+/* ---- Home cover: a wall of colour tiles that turn over to show the room ---- */
+.wall {
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  aspect-ratio: 11 / 8.5;
+  padding: 3px;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 24px 28px;
+  background: var(--paper);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(64px, 9vw, 128px);
+  line-height: 0.9;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+.line { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--ink-soft); }
+
+.tile { display: block; perspective: 700px; min-height: 0; }
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tile:hover .inner,
+.tile:focus-visible .inner { transform: rotateY(180deg); }
+.front,
+.back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.back { transform: rotateY(180deg); overflow: hidden; background: var(--ink); }
+.img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.name {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 6px 6px;
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(20, 16, 12, 0), rgba(20, 16, 12, 0.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner { transition: none; }
+}
+
+/* Phones: the title first, then square tiles in six columns */
+@media (max-width: 860px) {
+  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; grid-template-rows: none; aspect-ratio: auto; }
+  .block { grid-column: 1 / -1 !important; grid-row: auto !important; padding: 28px 20px; }
+  .tile { aspect-ratio: 1; }
+}

@@ -4,6 +4,7 @@ import type { Spread as SpreadData } from '@/content/types';
 import Board from './Board';
 import Photo from './Photo';
 import { imageRatio } from './imageRatio';
+import TileWall from './TileWall';
 import styles from './Spread.module.css';
 
 /** Link to the project, in the text colour of the theme around it. */
@@ -22,6 +23,10 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
 
   switch (s.kind) {
     case 'cover':
+      if (s.tiles) {
+        body = <TileWall title={s.title} kicker={s.kicker} line={s.line} />;
+        break;
+      }
       // One photo only: shown whole at its own shape, never cropped.
       if (!s.insets?.length) {
         body = (

@@ -1,0 +1,584 @@
+[
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--guest-bath.jpg",
+    "color": "#D3CFCC"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--hall-bath.jpg",
+    "color": "#D9D4D0"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--kitchen.jpg",
+    "color": "#D6B18D"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--living-room.jpg",
+    "color": "#D0B095"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--primary-bath.jpg",
+    "color": "#D6D2CF"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--primary-vanity.jpg",
+    "color": "#D9D0C9"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-and-brass--study.jpg",
+    "color": "#CFCBC9"
+  },
+  {
+    "project": "charcoal-and-brass",
+    "name": "Charcoal & Brass",
+    "src": "/tiles/charcoal-brass--kitchen.jpg",
+    "color": "#D5B091"
+  },
+  {
+    "project": "clean-lines",
+    "name": "Clean Lines",
+    "src": "/tiles/clean-lines--cooking-wall.jpg",
+    "color": "#C78E58"
+  },
+  {
+    "project": "clean-lines",
+    "name": "Clean Lines",
+    "src": "/tiles/clean-lines--hero.jpg",
+    "color": "#AA794F"
+  },
+  {
+    "project": "cocoa-lounge",
+    "name": "Cocoa Lounge",
+    "src": "/tiles/cocoa-lounge--hero.jpg",
+    "color": "#704C2E"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--guest-bath.jpg",
+    "color": "#8B7056"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--hall-bath.jpg",
+    "color": "#AF8E6D"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--hero.jpg",
+    "color": "#C69B72"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--kitchen-2.jpg",
+    "color": "#CFA47C"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--kitchen.jpg",
+    "color": "#C59B73"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--living-room-2.jpg",
+    "color": "#B68E6A"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--living-room.jpg",
+    "color": "#B68E6C"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--living.jpg",
+    "color": "#B38F6E"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--primary-bath.jpg",
+    "color": "#AD9270"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--primary-bedroom-2.jpg",
+    "color": "#AA8B72"
+  },
+  {
+    "project": "garden-light",
+    "name": "Garden Light",
+    "src": "/tiles/garden-light--primary-bedroom.jpg",
+    "color": "#AE9177"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/materials--plaster.jpg",
+    "color": "#DBD2CC"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--bathrooms-2.jpg",
+    "color": "#D7A579"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--bathrooms.jpg",
+    "color": "#CFCECA"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--dining.jpg",
+    "color": "#C89A75"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--game-room-2.jpg",
+    "color": "#D4D0C9"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--game-room.jpg",
+    "color": "#CEAB95"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--kitchen-dining-2.jpg",
+    "color": "#CCAD90"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--kitchen-dining.jpg",
+    "color": "#E3DCD8"
+  },
+  {
+    "project": "modern-classic",
+    "name": "Modern Classic",
+    "src": "/tiles/modern-classic--living-room.jpg",
+    "color": "#CAAE93"
+  },
+  {
+    "project": "quiet-drape",
+    "name": "Quiet Drape",
+    "src": "/tiles/quiet-drape--consultation.jpg",
+    "color": "#D0B38F"
+  },
+  {
+    "project": "quiet-drape",
+    "name": "Quiet Drape",
+    "src": "/tiles/quiet-drape--event-space.jpg",
+    "color": "#906F50"
+  },
+  {
+    "project": "quiet-drape",
+    "name": "Quiet Drape",
+    "src": "/tiles/quiet-drape--hero.jpg",
+    "color": "#D8D2CD"
+  },
+  {
+    "project": "quiet-drape",
+    "name": "Quiet Drape",
+    "src": "/tiles/quiet-drape--sample-area.jpg",
+    "color": "#958775"
+  },
+  {
+    "project": "quiet-drape",
+    "name": "Quiet Drape",
+    "src": "/tiles/quiet-drape--storefront.jpg",
+    "color": "#8B6D51"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--guest-bath.jpg",
+    "color": "#734B34"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--hero.jpg",
+    "color": "#53321C"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--kitchen.jpg",
+    "color": "#73472D"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--marble-wall.jpg",
+    "color": "#6C3B19"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--powder-room-2.jpg",
+    "color": "#F4D5AD"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--powder-room.jpg",
+    "color": "#CAB394"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--primary-bath-2.jpg",
+    "color": "#B3B0AC"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--primary-bath.jpg",
+    "color": "#654A39"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--range-pantry-wall-2.jpg",
+    "color": "#734C33"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--range-pantry-wall.jpg",
+    "color": "#643B26"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--sink-wall-2.jpg",
+    "color": "#583827"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--sink-wall.jpg",
+    "color": "#572E18"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--wall-ovens-2.jpg",
+    "color": "#744B31"
+  },
+  {
+    "project": "quiet-walnut",
+    "name": "Quiet Walnut",
+    "src": "/tiles/quiet-walnut--wall-ovens.jpg",
+    "color": "#714932"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--brass-tile.jpg",
+    "color": "#94956F"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--ensuite-bath.jpg",
+    "color": "#B8B1AB"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--guest-bath.jpg",
+    "color": "#172634"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--hero.jpg",
+    "color": "#704930"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--island.jpg",
+    "color": "#74462A"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--kitchen.jpg",
+    "color": "#77482B"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--mirror.jpg",
+    "color": "#CECDC7"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--niche.jpg",
+    "color": "#532F07"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--pendant.jpg",
+    "color": "#8A5634"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--primary-bath.jpg",
+    "color": "#6E4A35"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--second-bath.jpg",
+    "color": "#CBA885"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--shower.jpg",
+    "color": "#94946E"
+  },
+  {
+    "project": "sage-and-sky",
+    "name": "Sage & Sky",
+    "src": "/tiles/sage-and-sky--tub.jpg",
+    "color": "#734B32"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--facial-room.jpg",
+    "color": "#D4D1CC"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--hero.jpg",
+    "color": "#D4CECA"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--laser-suite.jpg",
+    "color": "#6E6759"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--lounge-sun.jpg",
+    "color": "#26330C"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--lounge.jpg",
+    "color": "#D0CFCE"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--reception-2.jpg",
+    "color": "#292F19"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--reception.jpg",
+    "color": "#D4CFCB"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--shelves.jpg",
+    "color": "#928973"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--storefront.jpg",
+    "color": "#F4B88C"
+  },
+  {
+    "project": "soft-glow",
+    "name": "Soft Glow",
+    "src": "/tiles/soft-glow--treatment-room.jpg",
+    "color": "#787167"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--bedroom-2.jpg",
+    "color": "#C6976B"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--bedroom.jpg",
+    "color": "#B4906E"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--fireplace.jpg",
+    "color": "#B5916D"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--gallery.jpg",
+    "color": "#B39175"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--kitchen.jpg",
+    "color": "#73482F"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--living-room.jpg",
+    "color": "#764E35"
+  },
+  {
+    "project": "soft-light",
+    "name": "Soft Light",
+    "src": "/tiles/soft-light--primary-bath.jpg",
+    "color": "#D7D1CD"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--hero.jpg",
+    "color": "#714A30"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--kitchen.jpg",
+    "color": "#6F4D34"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--pool-garden.jpg",
+    "color": "#8EB8F7"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--primary-bath-2.jpg",
+    "color": "#734831"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--primary-bath.jpg",
+    "color": "#754D35"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--travertine-bath-2.jpg",
+    "color": "#99866D"
+  },
+  {
+    "project": "stone-and-water",
+    "name": "Stone & Water",
+    "src": "/tiles/stone-and-water--travertine-bath.jpg",
+    "color": "#AB9174"
+  },
+  {
+    "project": "sunlit-oak",
+    "name": "Sunlit Oak",
+    "src": "/tiles/sunlit-oak--galley.jpg",
+    "color": "#C69A73"
+  },
+  {
+    "project": "sunlit-oak",
+    "name": "Sunlit Oak",
+    "src": "/tiles/sunlit-oak--hero.jpg",
+    "color": "#C4966E"
+  },
+  {
+    "project": "sunny-side",
+    "name": "Sunny Side",
+    "src": "/tiles/sunny-side--arch.jpg",
+    "color": "#EFB10B"
+  },
+  {
+    "project": "sunny-side",
+    "name": "Sunny Side",
+    "src": "/tiles/sunny-side--dining-room.jpg",
+    "color": "#B58858"
+  },
+  {
+    "project": "sunny-side",
+    "name": "Sunny Side",
+    "src": "/tiles/sunny-side--entry.jpg",
+    "color": "#A97849"
+  },
+  {
+    "project": "sunny-side",
+    "name": "Sunny Side",
+    "src": "/tiles/sunny-side--restroom.jpg",
+    "color": "#ECB130"
+  },
+  {
+    "project": "warm-shadow",
+    "name": "Warm Shadow",
+    "src": "/tiles/warm-shadow--consultation.jpg",
+    "color": "#AE9378"
+  },
+  {
+    "project": "warm-shadow",
+    "name": "Warm Shadow",
+    "src": "/tiles/warm-shadow--material-library.jpg",
+    "color": "#AD9176"
+  },
+  {
+    "project": "warm-shadow",
+    "name": "Warm Shadow",
+    "src": "/tiles/warm-shadow--office.jpg",
+    "color": "#483A2F"
+  },
+  {
+    "project": "warm-shadow",
+    "name": "Warm Shadow",
+    "src": "/tiles/warm-shadow--work-area.jpg",
+    "color": "#AB8D74"
+  }
+]

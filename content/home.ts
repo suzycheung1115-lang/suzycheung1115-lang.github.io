@@ -27,7 +27,8 @@ export const about: { height: number; items: CollageItem[] } = {
 export const spreads: Record<string, Spread> = {
   cover: {
     kind: 'cover',
-    photo: ph.softGlowHero,
+    photo: ph.stoneAndWaterHero,
+    tiles: true,
     title: 'YAN',
     kicker: 'Architecture & Interior Design',
     line: 'Spaces, considered. Residential and commercial architecture and interiors in the San Francisco Bay Area.',
