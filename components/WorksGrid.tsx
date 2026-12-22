@@ -11,9 +11,11 @@ type Props = { projects: Project[]; year?: string };
  *  Residential: a large card for the first project, thumbnails beside it.
  *  Commercial: large cards for the first two, the rest in a row below. */
 export default function WorksGrid({ projects, year }: Props) {
-  const kinds = new Set(projects.map((p) => p.category.toLowerCase()));
-  const count = numberWord(projects.length);
-  const residential = projects.filter((p) => p.category !== 'Commercial');
+  const built = projects.filter((p) => p.category !== 'Design Studies');
+  const studies = projects.filter((p) => p.category === 'Design Studies');
+  const kinds = new Set(built.map((p) => p.category.toLowerCase()));
+  const count = numberWord(built.length);
+  const residential = projects.filter((p) => p.category === 'Residential');
   const commercial = projects.filter((p) => p.category === 'Commercial');
   const [featured, ...rest] = residential;
   const [c1, c2, ...cRest] = commercial;
@@ -49,6 +51,16 @@ export default function WorksGrid({ projects, year }: Props) {
               ))}
             </div>
           )}
+        </Board>
+      )}
+      {studies.length > 0 && (
+        <Board id="studies" marks={{ topLeft: 'Design Studies', topRight: 'Concept Design', signature: 'Yan' }}>
+          <BoardIntro heading="Design Studies" intro="Concept designs in architecture: housing, hospitality and campus" />
+          <div className={styles.row}>
+            {studies.map((p) => (
+              <Thumb key={p.slug} project={p} wide />
+            ))}
+          </div>
         </Board>
       )}
     </>

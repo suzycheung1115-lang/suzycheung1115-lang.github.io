@@ -1002,6 +1002,65 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: 'smart-prefab',
+    name: 'Smart Prefab',
+    city: '',
+    scope: 'Concept Design · Prefab Housing',
+    category: 'Design Studies',
+    year: '2025',
+    cover: ph.smartPrefab07,
+    summary: 'Prefabricated smart homes to rebuild an artists’ community after a hurricane, from wall panel to unit to village.',
+    page: {
+      hero: ph.smartPrefab07,
+      cover: 'split',
+      sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab03 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab04 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab05 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab06 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab08 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Smart Prefab', signature: 'Yan' }, photo: ph.smartPrefab09 },
+      ],
+    },
+  },
+  {
+    slug: 'brickscape-in-bloom',
+    name: 'Brickscape in Bloom',
+    city: 'Venice, Los Angeles',
+    scope: 'Concept Design · Hotel',
+    category: 'Design Studies',
+    year: '2025',
+    cover: ph.brickscape32,
+    summary: 'A community hotel wrapped in custom-crafted brick, where the wall becomes a framework for light, air and life.',
+    page: {
+      hero: ph.brickscape30,
+      cover: 'split',
+      sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Brickscape in Bloom', signature: 'Yan' }, photo: ph.brickscape31 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Brickscape in Bloom', signature: 'Yan' }, photo: ph.brickscape32 },
+      ],
+    },
+  },
+  {
+    slug: 'pathways-of-tranquility',
+    name: 'Pathways of Tranquility',
+    city: 'Guangzhou',
+    scope: 'Concept Design · Campus',
+    category: 'Design Studies',
+    year: '2024',
+    cover: ph.pathways41,
+    summary: 'Traditional Lingnan courtyards translated into a campus of roaming paths, designed with Zhejia Li and Junxuan Li. First place, 2024 national design exhibition.',
+    page: {
+      hero: ph.pathways38,
+      cover: 'split',
+      sections: [
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Pathways of Tranquility', signature: 'Yan' }, photo: ph.pathways39 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Pathways of Tranquility', signature: 'Yan' }, photo: ph.pathways40 },
+        { type: 'sheet', marks: { topLeft: 'Design Studies', topRight: 'Pathways of Tranquility', signature: 'Yan' }, photo: ph.pathways41 },
+      ],
+    },
+  },
 ];
 
 export const projectsWithPages = () => projects.filter((p) => p.page);

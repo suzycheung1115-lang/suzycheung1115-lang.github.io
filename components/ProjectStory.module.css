@@ -169,3 +169,7 @@
   .group { flex-direction: column; gap: 56px; }
   .group .groupRoom { flex: none !important; width: 100%; gap: 24px; }
 }
+
+/* ---- Sheet: a portfolio page shown whole ---- */
+.sheet { display: flex; justify-content: center; align-items: center; height: 100%; }
+.sheetImage { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }

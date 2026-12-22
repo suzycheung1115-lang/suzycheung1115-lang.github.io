@@ -4,7 +4,7 @@ import Collage from './Collage';
 import { BandDetails, CroppedTitle, IndexGrid, SplitThumbs, StackedName, StatementBlock, StudioIntro, TitleBehind } from './Editorial';
 import { DetailGrid, MaterialCollage, MaterialList } from './Materials';
 import { PaletteSection } from './Palettes';
-import { Overview, Room, RoomGroup, Scatter } from './ProjectStory';
+import { Overview, Room, RoomGroup, Scatter, Sheet } from './ProjectStory';
 
 /** The project's facts: its overview's, or else built from its city,
  *  year, scope and type. */
@@ -37,6 +37,8 @@ export default function ProjectSections({ project, sections }: { project: Projec
         const intro = prev?.type === 'overview' && !prev.plan ? prev : undefined;
         if (s.type === 'overview' && !s.plan && sections[i + 1]?.type === 'room') return null;
         switch (s.type) {
+          case 'sheet':
+            return <Sheet key={i} marks={s.marks} photo={s.photo} />;
           case 'collage':
             return <Collage key={i} marks={s.marks} height={s.height} items={s.items} />;
           case 'palette':

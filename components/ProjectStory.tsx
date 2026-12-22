@@ -295,3 +295,14 @@ export function Scatter({
     </Board>
   );
 }
+
+/** One presentation sheet from the portfolio, whole and centred on the board. */
+export function Sheet({ marks, photo }: { marks?: BoardMarks; photo: PhotoData }) {
+  return (
+    <Board marks={marks}>
+      <div className={styles.sheet}>
+        <Photo photo={photo} className={styles.sheetImage} />
+      </div>
+    </Board>
+  );
+}

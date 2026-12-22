@@ -79,6 +79,8 @@ export type Detail = { caption: string; photo: Photo };
 
 /** The blocks a project page is built from, in order. */
 export type Section =
+  /** One presentation sheet, whole, as laid out in the portfolio. */
+  | { type: 'sheet'; photo: Photo; marks?: BoardMarks }
   | { type: 'collage'; marks: BoardMarks; height: number; items: CollageItem[] }
   /** The project's colours, shown in one of the palette displays (see
    *  PaletteDisplay above for the styles and their variants). */
@@ -133,7 +135,8 @@ export type Project = {
   /** Leave empty until it's known; it's left out of captions. */
   city: string;
   scope: string;
-  category: 'Residential' | 'Commercial';
+  /** 'Design Studies' are concept designs, listed apart from built work. */
+  category: 'Residential' | 'Commercial' | 'Design Studies';
   year: string;
   /** Square thumbnail and card image */
   cover: Photo;

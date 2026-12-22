@@ -53,7 +53,8 @@ type Group = { id: string; title: string; entries: Entry[] };
 
 type Of<T extends Section['type']> = Extract<Section, { type: T }>;
 
-const withPages = projects.filter((p) => p.page);
+// Built work only: the Design Studies pages are whole portfolio sheets, not editorial boards
+const withPages = projects.filter((p) => p.page && p.category !== 'Design Studies');
 const sections = withPages.flatMap((p) => p.page!.sections.map((s) => ({ project: p, s })));
 
 /** The first section matching `pred`, with its project. */
