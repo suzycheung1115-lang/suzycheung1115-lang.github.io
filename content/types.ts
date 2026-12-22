@@ -168,7 +168,7 @@ export type Project = {
  *  palette. */
 export type Spread =
   /** Full-bleed photo, a giant wordmark and small prints laid on top. */
-  | { kind: 'cover'; photo: Photo; title: string; kicker: string; line: string; insets?: Photo[]; /** A wall of colour tiles that turn over to show each room (TileWall) in place of the photo. */ tiles?: boolean }
+  | { kind: 'cover'; photo: Photo; title: string; kicker: string; line: string; insets?: Photo[]; /** A wall of colour tiles that turn over to show each room (TileWall) in place of the photo. */ tiles?: boolean | 'centre' }
   /** Lines of mixed-size type with a few small photos around them. */
   | { kind: 'statement'; lines: { text: string; style?: 'italic' | 'caps' | 'small' }[]; photos: Photo[] }
   /** A block of colour beside a full-height photo, a print over the seam. */

@@ -24,7 +24,7 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
   switch (s.kind) {
     case 'cover':
       if (s.tiles) {
-        body = <TileWall title={s.title} kicker={s.kicker} line={s.line} />;
+        body = <TileWall title={s.title} kicker={s.kicker} line={s.line} label={s.tiles === 'centre' ? 'centre' : 'corner'} />;
         break;
       }
       // One photo only: shown whole at its own shape, never cropped.

@@ -1,58 +1,100 @@
 import Link from 'next/link';
 import tiles from '@/content/tiles.json';
+import { projects } from '@/content/projects';
 import styles from './TileWall.module.css';
 
-type Props = { title: string; kicker: string; line: string };
+type Props = { title: string; kicker: string; line: string; label?: 'corner' | 'centre' };
+type Tile = (typeof tiles)[number];
 
-const ROWS = 8;
-/** The title block takes this many columns and rows, in the bottom-left corner. */
-const BLOCK = { cols: 5, rows: 3 };
+const COLS = 7;
+const ROWS = 6;
+/** The title patch: three columns by two rows. */
+const BLOCK = { cols: 3, rows: 2 };
 
-/** A fixed shuffle (same order on every build), so neighbouring tiles come
- *  from different projects and the colours mix. */
-function shuffled<T>(items: T[]): T[] {
-  const out = [...items];
-  let seed = 7;
-  for (let i = out.length - 1; i > 0; i--) {
-    seed = (seed * 16807) % 2147483647;
-    const j = seed % (i + 1);
-    [out[i], out[j]] = [out[j], out[i]];
+/** The small copy `npm run tiles` writes for an /img/... file. */
+const small = (src: string) => '/tiles/' + src.replace(/^\/img\//, '').replace(/\.jpg$/, '').split('/').join('--') + '.jpg';
+const names = new Map(projects.map((p) => [p.slug, p.name]));
+
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const distance = (a: string, b: string) => {
+  const [x, y] = [rgb(a), rgb(b)];
+  return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+};
+
+/** Lays the tiles into the free cells so the wall reads as a patchwork:
+ *  starting from a fixed shuffle, swap pairs of tiles whenever that makes
+ *  neighbours less alike (close colours, or the same project, side by side
+ *  or one above the other). Same result on every build. */
+function arrange(list: Tile[], free: boolean[]): (Tile | null)[] {
+  let seed = 11;
+  const rand = (n: number) => { seed = (seed * 16807) % 2147483647; return seed % n; };
+  const order = [...list];
+  for (let i = order.length - 1; i > 0; i--) { const j = rand(i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+  const slots = free.flatMap((f, i) => (f ? [i] : []));
+  const grid: (Tile | null)[] = free.map(() => null);
+  slots.forEach((cell, k) => { grid[cell] = order[k] ?? null; });
+
+  const clash = (a: Tile | null, b: Tile | null) =>
+    a && b ? Math.max(0, 140 - distance(a.tone, b.tone)) + (a.project === b.project ? 160 : 0) : 0;
+  const around = (i: number) => {
+    const t = grid[i];
+    const c = i % COLS;
+    return (c > 0 ? clash(t, grid[i - 1]) : 0) + (c < COLS - 1 ? clash(t, grid[i + 1]) : 0)
+      + (i >= COLS ? clash(t, grid[i - COLS]) : 0) + (i + COLS < grid.length ? clash(t, grid[i + COLS]) : 0);
+  };
+  for (let step = 0; step < 20000; step++) {
+    const a = slots[rand(slots.length)], b = slots[rand(slots.length)];
+    if (a === b) continue;
+    const before = around(a) + around(b);
+    [grid[a], grid[b]] = [grid[b], grid[a]];
+    if (around(a) + around(b) > before) [grid[a], grid[b]] = [grid[b], grid[a]];
   }
-  return out;
+  return grid;
 }
 
-/** The home cover: a wall of colour tiles, one per room photo of the built
- *  work, each in that room's main tone (content/tiles.json, made by
- *  `npm run tiles`). A tile turns over on hover or focus to show the room
- *  and links to its project. */
-export default function TileWall({ title, kicker, line }: Props) {
-  const cols = Math.ceil((tiles.length + BLOCK.cols * BLOCK.rows) / ROWS);
-  const cells = cols * ROWS - BLOCK.cols * BLOCK.rows;
-  const order = shuffled(tiles);
-  // Fill any spare cells by starting the list again.
-  const wall = Array.from({ length: cells }, (_, i) => order[i % order.length]);
+/** The home cover: a patchwork of colour and material tiles from the work
+ *  (content/tiles.json). A tile turns over on hover or focus to show the
+ *  room it came from and links to its project. */
+export default function TileWall({ title, kicker, line, label = 'corner' }: Props) {
+  const col0 = label === 'centre' ? Math.floor((COLS - BLOCK.cols) / 2) : 0;
+  const row0 = label === 'centre' ? Math.floor((ROWS - BLOCK.rows) / 2) : ROWS - BLOCK.rows;
+  const free = Array.from({ length: COLS * ROWS }, (_, i) => {
+    const c = i % COLS, r = Math.floor(i / COLS);
+    return !(c >= col0 && c < col0 + BLOCK.cols && r >= row0 && r < row0 + BLOCK.rows);
+  });
+  const cells = arrange(tiles, free);
 
   return (
-    <div className={styles.wall} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
-      <div
-        className={styles.block}
-        style={{ gridColumn: `1 / span ${BLOCK.cols}`, gridRow: `${ROWS - BLOCK.rows + 1} / span ${BLOCK.rows}` }}
-      >
+    <div className={styles.wall} style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))` }}>
+      <div className={styles.block} style={{ gridColumn: `${col0 + 1} / span ${BLOCK.cols}`, gridRow: `${row0 + 1} / span ${BLOCK.rows}` }}>
         <span className="t-label">{kicker}</span>
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.line}>{line}</p>
       </div>
-      {wall.map((t, i) => (
-        <Link key={i} href={`/works/${t.project}/`} className={styles.tile} aria-label={t.name}>
-          <span className={styles.inner}>
-            <span className={styles.front} style={{ backgroundColor: t.color }} />
-            <span className={styles.back}>
-              <img src={t.src} alt="" loading="lazy" decoding="async" className={styles.img} />
-              <span className={styles.name}>{t.name}</span>
+      {cells.map((t, i) => {
+        if (!t) return null;
+        const name = names.get(t.project) ?? '';
+        const texture = !t.face.startsWith('#');
+        return (
+          <Link
+            key={i}
+            href={`/works/${t.project}/`}
+            className={styles.tile}
+            style={{ gridColumn: (i % COLS) + 1, gridRow: Math.floor(i / COLS) + 1 }}
+            aria-label={`${name}: ${t.note}`}
+          >
+            <span className={styles.inner}>
+              <span className={styles.front} style={texture ? undefined : { backgroundColor: t.face }}>
+                {texture && <img src={small(t.face)} alt="" loading="lazy" decoding="async" className={styles.img} />}
+              </span>
+              <span className={styles.back}>
+                <img src={small(t.back)} alt="" loading="lazy" decoding="async" className={styles.img} />
+                <span className={styles.name}>{name}</span>
+              </span>
             </span>
-          </span>
-        </Link>
-      ))}
+          </Link>
+        );
+      })}
     </div>
   );
 }
