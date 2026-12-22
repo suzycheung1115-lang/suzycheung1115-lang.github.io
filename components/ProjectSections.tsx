@@ -46,7 +46,7 @@ export default function ProjectSections({ project, sections }: { project: Projec
           case 'overview':
             return <Overview key={i} marks={s.marks} lede={s.lede} body={s.body} facts={s.facts} />;
           case 'room':
-            return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} tone={s.tone} />;
+            return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} tone={s.tone} axo={s.axo} />;
           case 'rooms':
             return <RoomGroup key={i} marks={s.marks} rooms={s.rooms} tone={s.tone} />;
           case 'scatter':

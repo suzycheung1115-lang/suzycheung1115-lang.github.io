@@ -49,6 +49,7 @@ export function Room({
   photos,
   layout,
   tone,
+  axo,
 }: {
   marks: BoardMarks;
   tone?: ThemeName;
@@ -56,6 +57,8 @@ export function Room({
   caption?: string;
   photos: PhotoData[];
   layout: 'left' | 'right' | 'wide' | 'overlay';
+  /** A small axonometric drawing of the space, set beside the render. */
+  axo?: PhotoData;
 }) {
   const [main, ...more] = photos;
   // "01 — Kitchen" prints as a large numeral over the room's name.
@@ -86,18 +89,28 @@ export function Room({
   }
 
   if (layout === 'wide') {
+    const stacked = photos.length > 1 && photos.every((p) => imageRatio(p.src) > 1.8);
     return (
       <Board marks={marks} tone={tone}>
         <div className={styles.wide}>
-          {/* Drawings side by side at one height, each whole; the row is no
-              wider than it needs to be to keep it at most 700px tall. */}
-          <div className={styles.wideRow} style={{ maxWidth: `calc(${photos.reduce((t, p) => t + imageRatio(p.src), 0).toFixed(3)} * 700px + ${(photos.length - 1) * 32}px)` }}>
-            {photos.map((p) => (
-              <div key={p.src} className={styles.wideBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
-                <Photo photo={p} className={styles.natural} />
-              </div>
-            ))}
-          </div>
+          {/* Drawings whole, at one height side by side; wide ones (plan and
+              elevation) stacked instead. Either way the block is kept to
+              about 720px tall. */}
+          {stacked ? (
+            <div className={`${styles.wideRow} ${styles.wideStack}`} style={{ maxWidth: `${Math.round(720 / photos.reduce((t, p) => t + 1 / imageRatio(p.src), 0))}px` }}>
+              {photos.map((p) => (
+                <Photo key={p.src} photo={p} className={styles.natural} />
+              ))}
+            </div>
+          ) : (
+            <div className={styles.wideRow} style={{ maxWidth: `calc(${photos.reduce((t, p) => t + imageRatio(p.src), 0).toFixed(3)} * 720px + ${(photos.length - 1) * 32}px)` }}>
+              {photos.map((p) => (
+                <div key={p.src} className={styles.wideBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
+                  <Photo photo={p} className={styles.natural} />
+                </div>
+              ))}
+            </div>
+          )}
           {text}
         </div>
       </Board>
@@ -114,6 +127,12 @@ export function Room({
           {more.map((p) => (
             <Photo key={p.src} photo={p} className={styles.natural} />
           ))}
+          {axo && (
+            <figure className={styles.axo}>
+              <Photo photo={axo} className={styles.natural} />
+              <figcaption className="t-label">Axonometric</figcaption>
+            </figure>
+          )}
           {text}
         </div>
       </div>

@@ -45,6 +45,9 @@
 .flip .main { order: 2; }
 
 .side { display: flex; flex-direction: column; gap: 32px; }
+/* A small axonometric beside the render: about half the side column. */
+.axo { margin: 0; width: 62%; display: flex; flex-direction: column; gap: 10px; }
+.axo figcaption { color: var(--on-surface-mute); }
 /* A side photo starts level with the main photo; the text sits at its foot. */
 .room .side { justify-content: space-between; }
 .room .side > .text { margin-top: auto; }
@@ -58,6 +61,8 @@
 .wide .text { max-width: 560px; }
 .wideRow { display: flex; gap: 32px; align-items: flex-start; width: 100%; margin: 0 auto; }
 .wideBox { flex-basis: 0; min-width: 0; }
+.wideStack { flex-direction: column; gap: 40px; }
+.wideStack .natural { display: block; width: 100%; height: auto; }
 .wideBox .natural { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .wideRow { flex-direction: column; max-width: none !important; gap: 12px; } .wideBox { width: 100%; } }
 
