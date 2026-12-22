@@ -124,7 +124,7 @@ export const aboutYan = {
   name: 'Yan',
   lede: 'Spaces shaped by daylight, honest materials and careful proportion.',
   body: 'Architectural designer in the San Francisco Bay Area. 3+ years on residential and commercial projects, leading the full process: SD, DD, CD and CA.',
-  photo: ph.softLightGallery,
+  photo: { src: '/portrait/yan-sketch.jpg', alt: 'Yan, a one-line sketch portrait' },
   facts: [
     { label: 'M.S. in Design, Advanced Architectural Design', value: 'University of Pennsylvania' },
     { label: 'Bachelor of Architecture', value: 'Tianjin University' },

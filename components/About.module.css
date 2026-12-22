@@ -1,5 +1,7 @@
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
 .about .photo.photo { display: block; width: 100%; height: auto; }
+/* The line sketch portrait: drawn on white, so let the paper show through */
+.about .photo.photo[src^="/portrait/"] { max-width: 480px; margin: 0 auto; mix-blend-mode: multiply; }
 .text { display: flex; flex-direction: column; gap: 22px; max-width: 440px; }
 .name { letter-spacing: 0.4em; }
 .lede { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.25; color: var(--on-surface); }
