@@ -28,6 +28,7 @@
 .line { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--ink-soft); }
 
 .tile { display: block; perspective: 700px; min-height: 0; }
+.tile:hover, .tile:focus-visible { z-index: 1; }
 .inner {
   position: relative;
   display: block;
@@ -40,9 +41,11 @@
 .tile:focus-visible .inner { transform: rotateY(180deg); }
 .front,
 .back { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-/* A faint seam between patches, as on a quilt */
-.front::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 0.5px rgba(40, 30, 20, 0.18); pointer-events: none; }
-.back { transform: rotateY(180deg); overflow: hidden; background: var(--ink); }
+/* Faces reach half a pixel past their cell on every side, so neighbouring
+   tiles overlap slightly: when the board is scaled to fit, cell edges fall
+   between pixels and would otherwise leave hairline gaps. */
+.front, .back { inset: -0.5px; }
+.back { transform: rotateY(180deg); }
 .img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .name {
   position: absolute;

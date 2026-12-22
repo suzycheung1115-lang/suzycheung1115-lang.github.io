@@ -66,7 +66,7 @@
 /* ---- Backdrop: whole photo behind a giant title; text and two photos
    in a row on the paper below ---- */
 /* Paper-white rather than theme-photo's pure white */
-.backdrop { position: relative; height: min(740px, 86vh); overflow: hidden; --on-surface: var(--paper); color: var(--on-surface); }
+.backdrop { position: relative; height: min(680px, 86vh); overflow: hidden; --on-surface: var(--paper); color: var(--on-surface); }
 .backdropShade { position: absolute; inset: 0; background: rgba(20, 16, 12, 0.38); }
 .backdropMeta { position: absolute; left: 40px; top: 36px; }
 .backdropName {
@@ -96,7 +96,7 @@
   transform: rotate(180deg);
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: 104px;
+  font-size: 90px;
   line-height: 1;
   letter-spacing: 0.06em;
   color: var(--on-surface);

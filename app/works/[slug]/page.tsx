@@ -5,6 +5,7 @@ import Cover from "@/components/Cover";
 import HeroImage from "@/components/HeroImage";
 import ProjectNav from "@/components/ProjectNav";
 import ProjectSections from "@/components/ProjectSections";
+import ScrollTop from "@/components/ScrollTop";
 import { toneVars } from "@/components/tones";
 import {
   getProject,
@@ -43,6 +44,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <div className={styles.page} style={toneVars(project) as CSSProperties}>
+      <ScrollTop />
       {page.cover === 'overview' && opening ? (
         <OpeningOverview
           name={project.name}

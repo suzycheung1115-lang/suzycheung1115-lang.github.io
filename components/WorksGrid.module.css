@@ -1,7 +1,7 @@
 .group + .group { margin-top: 88px; }
 .groupLabel { display: block; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); letter-spacing: 0.3em; font-weight: 400; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.pair .card { height: 520px; }
+.pair .card { height: 408px; }
 .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
 .landscape { aspect-ratio: 4 / 3; height: auto; }
 
