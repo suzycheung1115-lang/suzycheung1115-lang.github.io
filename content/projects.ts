@@ -759,7 +759,6 @@ export const projects: Project[] = [
           ],
         },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Work area', signature: 'Warm Shadow' }, label: '01 — Work Area', caption: 'Desks wrap around the dark timber core, with backlit shelving beyond.', layout: 'right', photos: [ph.warmShadowWorkArea], axo: ph.warmShadowAxo },
-        { type: 'index', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Warm Shadow' }, title: 'Office', sub: 'Work Area · Material Library · Consultation', text: 'The dark timber core holds storage, shelving and services, freeing the perimeter for bright, open workspace along the windows.', items: [{ label: 'Office', photo: ph.warmShadow }, { label: 'Work Area', photo: ph.warmShadowWorkArea }, { label: 'Material Library', photo: ph.warmShadowMaterialLibrary }, { label: 'Consultation', photo: ph.warmShadowConsultation }] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Material library', signature: 'Warm Shadow' }, label: '02 — Material Library', caption: 'Sample shelving and a long worktable under track lighting, open to the patio.', layout: 'overlay', photos: [ph.warmShadowMaterialLibrary] },
         { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Consultation', signature: 'Warm Shadow' }, label: '03 — Consultation', caption: 'A quiet desk beside the sample wall, lit by daylight from the garden side.', layout: 'wide', photos: [ph.warmShadowConsultation, ph.warmShadowFloorPlan] },
         {
