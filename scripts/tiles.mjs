@@ -40,6 +40,27 @@ for (const t of tiles) {
     await image.write(dest, { quality: QUALITY });
   }
 }
+// Room photos for the works index: hovering a project there steps through
+// small copies of its rooms (components/WorksIndex.tsx reads the same folders).
+const SKIP = /(plan|axo|elevation|section|page-)/;
+for (const dir of fs.readdirSync(path.join(root, 'public', 'img'))) {
+  const full = path.join(root, 'public', 'img', dir);
+  if (!fs.statSync(full).isDirectory()) continue;
+  for (const f of fs.readdirSync(full)) {
+    if (!f.endsWith('.jpg') || SKIP.test(f)) continue;
+    const src = `/img/${dir}/${f}`;
+    const out = tileSrc(src);
+    wanted.add(path.basename(out));
+    const dest = path.join(root, 'public', out);
+    if (fs.existsSync(dest)) continue;
+    const image = await Jimp.read(path.join(full, f));
+    const { width, height } = image.bitmap;
+    if (Math.max(width, height) > LONG_EDGE) image.resize(width >= height ? { w: LONG_EDGE } : { h: LONG_EDGE });
+    fs.mkdirSync(outDir, { recursive: true });
+    await image.write(dest, { quality: QUALITY });
+  }
+}
+
 let removed = 0;
 for (const f of fs.existsSync(outDir) ? fs.readdirSync(outDir) : []) {
   if (!wanted.has(f)) { fs.unlinkSync(path.join(outDir, f)); removed++; }

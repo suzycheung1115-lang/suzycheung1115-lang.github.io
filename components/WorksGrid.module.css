@@ -60,6 +60,24 @@
 
 .thumbLink { text-decoration: none; }
 
+/* Hover: the preview card and the room photos that step through */
+.thumbFrame { position: relative; display: block; overflow: hidden; }
+.thumbFrame img { display: block; width: 100%; object-fit: cover; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
+.on { opacity: 1; }
+.fadeIn { animation: fadeIn 0.5s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.preview .cardName, .preview .cardMeta { transition: opacity 0.3s ease; }
+.thumb { transition: opacity 0.35s ease; }
+.thumb img { transition: transform 0.6s ease; }
+.dim .thumb { opacity: 0.45; }
+.dim .thumb.here { opacity: 1; }
+.thumb.here img { transform: scale(1.04); }
+.thumbLink:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .layer, .thumb, .thumb img, .fadeIn { transition: none; animation: none; }
+}
+
 @media (max-width: 860px) {
   .split { grid-template-columns: minmax(0, 1fr); }
   .split .card { height: 440px; }
