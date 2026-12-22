@@ -81,6 +81,7 @@ export function Room({
   layout,
   tone,
   axo,
+  intro,
 }: {
   marks: BoardMarks;
   tone?: ThemeName;
@@ -90,8 +91,26 @@ export function Room({
   layout: 'left' | 'right' | 'wide' | 'overlay';
   /** A small axonometric drawing of the space, set beside the render. */
   axo?: PhotoData;
+  /** The project's opening words and facts, when this board opens the story. */
+  intro?: { lede: string; body: string[]; facts: { label: string; value: string }[] };
 }) {
   const [main, ...more] = photos;
+  const opening = intro && (
+    <div className={styles.opening}>
+      <p className={styles.openingLede}>{intro.lede}</p>
+      {intro.body.map((b) => (
+        <p key={b} className="t-body">{b}</p>
+      ))}
+      <dl className={styles.facts}>
+        {intro.facts.map((f) => (
+          <div key={f.label}>
+            <dt className="t-label">{f.label}</dt>
+            <dd className="t-note">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
   // "01 — Kitchen" prints as a large numeral over the room's name.
   const numbered = label.match(/^(\d+) — (.+)$/);
   const text = (
@@ -108,7 +127,7 @@ export function Room({
     </div>
   );
 
-  if (layout === 'overlay') {
+  if (layout === 'overlay' && !intro) {
     return (
       <Board marks={marks} tone={tone}>
         <div className={styles.overlay}>
@@ -142,7 +161,14 @@ export function Room({
               ))}
             </div>
           )}
-          {text}
+          {opening ? (
+            <div className={styles.openingRow}>
+              {opening}
+              {text}
+            </div>
+          ) : (
+            text
+          )}
         </div>
       </Board>
     );
@@ -155,6 +181,7 @@ export function Room({
           <Photo photo={main} className={styles.natural} />
         </div>
         <div className={styles.side}>
+          {opening}
           {more.map((p) => (
             <Photo key={p.src} photo={p} className={styles.natural} />
           ))}

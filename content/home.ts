@@ -8,7 +8,7 @@ export const about: { height: number; items: CollageItem[] } = {
       kind: 'panel',
       x: 112, y: 96, w: 420, h: 500,
       heading: 'Yan',
-      body: 'Yan is a designer based in the San Francisco Bay Area, working across residential and commercial projects, from kitchen and bath remodels and home additions to restaurants, shops and offices, and carrying each one from first sketch to the finished space.',
+      body: 'Yan is an architectural and interior designer based in the San Francisco Bay Area, working on residential and commercial projects: home additions and remodels, kitchens and baths, restaurants, shops and offices. Each project runs from the first sketch through permit drawings and city approval to the finished interior.',
     },
     { kind: 'photo', photo: ph.softLight, x: 600, y: 72, w: 400, h: 400 },
     {
@@ -29,8 +29,8 @@ export const spreads: Record<string, Spread> = {
     kind: 'cover',
     photo: ph.stoneAndWaterHero,
     title: 'YAN',
-    kicker: 'Interior Design Studio',
-    line: 'Spaces, considered. Residential and commercial interiors in the San Francisco Bay Area.',
+    kicker: 'Architecture & Interior Design',
+    line: 'Spaces, considered. Residential and commercial architecture and interiors in the San Francisco Bay Area.',
   },
   statement: {
     kind: 'statement',
@@ -39,7 +39,7 @@ export const spreads: Record<string, Spread> = {
       { text: 'daylight,', style: 'italic' },
       { text: 'honest materials' },
       { text: 'and careful proportion.', style: 'italic' },
-      { text: 'From first sketch to the finished room', style: 'caps' },
+      { text: 'From first sketch and permit to the finished space', style: 'caps' },
       { text: 'Kitchen and bath remodels, new additions, restaurants, shops and offices, each carried through drawings and permits to the last detail.', style: 'small' },
     ],
     photos: [ph.sageSkyPrimaryBath, ph.sageSkyHero, ph.sageSkyShower, ph.sageSkyEnsuiteBath],
@@ -125,7 +125,7 @@ export const spreads: Record<string, Spread> = {
 export const aboutYan = {
   name: 'Yan',
   lede: 'Spaces shaped by daylight, honest materials and careful proportion.',
-  body: 'Yan is a designer based in the San Francisco Bay Area, working across residential and commercial projects, from kitchen and bath remodels and home additions to restaurants, shops and offices, and carrying each one from first sketch to the finished space.',
+  body: 'Yan is an architectural and interior designer based in the San Francisco Bay Area, working on residential and commercial projects: home additions and remodels, kitchens and baths, restaurants, shops and offices. Each project runs from the first sketch through permit drawings and city approval to the finished interior.',
   photo: ph.softLightGallery,
   facts: [
     { label: 'Master of Architecture', value: 'University of Pennsylvania' },

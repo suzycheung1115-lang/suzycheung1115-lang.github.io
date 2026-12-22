@@ -964,9 +964,9 @@ export const projects: Project[] = [
             { label: 'Type', value: 'Commercial' },
           ],
         },
+        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Event space', signature: 'Quiet Drape' }, label: '01 — Event Space', caption: 'An open room for talks and workshops, framed by sheer curtains and ring lights.', layout: 'wide', photos: [ph.quietDrapeEventSpace, ph.quietDrapeFloorPlan] },
         { type: 'scatter', marks: { topLeft: 'Interior Design', topRight: 'Rooms', signature: 'Quiet Drape' }, heading: 'The Showroom', sub: 'Consultation · Samples · Storefront', text: ['Curtain fabrics hang floor to ceiling beside a consultation table.', 'Round sample tables and long work desks under track lighting.', 'A black fascia and full-height glass open the showroom to the concourse.'], items: [{ label: 'Consultation', photo: ph.quietDrapeConsultation }, { label: 'Sample Area', photo: ph.quietDrapeSampleArea }, { label: 'Storefront', photo: ph.quietDrapeStorefront }] },
         { type: 'split', tone: 'deep', flip: true, marks: { topLeft: 'Interior Design', topRight: 'The showroom', signature: 'Quiet Drape' }, photo: ph.quietDrapeSampleArea, thumbs: [ph.quietDrapeConsultation, ph.quietDrapeEventSpace, ph.quietDrapeStorefront], title: ['The', 'Showroom'], inset: ph.quietDrapeHero, kicker: 'Tenant Improvement', text: 'Fabric is the primary material of the space. Curtains divide, soften and frame each area, and draw back to open the showroom for events.' },
-        { type: 'room', marks: { topLeft: 'Interior Design', topRight: 'Event space', signature: 'Quiet Drape' }, label: '02 — Event Space', caption: 'An open room for talks and workshops, framed by sheer curtains and ring lights.', layout: 'wide', photos: [ph.quietDrapeEventSpace, ph.quietDrapeFloorPlan] },
         {
           type: 'palette',
           style: 'strips', variant: 'material',

@@ -32,6 +32,10 @@ export default function ProjectSections({ project, sections }: { project: Projec
   return (
     <>
       {sections.map((s, i) => {
+        // A text-only overview joins the room board after it, so no board is words alone
+        const prev = sections[i - 1];
+        const intro = prev?.type === 'overview' && !prev.plan ? prev : undefined;
+        if (s.type === 'overview' && !s.plan && sections[i + 1]?.type === 'room') return null;
         switch (s.type) {
           case 'collage':
             return <Collage key={i} marks={s.marks} height={s.height} items={s.items} />;
@@ -46,7 +50,7 @@ export default function ProjectSections({ project, sections }: { project: Projec
           case 'overview':
             return <Overview key={i} marks={s.marks} lede={s.lede} body={s.body} facts={s.facts} plan={s.plan} />;
           case 'room':
-            return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} tone={s.tone} axo={s.axo} />;
+            return <Room key={i} marks={s.marks} label={s.label} caption={s.caption} photos={s.photos} layout={s.layout} tone={s.tone} axo={s.axo} intro={intro && { lede: intro.lede, body: intro.body, facts: intro.facts }} />;
           case 'rooms':
             return <RoomGroup key={i} marks={s.marks} rooms={s.rooms} tone={s.tone} />;
           case 'scatter':

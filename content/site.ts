@@ -1,8 +1,8 @@
 export const site = {
   name: 'YAN',
-  title: 'Yan — Interior Design',
+  title: 'Yan — Architecture & Interior Design',
   description:
-    'Yan is an interior designer in the San Francisco Bay Area working on residential and commercial projects, from first sketch to the finished room.',
+    'Yan is an architectural and interior designer in the San Francisco Bay Area working on residential and commercial projects, from first sketch and permit drawings to the finished space.',
   url: 'https://suzycheung1115-lang.github.io',
   tagline: 'Spaces, considered.',
   region: 'San Francisco Bay Area',
@@ -16,5 +16,5 @@ export const site = {
     { label: 'Instagram', href: 'https://www.instagram.com/suzy_cheung' },
     { label: '小红书', href: 'https://xhslink.cn/o/4UvYeTfqBKy' },
   ],
-  footerNote: 'Interior design · San Francisco Bay Area',
+  footerNote: 'Architecture & interior design · San Francisco Bay Area',
 };
