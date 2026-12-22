@@ -21,6 +21,10 @@
   letter-spacing: 0.12em;
   color: var(--ink);
 }
+.social { display: flex; gap: 22px; margin: 6px 0 0; }
+.social a { color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.social a:hover, .social a:focus-visible { color: var(--ink-soft); }
+.title + :global(.t-label) { margin-top: 4px; }
 .line { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--ink-soft); }
 
 .tile { display: block; perspective: 700px; min-height: 0; }

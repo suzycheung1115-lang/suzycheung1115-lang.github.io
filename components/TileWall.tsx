@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import tiles from '@/content/tiles.json';
 import { projects } from '@/content/projects';
+import { site } from '@/content/site';
 import styles from './TileWall.module.css';
 
 type Props = { title: string; kicker: string; line: string; label?: 'corner' | 'centre' };
@@ -67,9 +68,14 @@ export default function TileWall({ title, kicker, line, label = 'corner' }: Prop
   return (
     <div className={styles.wall} style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))` }}>
       <div className={styles.block} style={{ gridColumn: `${col0 + 1} / span ${BLOCK.cols}`, gridRow: `${row0 + 1} / span ${BLOCK.rows}` }}>
-        <span className="t-label">{kicker}</span>
         <h1 className={styles.title}>{title}</h1>
+        <span className="t-label">{kicker}</span>
         <p className={styles.line}>{line}</p>
+        <p className={styles.social}>
+          {site.social.map((s) => (
+            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="t-label">{s.label === '小红书' ? 'RedNote' : s.label} ↗</a>
+          ))}
+        </p>
       </div>
       {cells.map((t, i) => {
         if (!t) return null;
