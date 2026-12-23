@@ -21,7 +21,7 @@ const exists = (src: string) => fs.existsSync(path.join(process.cwd(), 'public',
 /** Width and height read from the JPEG's frame header at build time, so the
  *  browser knows each photo's shape before it loads. Without them a lazy
  *  image is 0 px tall until it arrives, and Safari may never start loading it. */
-function jpegSize(src: string): { width: number; height: number } | undefined {
+export function jpegSize(src: string): { width: number; height: number } | undefined {
   try {
     const b = fs.readFileSync(path.join(process.cwd(), 'public', src));
     let i = 2;

@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import type { Project } from '@/content/types';
 import { projectHref, projectMeta } from '@/content/projects';
 import Board, { BoardIntro } from './Board';
+import { jpegSize } from './Photo';
 import WorksIndex, { type IndexItem } from './WorksIndex';
 import styles from './WorksGrid.module.css';
 
@@ -21,15 +22,25 @@ function rooms(p: Project): IndexItem['rooms'] {
   return pick.map((src) => ({ src, small: small(src) }));
 }
 const small = (src: string) => '/tiles/' + src.replace(/^\/img\//, '').replace(/\.jpg$/, '').split('/').join('--') + '.jpg';
-const indexItem = (p: Project): IndexItem => ({
-  href: projectHref(p),
-  name: p.name,
-  meta: projectMeta(p),
-  year: p.year,
-  summary: p.summary,
-  cover: { src: p.cover.src, alt: p.cover.alt, position: p.cover.position },
-  rooms: rooms(p),
-});
+/** True when most of the photos the browser shows are upright: the preview
+ *  then shows them two at a time, side by side, instead of cropping them. */
+function portrait(srcs: string[]) {
+  const tall = srcs.filter((s) => { const d = jpegSize(s); return d ? d.height > d.width : false; }).length;
+  return tall * 2 > srcs.length;
+}
+const indexItem = (p: Project): IndexItem => {
+  const r = rooms(p);
+  return {
+    href: projectHref(p),
+    name: p.name,
+    meta: projectMeta(p),
+    year: p.year,
+    summary: p.summary,
+    cover: { src: p.cover.src, alt: p.cover.alt, position: p.cover.position },
+    rooms: r,
+    portrait: portrait([p.cover.src, ...r.map((x) => x.src)]),
+  };
+};
 
 /** Room for the browser: a narrower paper margin than other boards. */
 const roomy = { '--board-pad-x': '64px' } as CSSProperties;

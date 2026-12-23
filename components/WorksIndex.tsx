@@ -15,6 +15,8 @@ export type IndexItem = {
   cover: { src: string; alt: string; position?: string };
   /** The project's other rooms: large files for the preview, small for the strip. */
   rooms: { src: string; small: string }[];
+  /** Mostly upright photos: the preview shows two side by side. */
+  portrait?: boolean;
 };
 
 const fit = (position?: string): CSSProperties => ({ objectPosition: position });
@@ -49,20 +51,41 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
   };
 
   const current = gallery[Math.min(photo, gallery.length - 1)];
+  // Upright photos go in pairs: the one chosen and the next, each half the width.
+  const pairOf = (it: IndexItem, list: { src: string; position?: string }[], k: number) =>
+    it.portrait && list.length > 1 ? [list[k], list[(k + 1) % list.length]] : [list[k]];
+  const frame = (shots: { src: string; position?: string }[], alt: string) =>
+    shots.length === 2 ? (
+      <span className={styles.pair}>
+        {shots.map((g, j) => <img key={g.src} src={g.src} alt={j === 0 ? alt : ''} style={fit(g.position)} decoding="async" />)}
+      </span>
+    ) : null;
   const picture = (
     <>
-      {items.map((it, i) => (
-        <img
-          key={it.cover.src}
-          src={it.cover.src}
-          alt={i === shown ? it.cover.alt : ''}
-          style={fit(it.cover.position)}
-          className={`${styles.layer} ${i === shown && photo === 0 ? styles.on : ''}`}
-          loading={i === 0 ? undefined : 'lazy'}
-          decoding="async"
-        />
+      {items.map((it, i) =>
+        it.portrait && it.rooms.length > 0 ? (
+          <span key={it.cover.src} className={`${styles.layer} ${i === shown && photo === 0 ? styles.on : ''}`}>
+            {frame(pairOf(it, [it.cover, ...it.rooms], 0), i === shown ? it.cover.alt : '')}
+          </span>
+        ) : (
+          <img
+            key={it.cover.src}
+            src={it.cover.src}
+            alt={i === shown ? it.cover.alt : ''}
+            style={fit(it.cover.position)}
+            className={`${styles.layer} ${i === shown && photo === 0 ? styles.on : ''}`}
+            loading={i === 0 ? undefined : 'lazy'}
+            decoding="async"
+          />
+        ),
+      )}
+      {photo > 0 && (item.portrait ? (
+        <span key={current.src} className={`${styles.layer} ${styles.on} ${styles.fadeIn}`}>
+          {frame(pairOf(item, gallery, photo), `${item.name}, photo ${photo + 1}`)}
+        </span>
+      ) : (
+        <img key={current.src} src={current.src} alt={`${item.name}, photo ${photo + 1}`} className={`${styles.layer} ${styles.on} ${styles.fadeIn}`} decoding="async" />
       ))}
-      {photo > 0 && <img key={current.src} src={current.src} alt={`${item.name}, photo ${photo + 1}`} className={`${styles.layer} ${styles.on} ${styles.fadeIn}`} decoding="async" />}
       {item.href && <span className={`t-label ${styles.stageHint}`} aria-hidden="true">Open project →</span>}
     </>
   );
