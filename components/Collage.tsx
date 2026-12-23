@@ -25,11 +25,20 @@ export default function Collage({ marks, height, items, id }: Props) {
             height: item.h ? pct(item.h, height) : undefined,
           };
           return (
-            <div key={i} className={`${styles.piece} ${styles[item.kind]}`} style={place}>
+            <div key={i} className={`${styles.piece} ${styles[item.kind]} ${item.kind === 'photo' ? '' : styles.words}`} style={place}>
               <Piece item={item} />
             </div>
           );
         })}
+      </div>
+      {/* Phones: the board above is the desktop layout scaled down whole, so
+          its words would be too small to read; they are set here instead. */}
+      <div className={styles.phoneText}>
+        {items.filter((item) => item.kind !== 'photo').map((item, i) => (
+          <div key={i} className={styles[item.kind]}>
+            <Piece item={item} />
+          </div>
+        ))}
       </div>
     </Board>
   );
