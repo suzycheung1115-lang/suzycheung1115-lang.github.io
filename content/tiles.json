@@ -176,10 +176,10 @@
   },
   {
     "project": "cocoa-lounge",
-    "face": "#442E1D",
-    "back": "/img/cocoa-lounge/hero.jpg",
-    "note": "Cocoa",
-    "tone": "#442E1D"
+    "face": "#A5512C",
+    "back": "/img/cocoa-lounge/counter.jpg",
+    "note": "Terracotta",
+    "tone": "#A5512C"
   },
   {
     "project": "quiet-drape",

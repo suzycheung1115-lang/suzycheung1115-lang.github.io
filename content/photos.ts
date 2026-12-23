@@ -166,7 +166,11 @@ export const photos = {
   softGlowMatWarmOak: sample('/img/soft-glow/materials/warm-oak.jpg', 'Soft Glow — warm oak'),
 
   // cocoa-lounge
-  cocoaLoungeHero: p('/img/cocoa-lounge/hero.jpg', 'Cocoa Lounge — A chocolate shop that invites you to stay', '722f9e4be6ccfd08a27cb1a89f7e6438', '50% 72%'),
+  cocoaLoungeCounter: { src: '/img/cocoa-lounge/counter.jpg', alt: 'Cocoa Lounge — the counter under three glass globe pendants, against a terracotta wall with the gold logo' },
+  cocoaLoungeLounge: { src: '/img/cocoa-lounge/lounge.jpg', alt: 'Cocoa Lounge — saffron swivel chairs around a dark marble drum table' },
+  cocoaLoungeEntry: { src: '/img/cocoa-lounge/entry.jpg', alt: 'Cocoa Lounge — the terracotta entry door and shopfront glass, with the lounge inside' },
+  cocoaLoungeArcade: { src: '/img/cocoa-lounge/arcade.jpg', alt: 'Cocoa Lounge — the white stucco arcade and planter outside the shop' },
+  cocoaLoungeStreet: { src: '/img/cocoa-lounge/street.jpg', alt: 'Cocoa Lounge — the shopfront under a clay tile roof, with café lights and a sycamore' },
 
   // quiet-drape
   quietDrapeHero: p('/img/quiet-drape/hero.jpg', 'Quiet Drape — Fabric, shown the way it lives at home', 'c31cb87bcfca3be32554bf0ec75f6400', '50% 55%'),
@@ -184,12 +188,6 @@ export const photos = {
   softLightBedroom2: p('/img/soft-light/bedroom-2.jpg', 'Soft Light — bedroom', '75a0fbf032009e6852513c6e796bee4e'),
 
   // Material samples cropped from each project's own photos (npm run photos).
-  cocoaLoungeMatCoffered: p('/img/cocoa-lounge/materials/coffered.jpg', 'Cocoa Lounge — Coffered wood ceiling sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
-  cocoaLoungeMatBoucle: p('/img/cocoa-lounge/materials/boucle.jpg', 'Cocoa Lounge — Bouclé sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
-  cocoaLoungeMatHerringbone: p('/img/cocoa-lounge/materials/herringbone.jpg', 'Cocoa Lounge — Herringbone oak sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
-  cocoaLoungeMatCocoa: p('/img/cocoa-lounge/materials/cocoa.jpg', 'Cocoa Lounge — Cocoa wood sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
-  cocoaLoungeMatLimewash: p('/img/cocoa-lounge/materials/limewash.jpg', 'Cocoa Lounge — Limewash sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
-  cocoaLoungeMatCopper: p('/img/cocoa-lounge/materials/copper.jpg', 'Cocoa Lounge — Copper and glass sample', '722f9e4be6ccfd08a27cb1a89f7e6438'),
   quietDrapeMatSheer: p('/img/quiet-drape/materials/sheer.jpg', 'Quiet Drape — Sheer fabric sample', 'c31cb87bcfca3be32554bf0ec75f6400'),
   quietDrapeMatLibrary: p('/img/quiet-drape/materials/library.jpg', 'Quiet Drape — Fabric library sample', '2351a1f2e92f25e8f6887fa78ffe9636'),
   quietDrapeMatOak: p('/img/quiet-drape/materials/oak.jpg', 'Quiet Drape — Pale oak shelving sample', '2351a1f2e92f25e8f6887fa78ffe9636'),
