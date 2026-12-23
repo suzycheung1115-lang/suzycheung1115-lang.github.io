@@ -8,18 +8,21 @@ import { jpegSize } from './Photo';
 import WorksIndex, { type IndexItem } from './WorksIndex';
 import styles from './WorksGrid.module.css';
 
-/** Up to three other rooms of a project, from its photo folder, for the
- *  hover preview (small copies are written by `npm run tiles`). Drawings and
+/** Every other photo and rendering of a project, in the order its page
+ *  shows them, for the preview and its strip (small copies are written by
+ *  `npm run tiles`). Drawings (plans, axonometrics, elevations, sections) and
  *  study sheets are left out. */
 function rooms(p: Project): IndexItem['rooms'] {
   const dir = path.join(process.cwd(), 'public', 'img', p.slug);
   if (!fs.existsSync(dir)) return [];
-  const files = fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.jpg') && !/(plan|axo|elevation|section|page-|-2\.jpg$)/.test(f))
+  const order = JSON.stringify(p.page ?? {});
+  const at = (src: string) => { const i = order.indexOf(src); return i < 0 ? Infinity : i; };
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.jpg') && !/(plan|axo|elevation|section|page-)/.test(f))
     .map((f) => `/img/${p.slug}/${f}`)
-    .filter((src) => src !== p.cover.src && fs.existsSync(path.join(process.cwd(), 'public', small(src))));
-  const pick = files.length <= 3 ? files : [0, 1, 2].map((k) => files[Math.floor((k * files.length) / 3)]);
-  return pick.map((src) => ({ src, small: small(src), tall: tall(src) }));
+    .filter((src) => src !== p.cover.src && fs.existsSync(path.join(process.cwd(), 'public', small(src))))
+    .sort((x, y) => at(x) - at(y) || x.localeCompare(y))
+    .map((src) => ({ src, small: small(src), tall: tall(src) }));
 }
 const small = (src: string) => '/tiles/' + src.replace(/^\/img\//, '').replace(/\.jpg$/, '').split('/').join('--') + '.jpg';
 /** An upright photo: the preview pairs it with another instead of cropping it. */

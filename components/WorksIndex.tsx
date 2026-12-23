@@ -40,6 +40,12 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
 
   // A new project in the preview starts on its cover.
   useEffect(() => setPhoto(0), [shown]);
+  // Keep the chosen thumbnail in view in the sideways strip, without moving the page.
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = strip.current, btn = row?.children[photo] as HTMLElement | undefined;
+    if (row && btn) row.scrollTo({ left: btn.offsetLeft - row.offsetLeft - 40, behavior: 'smooth' });
+  }, [photo, shown]);
 
   const open = (i: number) => { const href = items[i].href; if (href) router.push(href); };
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
@@ -85,6 +91,7 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
 
         {gallery.length > 1 && (
           <div className={styles.strip} role="group" aria-label={`Photos of ${item.name}`}>
+            <div className={styles.stripRow} ref={strip}>
             {gallery.map((g, k) => (
               <button
                 key={g.src}
@@ -98,6 +105,7 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
                 <img src={g.small} alt="" style={fit('position' in g ? g.position : undefined)} loading="lazy" decoding="async" />
               </button>
             ))}
+            </div>
             <span className={`t-note ${styles.count}`} aria-hidden="true">{photo + 1} / {gallery.length}</span>
           </div>
         )}
@@ -151,7 +159,7 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
         ))}
       </ol>
       {/* Warm the cache for the rooms of the project in view */}
-      <div hidden>{item.rooms.map((r) => <link key={r.src} rel="preload" as="image" href={r.src} />)}</div>
+      <div hidden>{item.rooms.slice(0, 3).map((r) => <link key={r.src} rel="preload" as="image" href={r.src} />)}</div>
     </div>
   );
 }

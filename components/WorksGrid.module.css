@@ -46,7 +46,11 @@ a.stageImage:hover .on { transform: scale(1.02); }
 a.stageImage:hover .stageHint { opacity: 1; transform: none; }
 
 /* Room strip under the preview */
-.strip { display: flex; align-items: center; gap: 8px; }
+.strip { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* The thumbnails scroll sideways when a project has many photos */
+.stripRow { display: flex; gap: 8px; overflow-x: auto; min-width: 0; padding-bottom: 6px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.stripRow .stripButton { scroll-snap-align: start; }
+.count { flex: none; }
 .stripButton {
   flex: none;
   width: 64px;
