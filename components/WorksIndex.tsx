@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import styles from './WorksGrid.module.css';
 
+type Shot = { src: string; small: string; position?: string; tall?: boolean };
+
 export type IndexItem = {
   href?: string;
   name: string;
@@ -12,11 +14,9 @@ export type IndexItem = {
   year?: string;
   /** One sentence about the project, shown under the preview. */
   summary?: string;
-  cover: { src: string; alt: string; position?: string };
+  cover: { src: string; alt: string; position?: string; tall?: boolean };
   /** The project's other rooms: large files for the preview, small for the strip. */
-  rooms: { src: string; small: string }[];
-  /** Mostly upright photos: the preview shows two side by side. */
-  portrait?: boolean;
+  rooms: { src: string; small: string; tall?: boolean }[];
 };
 
 const fit = (position?: string): CSSProperties => ({ objectPosition: position });
@@ -35,7 +35,8 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
   const stage = useRef<HTMLDivElement>(null);
   const shown = selected;
   const item = items[shown];
-  const gallery = [{ src: item.cover.src, small: item.cover.src, position: item.cover.position }, ...item.rooms];
+  const galleryOf = (it: IndexItem): Shot[] => [{ src: it.cover.src, small: it.cover.src, position: it.cover.position, tall: it.cover.tall }, ...it.rooms];
+  const gallery = galleryOf(item);
 
   // A new project in the preview starts on its cover.
   useEffect(() => setPhoto(0), [shown]);
@@ -51,41 +52,24 @@ export default function WorksIndex({ items, label }: { items: IndexItem[]; label
   };
 
   const current = gallery[Math.min(photo, gallery.length - 1)];
-  // Upright photos go in pairs: the one chosen and the next, each half the width.
-  const pairOf = (it: IndexItem, list: { src: string; position?: string }[], k: number) =>
-    it.portrait && list.length > 1 ? [list[k], list[(k + 1) % list.length]] : [list[k]];
-  const frame = (shots: { src: string; position?: string }[], alt: string) =>
-    shots.length === 2 ? (
-      <span className={styles.pair}>
-        {shots.map((g, j) => <img key={g.src} src={g.src} alt={j === 0 ? alt : ''} style={fit(g.position)} decoding="async" />)}
+  // A wide photo fills the preview. An upright one is shown whole: beside the
+  // project's next upright photo when it has one, else alone on paper.
+  const view = (list: Shot[], k: number, alt: string, cls: string, key: string) => {
+    const g = list[k];
+    if (!g.tall) return <img key={key} src={g.src} alt={alt} style={fit(g.position)} className={cls} decoding="async" />;
+    const partner = list.find((x, j) => j !== k && x.tall && j > k) ?? list.find((x, j) => j !== k && x.tall);
+    return (
+      <span key={key} className={`${cls} ${styles.pair} ${partner ? '' : styles.single}`}>
+        <img src={g.src} alt={alt} style={fit(g.position)} decoding="async" />
+        {partner && <img src={partner.src} alt="" style={fit(partner.position)} decoding="async" />}
       </span>
-    ) : null;
+    );
+  };
+
   const picture = (
     <>
-      {items.map((it, i) =>
-        it.portrait && it.rooms.length > 0 ? (
-          <span key={it.cover.src} className={`${styles.layer} ${i === shown && photo === 0 ? styles.on : ''}`}>
-            {frame(pairOf(it, [it.cover, ...it.rooms], 0), i === shown ? it.cover.alt : '')}
-          </span>
-        ) : (
-          <img
-            key={it.cover.src}
-            src={it.cover.src}
-            alt={i === shown ? it.cover.alt : ''}
-            style={fit(it.cover.position)}
-            className={`${styles.layer} ${i === shown && photo === 0 ? styles.on : ''}`}
-            loading={i === 0 ? undefined : 'lazy'}
-            decoding="async"
-          />
-        ),
-      )}
-      {photo > 0 && (item.portrait ? (
-        <span key={current.src} className={`${styles.layer} ${styles.on} ${styles.fadeIn}`}>
-          {frame(pairOf(item, gallery, photo), `${item.name}, photo ${photo + 1}`)}
-        </span>
-      ) : (
-        <img key={current.src} src={current.src} alt={`${item.name}, photo ${photo + 1}`} className={`${styles.layer} ${styles.on} ${styles.fadeIn}`} decoding="async" />
-      ))}
+      {items.map((it, i) => view(galleryOf(it), 0, i === shown ? it.cover.alt : '', `${styles.layer} ${i === shown && photo === 0 ? styles.on : ''}`, it.cover.src))}
+      {photo > 0 && view(gallery, Math.min(photo, gallery.length - 1), `${item.name}, photo ${photo + 1}`, `${styles.layer} ${styles.on} ${styles.fadeIn}`, `p-${current.src}`)}
       {item.href && <span className={`t-label ${styles.stageHint}`} aria-hidden="true">Open project →</span>}
     </>
   );

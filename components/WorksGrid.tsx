@@ -19,14 +19,13 @@ function rooms(p: Project): IndexItem['rooms'] {
     .map((f) => `/img/${p.slug}/${f}`)
     .filter((src) => src !== p.cover.src && fs.existsSync(path.join(process.cwd(), 'public', small(src))));
   const pick = files.length <= 3 ? files : [0, 1, 2].map((k) => files[Math.floor((k * files.length) / 3)]);
-  return pick.map((src) => ({ src, small: small(src) }));
+  return pick.map((src) => ({ src, small: small(src), tall: tall(src) }));
 }
 const small = (src: string) => '/tiles/' + src.replace(/^\/img\//, '').replace(/\.jpg$/, '').split('/').join('--') + '.jpg';
-/** True when most of the photos the browser shows are upright: the preview
- *  then shows them two at a time, side by side, instead of cropping them. */
-function portrait(srcs: string[]) {
-  const tall = srcs.filter((s) => { const d = jpegSize(s); return d ? d.height > d.width : false; }).length;
-  return tall * 2 > srcs.length;
+/** An upright photo: the preview pairs it with another instead of cropping it. */
+function tall(src: string) {
+  const d = jpegSize(src);
+  return d ? d.height > d.width : false;
 }
 const indexItem = (p: Project): IndexItem => {
   const r = rooms(p);
@@ -36,9 +35,8 @@ const indexItem = (p: Project): IndexItem => {
     meta: projectMeta(p),
     year: p.year,
     summary: p.summary,
-    cover: { src: p.cover.src, alt: p.cover.alt, position: p.cover.position },
+    cover: { src: p.cover.src, alt: p.cover.alt, position: p.cover.position, tall: tall(p.cover.src) },
     rooms: r,
-    portrait: portrait([p.cover.src, ...r.map((x) => x.src)]),
   };
 };
 

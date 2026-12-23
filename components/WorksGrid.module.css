@@ -25,6 +25,9 @@ div.stageImage { cursor: default; }
 /* Upright photos: two side by side fill the 3:2 preview without cropping */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; height: 100%; background: var(--paper); }
 .pair img { display: block; width: 100%; height: 100%; object-fit: cover; min-width: 0; }
+/* An upright photo with no partner: whole, centred on paper */
+.single { grid-template-columns: 1fr; }
+.single img { object-fit: contain; }
 .fadeIn { animation: fadeIn 0.45s ease both; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 a.stageImage:hover .on { transform: scale(1.02); }
