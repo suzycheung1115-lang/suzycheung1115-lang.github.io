@@ -18,6 +18,26 @@ type Props = {
 // known before anything ships. Missing photos render as a labelled tile.
 const exists = (src: string) => fs.existsSync(path.join(process.cwd(), 'public', src));
 
+/** Width and height read from the JPEG's frame header at build time, so the
+ *  browser knows each photo's shape before it loads. Without them a lazy
+ *  image is 0 px tall until it arrives, and Safari may never start loading it. */
+function jpegSize(src: string): { width: number; height: number } | undefined {
+  try {
+    const b = fs.readFileSync(path.join(process.cwd(), 'public', src));
+    let i = 2;
+    while (i < b.length) {
+      if (b[i] !== 0xff) return undefined;
+      const marker = b[i + 1];
+      const len = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return { height: b.readUInt16BE(i + 5), width: b.readUInt16BE(i + 7) };
+      }
+      i += 2 + len;
+    }
+  } catch {}
+  return undefined;
+}
+
 export default function Photo({ photo, className, style, eager, alt }: Props) {
   const label = alt ?? photo.alt;
   const cls = [styles.photo, className].filter(Boolean).join(' ');
@@ -39,6 +59,7 @@ export default function Photo({ photo, className, style, eager, alt }: Props) {
         ...style,
       }}
       src={photo.src}
+      {...jpegSize(photo.src)}
       alt={label}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
