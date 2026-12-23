@@ -10,17 +10,21 @@ import styles from './WorksGrid.module.css';
 
 /** Every other photo and rendering of a project, in the order its page
  *  shows them, for the preview and its strip (small copies are written by
- *  `npm run tiles`). Drawings (plans, axonometrics, elevations, sections) and
- *  study sheets are left out. */
+ *  `npm run tiles`). Drawings (plans, axonometrics, elevations, sections),
+ *  study sheets and detail close-ups are left out. */
 function rooms(p: Project): IndexItem['rooms'] {
   const dir = path.join(process.cwd(), 'public', 'img', p.slug);
   if (!fs.existsSync(dir)) return [];
   const order = JSON.stringify(p.page ?? {});
+  // Close-ups cropped from the room photos for a Details board are not shown.
+  const crops = new Set(
+    (p.page?.sections ?? []).flatMap((sec) => (sec.type === 'details' ? sec.items.map((it) => it.photo.src) : [])),
+  );
   const at = (src: string) => { const i = order.indexOf(src); return i < 0 ? Infinity : i; };
   return fs.readdirSync(dir)
     .filter((f) => f.endsWith('.jpg') && !/(plan|axo|elevation|section|page-)/.test(f))
     .map((f) => `/img/${p.slug}/${f}`)
-    .filter((src) => src !== p.cover.src && fs.existsSync(path.join(process.cwd(), 'public', small(src))))
+    .filter((src) => src !== p.cover.src && !crops.has(src) && fs.existsSync(path.join(process.cwd(), 'public', small(src))))
     .sort((x, y) => at(x) - at(y) || x.localeCompare(y))
     .map((src) => ({ src, small: small(src), tall: tall(src) }));
 }
