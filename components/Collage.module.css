@@ -57,13 +57,14 @@
   .panelText { font-size: 15px; }
 }
 
-.phoneText { display: none; }
+.phoneText, .half { display: none; }
 
 /* Phones: the photos keep the desktop arrangement, scaled to the screen
    width; the words move below it at a readable size. */
 @media (max-width: 860px) {
-  .stage { margin: 48px 0 0; }
-  .words { display: none; }
+  .stage { display: none; }
+  .half { display: block; position: relative; margin: 48px 20px 0; }
+  .half + .half { margin-top: 28px; }
   .phoneText { display: flex; flex-direction: column; gap: 24px; padding: 28px 20px 48px; }
   .phoneText .panelBox { padding: 40px 24px; }
 }
