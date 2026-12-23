@@ -7,11 +7,22 @@ import { imageRatio } from './imageRatio';
 import TileWall from './TileWall';
 import styles from './Spread.module.css';
 
-/** Link to the project, in the text colour of the theme around it. */
-function More({ href }: { href: string }) {
+/** The button to the project: outlined, 48px tall, in the text colour of
+ *  the theme around it. */
+function More({ href, name }: { href: string; name: string }) {
   return (
-    <Link href={href} className={styles.more}>
-      View project →
+    <Link href={href} className={styles.more} aria-label={`View project: ${name}`}>
+      View project <span aria-hidden="true">→</span>
+    </Link>
+  );
+}
+
+/** Makes a spread's big photo or name open the project too. It is skipped
+ *  by the keyboard and screen readers, which use the button. */
+function Go({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  return (
+    <Link href={href} tabIndex={-1} aria-hidden="true" className={[styles.go, className].filter(Boolean).join(' ')}>
+      {children}
     </Link>
   );
 }
@@ -102,13 +113,14 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
               <span className={styles.meta}>{s.meta}</span>
               <Photo photo={s.inset} className={styles.panelPhoto} />
             </div>
-            <h2 className={styles.splitName}>{s.name}</h2>
+            <h2 className={styles.splitName}><Go href={s.href}>{s.name}</Go></h2>
             <p className={styles.splitText}>{s.text}</p>
-            <More href={s.href} />
+            <More href={s.href} name={s.name} />
           </div>
-          <div className={styles.splitPhoto}>
+          <Go href={s.href} className={styles.splitPhoto}>
             <Photo photo={s.photo} />
-          </div>
+            <span className={`t-label ${styles.goHint}`}>Open project →</span>
+          </Go>
         </div>
       );
       break;
@@ -117,18 +129,19 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
     case 'backdrop':
       body = (
         <>
-          <div className={styles.backdrop}>
+          <Go href={s.href} className={styles.backdrop}>
             <Photo photo={s.photo} className={styles.bg} />
             <div className={styles.backdropShade} aria-hidden="true" />
             <span className={`${styles.meta} ${styles.backdropMeta}`}>{s.meta}</span>
             <h2 className={styles.backdropName} style={{ fontSize: `min(${Math.round(1240 / (s.name.length * 0.68))}px, ${(1240 / (s.name.length * 0.68) / 13.6).toFixed(2)}vw)` }}>
               {s.name.toUpperCase()}
             </h2>
-          </div>
+            <span className={`t-label ${styles.goHint}`}>Open project →</span>
+          </Go>
           <div className={styles.backdropRow}>
             <div className={styles.backdropFoot}>
               <p className={styles.backdropText}>{s.text}</p>
-              <More href={s.href} />
+              <More href={s.href} name={s.name} />
             </div>
             {s.insets.map((p) => (
               <div key={p.src} className={styles.backdropPhotoBox} style={{ flexGrow: imageRatio(p.src) * 100 }}>
@@ -143,8 +156,11 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
     case 'vertical':
       body = (
         <div className={styles.vertical}>
-          <h2 className={styles.verticalName}>{s.name.toUpperCase()}</h2>
-          <Photo photo={s.photos[0]} className={styles.vMain} />
+          <h2 className={styles.verticalName}><Go href={s.href}>{s.name.toUpperCase()}</Go></h2>
+          <Go href={s.href} className={styles.vMain}>
+            <Photo photo={s.photos[0]} />
+            <span className={`t-label ${styles.goHint}`}>Open project →</span>
+          </Go>
           <div className={styles.vText}>
             <span className={styles.meta}>{s.meta}</span>
             <p className={styles.vLede}>{s.text}</p>
@@ -153,7 +169,7 @@ export default function Spread({ spread, id }: { spread: SpreadData; id?: string
                 <li key={c} style={{ background: c }} />
               ))}
             </ul>
-            <More href={s.href} />
+            <More href={s.href} name={s.name} />
             {s.photos[1] && <Photo photo={s.photos[1]} className={styles.vSecond} />}
           </div>
         </div>

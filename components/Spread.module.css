@@ -4,8 +4,47 @@
    upright, at different sizes on the spread's grid. Suzy (December 2026):
    no small photos laid over a big one, no paper borders, nothing tilted. */
 .meta { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
-.more { font-family: var(--font-body); font-style: italic; font-size: 16px; text-decoration: none; color: var(--on-surface); }
-.more:hover { text-decoration: underline; }
+/* "View project": an outlined button, 48px tall, in the surface's text colour */
+.more {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-surface);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.more:hover, .more:focus-visible { background: var(--on-surface); color: var(--surface); }
+
+/* The big photo and the name open the project too */
+.go { color: inherit; text-decoration: none; cursor: pointer; }
+.go:hover { color: inherit; }
+.go img { transition: transform 0.9s ease; }
+.go:hover img { transform: scale(1.02); }
+.goHint {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  padding: 9px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.go:hover .goHint { opacity: 1; transform: none; }
+.splitPhoto > .goHint { inset: auto 20px 20px auto; }
+@media (hover: none) { .goHint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .go img, .goHint { transition: none; } .go:hover img { transform: none; } }
 
 /* ---- Cover: photo with the giant wordmark, two photos beside it ---- */
 .coverGrid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); height: min(860px, 94vh); }
@@ -60,13 +99,13 @@
 .splitText { margin: 0; max-width: 380px; font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
 .panelTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: auto; }
 .panelTop .panelPhoto { width: 46%; height: auto; aspect-ratio: 4 / 5; flex: none; }
-.splitPhoto { position: relative; min-height: 0; }
+.splitPhoto { position: relative; display: block; min-height: 0; overflow: hidden; }
 .splitPhoto > * { position: absolute; inset: 0; }
 
 /* ---- Backdrop: whole photo behind a giant title; text and two photos
    in a row on the paper below ---- */
 /* Paper-white rather than theme-photo's pure white */
-.backdrop { position: relative; height: min(680px, 86vh); overflow: hidden; --on-surface: var(--paper); color: var(--on-surface); }
+.backdrop { display: block; position: relative; height: min(680px, 86vh); overflow: hidden; --on-surface: var(--paper); color: var(--on-surface); }
 .backdropShade { position: absolute; inset: 0; background: rgba(20, 16, 12, 0.38); }
 .backdropMeta { position: absolute; left: 40px; top: 36px; }
 .backdropName {
@@ -102,7 +141,7 @@
   color: var(--on-surface);
   white-space: nowrap;
 }
-.vertical .vMain { height: 100%; min-height: 680px; }
+.vertical .vMain { position: relative; display: block; overflow: hidden; height: 100%; min-height: 680px; }
 .vText { display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; padding-top: 48px; }
 .vText .vSecond { margin-top: auto; height: 260px; }
 .vLede { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.2; color: var(--on-surface); }
@@ -165,3 +204,4 @@
   .tile:nth-child(n) { grid-column: auto; grid-row: auto; }
   .tile:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 }
+.backdrop.go:hover { color: var(--on-surface); }

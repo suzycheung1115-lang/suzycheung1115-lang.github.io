@@ -1,92 +1,167 @@
-.group + .group { margin-top: 88px; }
 .groupLabel { display: block; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); letter-spacing: 0.3em; font-weight: 400; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.pair .card { height: 408px; }
-.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
-.landscape { aspect-ratio: 4 / 3; height: auto; }
 
-.split {
+/* ---- Browser: a large preview beside the project list ---- */
+.browser {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 28px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 44px;
+  align-items: start;
 }
-/* The large card takes the thumbnails' height, so both sides end level. */
-.split .card { height: auto; min-height: 360px; }
-.split .card img { position: absolute; inset: 0; }
-.split .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-.card {
+/* Preview */
+.stage { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.stageImage {
   position: relative;
   display: block;
-  height: 560px;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
+  background: var(--rule);
   text-decoration: none;
+  cursor: pointer;
 }
-.card img { transition: transform 0.8s ease; }
-.card:hover img { transform: scale(1.03); }
-
-.cardShade {
+div.stageImage { cursor: default; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.45s ease, transform 0.9s ease; }
+.on { opacity: 1; }
+.fadeIn { animation: fadeIn 0.45s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+a.stageImage:hover .on { transform: scale(1.02); }
+.stageHint {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(30, 24, 20, 0.38) 0%, rgba(30, 24, 20, 0) 24%, rgba(30, 24, 20, 0) 55%, rgba(30, 24, 20, 0.45) 100%);
+  right: 16px;
+  bottom: 16px;
+  padding: 9px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
+a.stageImage:hover .stageHint { opacity: 1; transform: none; }
 
-.cardName {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 28px;
-  text-align: center;
+/* Room strip under the preview */
+.strip { display: flex; align-items: center; gap: 8px; }
+.stripButton {
+  flex: none;
+  width: 64px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+.stripButton img { width: 100%; height: 100%; object-fit: cover; }
+.stripButton:hover, .stripButton[aria-pressed='true'] { opacity: 1; }
+.stripButton[aria-pressed='true'] { box-shadow: 0 2px 0 0 var(--on-surface); }
+.count { margin-left: auto; font-size: 13px; color: var(--on-surface-mute); }
+
+/* Name, place, one line and the way in */
+.caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 4px; }
+.captionText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stageName {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 16px;
-  letter-spacing: 0.45em;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
   color: var(--on-surface);
 }
+.summary {
+  margin: 6px 0 0;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--on-surface-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sub { margin: 0; font-size: 14px; color: var(--on-surface-mute); }
 
-.cardMeta { position: absolute; left: 24px; bottom: 20px; }
-.cardCta { position: absolute; right: 24px; bottom: 20px; }
+/* The button that opens the project: a clear target, 48px tall */
+.cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--on-surface);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.cta:hover, .cta:focus-visible { background: var(--on-surface); color: var(--surface); }
 
-.thumbs {
+/* Project list */
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.item { position: relative; display: flex; align-items: stretch; border-bottom: 1px solid var(--rule); transition: background 0.2s ease; }
+.item:hover, .here { background: color-mix(in srgb, var(--on-surface) 5%, transparent); }
+.here::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--on-surface); }
+.row {
+  flex: 1;
+  min-width: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 16px;
+  grid-template-columns: 26px 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.num { font-family: var(--font-display); font-size: 14px; color: var(--on-surface-mute); }
+.here .num { color: var(--on-surface); }
+.rowThumb { width: 68px; height: 48px; object-fit: cover; }
+.rowText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rowText .t-label, .rowText > :first-child { letter-spacing: 0.14em; }
+.rowText .sub { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rowOpen {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  font-size: 18px;
+  text-decoration: none;
+  color: var(--on-surface-mute);
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.item:hover .rowOpen, .here .rowOpen, .rowOpen:focus-visible { opacity: 1; }
+.rowOpen:hover { color: var(--on-surface); }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer, .fadeIn, .stageHint, .item, .stripButton { transition: none; animation: none; }
+  a.stageImage:hover .on { transform: none; }
 }
 
-.thumb { display: flex; flex-direction: column; gap: 10px; }
-.thumb figcaption { display: flex; flex-direction: column; gap: 3px; }
-.square { aspect-ratio: 1 / 1; height: auto; }
-.sub { font-size: 13px; color: var(--on-surface-mute); }
-
-.thumbLink { text-decoration: none; }
-
-/* Hover: the preview card and the room photos that step through */
-.thumbFrame { position: relative; display: block; overflow: hidden; }
-.thumbFrame img { display: block; width: 100%; object-fit: cover; }
-.layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
-.on { opacity: 1; }
-.fadeIn { animation: fadeIn 0.5s ease both; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.preview .cardName, .preview .cardMeta { transition: opacity 0.3s ease; }
-.thumb { transition: opacity 0.35s ease; }
-.thumb img { transition: transform 0.6s ease; }
-.dim .thumb { opacity: 0.45; }
-.dim .thumb.here { opacity: 1; }
-.thumb.here img { transform: scale(1.04); }
-.thumbLink:hover img { transform: scale(1.04); }
-@media (prefers-reduced-motion: reduce) {
-  .layer, .thumb, .thumb img, .fadeIn { transition: none; animation: none; }
+/* Phones and touch screens: the arrow on every row is always visible */
+@media (hover: none) {
+  .rowOpen { opacity: 1; }
+  .stageHint { display: none; }
 }
 
 @media (max-width: 860px) {
-  .split { grid-template-columns: minmax(0, 1fr); }
-  .split .card { height: 440px; }
-  .split .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card { height: 440px; }
-  .cardMeta { right: 24px; bottom: 48px; }
-  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pair { grid-template-columns: minmax(0, 1fr); }
-  .pair .card { height: 440px; }
-  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-  .group + .group { margin-top: 56px; }
+  .browser { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .stageImage { aspect-ratio: 4 / 3; }
+  .strip { overflow-x: auto; }
+  .stripButton { width: 56px; height: 40px; }
+  .caption { flex-direction: column; align-items: stretch; gap: 16px; }
+  .cta { justify-content: center; }
+  .stageName { font-size: 22px; }
+  .row { grid-template-columns: 22px 60px minmax(0, 1fr); padding: 10px 4px 10px 12px; }
+  .rowThumb { width: 60px; height: 44px; }
 }

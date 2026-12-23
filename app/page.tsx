@@ -2,12 +2,15 @@ import About from '@/components/About';
 import Spread from '@/components/Spread';
 import WorksGrid from '@/components/WorksGrid';
 import Recognition from '@/components/Recognition';
+import JsonLd from '@/components/JsonLd';
+import { worksLd } from '@/content/seo';
 import { aboutYan, recognition, spreads as s } from '@/content/home';
 import { projects } from '@/content/projects';
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={worksLd()} />
       <Spread spread={s.cover} />
       <Spread spread={s.statement} />
       <Spread spread={s.sunnySide} />

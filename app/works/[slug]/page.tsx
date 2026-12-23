@@ -15,6 +15,8 @@ import {
 } from "@/content/projects";
 import styles from "./page.module.css";
 import { OpeningOverview } from "@/components/ProjectStory";
+import JsonLd from "@/components/JsonLd";
+import { projectDescription, projectLd } from "@/content/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -27,10 +29,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project?.page) return {};
+  const path = `/works/${project.slug}/`;
+  const title = `${project.name} — ${projectMeta(project, ", ")}`;
+  const description = projectDescription(project);
+  const image = { url: project.page.hero.src, alt: project.page.hero.alt };
   return {
-    title: project.name,
-    description:
-      `${project.name} — ${projectMeta(project, ", ")}. ${project.summary ?? project.page.tagline ?? ""}`.trim(),
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "article", url: path, title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
@@ -44,6 +52,7 @@ export default async function ProjectPage({ params }: Params) {
 
   return (
     <div className={styles.page} style={toneVars(project) as CSSProperties}>
+      <JsonLd data={projectLd(project)} />
       <ScrollTop />
       {page.cover === 'overview' && opening ? (
         <OpeningOverview
